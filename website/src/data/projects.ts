@@ -44,7 +44,8 @@ const README_PROJECTS: ProjectSection[] = [
 		description: "Kernels, language tools, graphics, and low-level experiments.",
 		projects: [
 			{ name: "Mesh", url: "https://github.com/Sid110307/Mesh", description: "x86-64 operating-system kernel with SMP, paging, virtual memory, scheduling, framebuffer output, interrupts, and low-level hardware support.", technologies: ["C++", "x86 Assembly"] },
-			{ name: "schema-cms", url: "https://github.com/Sid110307/schema-cms", description: "Extensible schema-driven desktop CMS for editing structured JavaScript content using pluggable document, collection, media, and graph editors." },
+			{ name: "LoganLink", url: "https://github.com/Sid110307/LoganLink", description: "Connected-vehicle system for OBD-II supported cars with a K-line dongle, Android app, and features like live data, trip logging, fuel tracking, and alerts.", technologies: ["C", "Kotlin", "Android"] },
+			{ name: "schema-cms", url: "https://github.com/Sid110307/schema-cms", description: "Extensible schema-driven desktop CMS for editing structured JavaScript content using pluggable document, collection, media, and graph editors.", technologies: ["TypeScript", "React"] },
 			{ name: "quarklang-vm", url: "https://github.com/Sid110307/quarklang-vm", description: "Virtual machine and toolchain for QuarkLang, a stack-based assembly-like language with compilation, execution, disassembly, and debugging.", technologies: ["C"] },
 			{ name: "AxiLang", url: "https://github.com/Sid110307/AxiLang", description: "Scripting language designed for programmable control of the AxiDraw pen plotter.", technologies: ["C++"] },
 			{ name: "WiiScript", url: "https://github.com/Sid110307/WiiScript", description: "On-console Lua scripting environment for Nintendo Wii homebrew with an integrated editor, runtime, and graphics/input support.", technologies: ["Lua"] },

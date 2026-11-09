@@ -86,15 +86,15 @@ Custom-built large-area laboratory spin coater with in-house electronics, motor 
 x86-64 operating-system kernel with SMP, paging, virtual memory, scheduling, framebuffer output, interrupts, and low-level hardware support.
 </td>
 <td width="50%" valign="top" align="left">
-<div align="center"><strong><a href="https://github.com/Sid110307/schema-cms">schema-cms</a></strong></div>
-Extensible schema-driven desktop CMS for editing structured JavaScript content using pluggable document, collection, media, and graph editors.
+<div align="center"><strong><a href="https://github.com/Sid110307/LoganLink">LoganLink</a></strong></div>
+Connected-vehicle system for OBD-II supported cars with a K-line dongle, Android app, and features like live data, trip logging, fuel tracking, and alerts.
 </td>
 </tr>
 
 <tr>
 <td width="50%" valign="top" align="left">
-<div align="center"><strong><a href="https://github.com/Sid110307/quarklang-vm">quarklang-vm</a></strong></div>
-Virtual machine and toolchain for QuarkLang, a stack-based assembly-like language with compilation, execution, disassembly, and debugging.
+<div align="center"><strong><a href="https://github.com/Sid110307/schema-cms">schema-cms</a></strong></div>
+Extensible schema-driven desktop CMS for editing structured JavaScript content using pluggable document, collection, media, and graph editors.
 </td>
 <td width="50%" valign="top" align="left">
 <div align="center"><strong><a href="https://github.com/Sid110307/AxiLang">AxiLang</a></strong></div>
@@ -104,20 +104,27 @@ Scripting language designed for programmable control of AxiDraw pen plotter.
 
 <tr>
 <td width="50%" valign="top" align="left">
-<div align="center"><strong><a href="https://github.com/Sid110307/WiiScript">WiiScript</a></strong></div>
-On-console Lua scripting environment for Nintendo Wii homebrew with an integrated editor, runtime, and graphics/input support.
+<div align="center"><strong><a href="https://github.com/Sid110307/quarklang-vm">quarklang-vm</a></strong></div>
+Virtual machine and toolchain for QuarkLang, a stack-based assembly-like language with compilation, execution, disassembly, and debugging.
 </td>
 <td width="50%" valign="top" align="left">
-<div align="center"><strong><a href="https://github.com/Sid110307/FBGraphics">FBGraphics</a></strong></div>
-Low-level C++ graphics library for direct framebuffer rendering with drawing primitives, input support, and graphics experiments.
+<div align="center"><strong><a href="https://github.com/Sid110307/WiiScript">WiiScript</a></strong></div>
+On-console Lua scripting environment for Nintendo Wii homebrew with an integrated editor, runtime, and graphics/input support.
 </td>
 </tr>
 
 <tr>
 <td width="50%" valign="top" align="left">
+<div align="center"><strong><a href="https://github.com/Sid110307/FBGraphics">FBGraphics</a></strong></div>
+Low-level C++ graphics library for direct framebuffer rendering with drawing primitives, input support, and graphics experiments.
+</td>
+<td width="50%" valign="top" align="left">
 <div align="center"><strong><a href="https://github.com/Sid110307/6502-Emulator">6502-Emulator</a></strong></div>
 Software emulator for the MOS 6502 processor architecture.
 </td>
+</tr>
+
+<tr>
 <td width="50%" valign="top" align="left">
 <div align="center"><strong><a href="https://github.com/Sid110307/SoundTest">SoundTest</a></strong></div>
 Low-level C++ audio experiment for generating and playing sound through the Linux PC speaker and related audio interfaces.
