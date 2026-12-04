@@ -1,0 +1,17 @@
+/overlay/log/messages {
+    size 2M
+    rotate 5
+    compress
+    delaycompress
+    copytruncate
+    missingok
+    notifempty
+}
+
+/tmp/*.log {
+    size 512k
+    rotate 2
+    copytruncate
+    missingok
+    notifempty
+}
