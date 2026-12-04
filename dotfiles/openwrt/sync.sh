@@ -22,8 +22,8 @@ if [ ! -d "$REPO/.git" ]; then
 	git_ config user.name Sid110307
 	git_ config user.email Sid110307@users.noreply.github.com
 else
-	git_ reset -q --hard
-	git_ pull -q --rebase || exit 1
+	git_ fetch -q --depth 1 origin || exit 1
+	git_ reset -q --hard FETCH_HEAD || exit 1
 fi
 
 MANIFEST="$REPO/$SUB/manifest.txt"
