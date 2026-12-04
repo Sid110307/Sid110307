@@ -27,7 +27,6 @@
 /root/restore/post-upgrade.sh
 /etc/logrotate.d/router
 /etc/config/dockerd
-/etc/config/fstab
 /etc/config/uhttpd
 /boot/config.txt
 /opt/homeassistant/compose.yaml
