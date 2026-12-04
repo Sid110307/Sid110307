@@ -5,6 +5,7 @@ config wifi-device 'radio0'
 	option band '5g'
 	option channel 'auto'
 	option htmode 'NOHT'
+	option disabled '1'
 
 config wifi-iface 'default_radio0'
 	option device 'radio0'
