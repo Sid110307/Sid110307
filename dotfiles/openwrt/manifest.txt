@@ -18,7 +18,6 @@
 /usr/bin/netwatch.sh
 /usr/bin/stardew-backup
 /usr/bin/stardew-console
-/usr/bin/dotfiles-sync
 /opt/stardew/compose.yml
 /opt/stardew/Dockerfile
 /opt/stardew/entrypoint.sh
