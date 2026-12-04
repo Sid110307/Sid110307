@@ -1,15 +1,16 @@
 set $refresh_i3status killall -SIGUSR1 i3status
 set $mod Mod4
+set $wallpaper $HOME/Documents/calvin-and-hobbes.png
 
-font pango:FontAwesome, System San Francisco Display 10
+font pango:JetBrainsMono NFP, FontAwesome 10
 
 exec --no-startup-id dex --autostart --environment i3
-exec --no-startup-id feh --bg-scale /home/sid/Documents/calvin-and-hobbes.png
+exec --no-startup-id feh --bg-scale $wallpaper
 exec_always --no-startup-id picom-bc
 exec --no-startup-id nm-applet
 exec --no-startup-id Discord --start-minimized
-exec --no-startup-id dunst -conf /home/sid/.config/dunst/dunstrc
-exec --no-startup-id /home/sid/.local/share/JetBrains/Toolbox/bin/jetbrains-toolbox --minimize
+exec --no-startup-id dunst
+exec --no-startup-id $HOME/.local/share/JetBrains/Toolbox/bin/jetbrains-toolbox --minimize
 exec_always --no-startup-id numlockx on
 exec_always --no-startup-id $HOME/.config/polybar/launch
 
@@ -107,7 +108,7 @@ mode "resize" {
 }
 
 bindsym $mod+r mode "resize"
-bindsym $mod+Shift+l exec "i3lock -i /home/sid/Documents/calvin-and-hobbes.png -fbe"
+bindsym $mod+Shift+l exec "i3lock -i $wallpaper -fbe"
 
 set $bg_color #2f343f
 set $unfocused_bg_color #22262e
@@ -122,14 +123,3 @@ client.focused_inactive $inactive_bg_color $inactive_bg_color $inactive_text_col
 client.urgent $urgent_bg_color $urgent_bg_color $text_color #00ff00
 
 hide_edge_borders smart
-
-# bar {
-# 	colors {
-# 			background $bg_color
-# 			separator #757575
-# 			focused_workspace $bg_color $bg_color $text_color
-# 			inactive_workspace $inactive_bg_color $inactive_bg_color $inactive_text_color
-# 			urgent_workspace $urgent_bg_color $urgent_bg_color $text_color
-# 	}
-# }
-

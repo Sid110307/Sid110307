@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 
 polybar-msg cmd quit
-MONITOR=$(polybar --list-monitors | cut -d ":" -f1)
-polybar status-bar 2>&1 | tee /tmp/polybar.log & disown
-echo "Bar launched."
+while pgrep -u "$UID" -x polybar >/dev/null; do sleep 0.2; done
 
+for monitor in $(polybar --list-monitors | cut -d ":" -f1); do
+    MONITOR=$monitor polybar status-bar 2>&1 | tee -a "/tmp/polybar-$monitor.log" & disown
+done
+echo "Bar launched."

@@ -1,15 +1,20 @@
-local options = {
+local clang_format = { "clang_format" }
+local prettier = { "prettier" }
+
+return {
   formatters_by_ft = {
     lua = { "stylua" },
-    -- css = { "prettier" },
-    -- html = { "prettier" },
+    c = clang_format,
+    cpp = clang_format,
+    javascript = prettier,
+    typescript = prettier,
+    json = prettier,
+    html = prettier,
+    css = prettier,
+    markdown = prettier,
   },
 
-  -- format_on_save = {
-  --   -- These options will be passed to conform.format()
-  --   timeout_ms = 500,
-  --   lsp_fallback = true,
-  -- },
+  formatters = {
+    clang_format = { prepend_args = { "-style=Google" } },
+  },
 }
-
-require("conform").setup(options)
