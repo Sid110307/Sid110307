@@ -25,3 +25,11 @@
 /opt/stardew/src/HeadlessHost/manifest.json
 /root/restore/pre-upgrade.sh
 /root/restore/post-upgrade.sh
+/etc/logrotate.d/router
+/etc/config/dockerd
+/etc/config/fstab
+/etc/config/uhttpd
+/boot/config.txt
+/opt/homeassistant/compose.yaml
+/opt/caddy/docker-compose.yml
+/opt/paperless/docker-compose.yml
