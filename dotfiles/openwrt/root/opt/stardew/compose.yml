@@ -1,0 +1,20 @@
+services:
+  stardew:
+    image: stardew-host
+    container_name: stardew
+    restart: unless-stopped
+    cpus: 2.0
+    tty: true
+    stdin_open: true
+    ports:
+      - "24642:24642/udp"
+    volumes:
+      - /opt/stardew/game:/game
+      - /opt/stardew/config:/config
+
+  playit:
+    image: ghcr.io/playit-cloud/playit-agent:latest
+    container_name: stardew-playit
+    restart: unless-stopped
+    network_mode: host
+    env_file: /opt/stardew/playit.env

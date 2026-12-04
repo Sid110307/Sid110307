@@ -1,0 +1,20 @@
+# Put your custom commands here that should be executed once
+# the system init finished. By default this file does nothing.
+
+sleep 5
+
+for cpu in /sys/devices/system/cpu/cpu[0-3]; do
+    echo schedutil > "$cpu/cpufreq/scaling_governor" 2>/dev/null
+done
+
+ethtool -G eth2 rx 512 2>/dev/null
+
+
+if [ -r /root/restore/enabled-services.txt ]; then
+	while read -r s; do
+		[ -x "/etc/init.d/$s" ] || continue
+		/etc/init.d/"$s" enabled || { /etc/init.d/"$s" enable; /etc/init.d/"$s" start; }
+	done < /root/restore/enabled-services.txt
+fi
+
+exit 0

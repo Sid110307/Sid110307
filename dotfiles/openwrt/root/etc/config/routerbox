@@ -1,0 +1,9 @@
+
+config routerbox 'main'
+	option wan_interface 'wan'
+	option interval '2'
+	option dns_service 'dnsmasq'
+	option ping_host '1.1.1.1'
+	option dns_test_name 'openwrt.org'
+	option dns_probe_interval '30'
+	option ping_probe_interval '30'

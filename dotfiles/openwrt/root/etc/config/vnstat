@@ -1,0 +1,9 @@
+
+config vnstat
+	list interface 'br-lan'
+	list interface 'eth0'
+	list interface 'eth1'
+	list interface 'eth2'
+	list interface 'pppoe-wan'
+	list interface 'tailscale0'
+

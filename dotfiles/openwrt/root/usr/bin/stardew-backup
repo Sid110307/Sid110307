@@ -1,0 +1,3 @@
+#!/bin/sh
+tar czf /opt/stardew/backups/saves-$(date +%F).tgz -C /opt/stardew/config/StardewValley Saves
+find /opt/stardew/backups -maxdepth 1 -name "saves-*.tgz" -mtime +7 -delete

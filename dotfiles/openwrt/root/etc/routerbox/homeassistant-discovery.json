@@ -1,0 +1,137 @@
+{
+  "dev": {
+    "ids": ["routerbox_openwrt"],
+    "name": "RouterBox",
+    "mf": "OpenWrt",
+    "mdl": "Raspberry Pi 5 Model B",
+    "configuration_url": "http://192.168.0.1/"
+  },
+  "o": {
+    "name": "routerboxd",
+    "sw": "1.0"
+  },
+  "state_topic": "routerbox/status",
+  "cmps": {
+    "wan": {
+      "p": "binary_sensor",
+      "name": "WAN",
+      "unique_id": "routerbox_wan",
+      "device_class": "connectivity",
+      "value_template": "{{ 'ON' if value_json.wan_up else 'OFF' }}"
+    },
+    "internet": {
+      "p": "binary_sensor",
+      "name": "Internet",
+      "unique_id": "routerbox_internet",
+      "device_class": "connectivity",
+      "value_template": "{{ 'ON' if value_json.internet_ok else 'OFF' }}"
+    },
+    "dns": {
+      "p": "binary_sensor",
+      "name": "DNS",
+      "unique_id": "routerbox_dns",
+      "device_class": "connectivity",
+      "value_template": "{{ 'ON' if value_json.dns_ok else 'OFF' }}"
+    },
+    "wan_ip": {
+      "p": "sensor",
+      "name": "WAN IP",
+      "unique_id": "routerbox_wan_ip",
+      "value_template": "{{ value_json.wan_ip }}",
+      "icon": "mdi:ip-network"
+    },
+    "latency": {
+      "p": "sensor",
+      "name": "Latency",
+      "unique_id": "routerbox_latency",
+      "device_class": "duration",
+      "unit_of_measurement": "ms",
+      "state_class": "measurement",
+      "value_template": "{{ value_json.latency_ms }}"
+    },
+    "download": {
+      "p": "sensor",
+      "name": "Download",
+      "unique_id": "routerbox_download",
+      "device_class": "data_rate",
+      "unit_of_measurement": "kbit/s",
+      "state_class": "measurement",
+      "value_template": "{{ value_json.rx_kbps }}"
+    },
+    "upload": {
+      "p": "sensor",
+      "name": "Upload",
+      "unique_id": "routerbox_upload",
+      "device_class": "data_rate",
+      "unit_of_measurement": "kbit/s",
+      "state_class": "measurement",
+      "value_template": "{{ value_json.tx_kbps }}"
+    },
+    "clients": {
+      "p": "sensor",
+      "name": "Clients",
+      "unique_id": "routerbox_clients",
+      "state_class": "measurement",
+      "value_template": "{{ value_json.clients }}",
+      "icon": "mdi:devices"
+    },
+    "cpu_temperature": {
+      "p": "sensor",
+      "name": "CPU Temperature",
+      "unique_id": "routerbox_cpu_temperature",
+      "device_class": "temperature",
+      "unit_of_measurement": "°C",
+      "state_class": "measurement",
+      "value_template": "{{ value_json.cpu_temp_c }}"
+    },
+    "memory": {
+      "p": "sensor",
+      "name": "Memory Usage",
+      "unique_id": "routerbox_memory",
+      "unit_of_measurement": "%",
+      "state_class": "measurement",
+      "value_template": "{{ value_json.mem_used_pct }}",
+      "icon": "mdi:memory"
+    },
+    "load": {
+      "p": "sensor",
+      "name": "Load 1m",
+      "unique_id": "routerbox_load1",
+      "state_class": "measurement",
+      "value_template": "{{ value_json.load1 }}",
+      "icon": "mdi:cpu-64-bit"
+    },
+    "uptime": {
+      "p": "sensor",
+      "name": "Uptime",
+      "unique_id": "routerbox_uptime",
+      "device_class": "duration",
+      "unit_of_measurement": "s",
+      "state_class": "measurement",
+      "value_template": "{{ value_json.uptime_s }}"
+    },
+    "restart_dns": {
+      "p": "button",
+      "name": "Restart DNS",
+      "unique_id": "routerbox_restart_dns",
+      "command_topic": "routerbox/cmd/dns",
+      "payload_press": "restart"
+    },
+    "reconnect_wan": {
+      "p": "button",
+      "name": "Reconnect WAN",
+      "unique_id": "routerbox_reconnect_wan",
+      "command_topic": "routerbox/cmd/wan",
+      "payload_press": "reconnect"
+    },
+    "reboot": {
+      "p": "button",
+      "name": "Reboot Router",
+      "unique_id": "routerbox_reboot",
+      "command_topic": "routerbox/cmd/reboot",
+      "payload_press": "CONFIRM",
+      "device_class": "restart",
+      "enabled_by_default": false
+    }
+  }
+}

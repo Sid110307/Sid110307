@@ -1,0 +1,2 @@
+#!/bin/sh
+exec docker exec -it stardew tmux attach -t smapi

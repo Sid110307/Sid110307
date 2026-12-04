@@ -1,0 +1,4 @@
+* * * * * /usr/libexec/blockpage-expire.sh
+0 */3 * * * /usr/bin/python3 /opt/lion-circuits-monitor/monitor.py >> /tmp/lion-circuits-monitor.log 2>&1
+0 4 * * * /usr/bin/stardew-backup
+0 5 * * 0 /usr/bin/dotfiles-sync >> /tmp/dotfiles-sync.log 2>&1

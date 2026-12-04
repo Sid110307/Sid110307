@@ -1,0 +1,283 @@
+#!/usr/bin/ucode
+'use strict';
+
+import * as fs from 'fs';
+import * as ubus from 'ubus';
+import * as uloop from 'uloop';
+import * as socket from 'socket';
+import { cursor } from 'uci';
+import { openlog, syslog, LOG_INFO, LOG_WARNING, LOG_USER } from 'log';
+
+const BROKER_HOST = '127.0.0.1';
+const BROKER_PORT = 1885;
+const PREFIX = getenv('ROUTERBOX_PREFIX') || 'routerbox';
+const HA_ENABLED = PREFIX == 'routerbox';
+const HA_TOPIC = 'homeassistant/device/routerbox/config';
+const HA_FILE = '/etc/routerbox/homeassistant-discovery.json';
+
+openlog('routerbox', 0, LOG_USER);
+function log(msg) { syslog(LOG_INFO, msg); }
+
+let cfg = {};
+{
+	let c = cursor();
+	let get = (k, d) => c.get('routerbox', 'main', k) ?? d;
+	cfg.wan = get('wan_interface', 'wan');
+	cfg.interval = max(+get('interval', 2), 1);
+	cfg.dns_service = get('dns_service', 'dnsmasq');
+	cfg.ping_host = get('ping_host', '1.1.1.1');
+	cfg.dns_name = get('dns_test_name', 'openwrt.org');
+	cfg.dns_probe = max(+get('dns_probe_interval', 30), 2);
+	cfg.ping_probe = max(+get('ping_probe_interval', 30), 2);
+}
+
+function shq(s) { return "'" + replace(s, "'", "'\\''") + "'"; }
+function num(v) { return (v == null || v != v) ? 0 : v; }
+function compact(o) {
+	let s = sprintf('%J', o);
+	s = replace(s, /": /g, '":');
+	s = replace(s, /, "/g, ',"');
+	s = replace(s, /^\{ /, '{');
+	return replace(s, / \}$/, '}');
+}
+function r1(v) { return int(v * 10 + 0.5) / 10.0; }
+function r2(v) { return int(v * 100 + 0.5) / 100.0; }
+
+/* ---- minimal MQTT 3.1.1 client (QoS 0) ---- */
+
+let bus = ubus.connect();
+let last_rx = 0, last_tx = 0, last_ts = 0, last_clients = null;
+let dns_ok = null, ping_ok = null, ping_ms = 0;
+let sock = null, handle = null, rxbuf = '', connected = false;
+let keepalive = null;
+let drop, connect, handle_command;
+
+function str16(s) { let n = length(s); return chr(n >> 8, n & 255) + s; }
+
+function varint(n) {
+	let s = '';
+	while (true) {
+		let b = n % 128;
+		n = int(n / 128);
+		if (n > 0) b |= 128;
+		s += chr(b);
+		if (n <= 0) break;
+	}
+	return s;
+}
+
+function send_packet(first, body) {
+	if (!sock) return false;
+	return sock.send(chr(first) + varint(length(body)) + body) != null;
+}
+
+function publish(topic, payload, retain) {
+	if (!connected) return;
+	if (!send_packet(0x30 | (retain ? 1 : 0), str16(topic) + payload))
+		drop('send failed');
+}
+
+function event(kind, message) {
+	publish(`${PREFIX}/event`, compact({ type: kind, message }), false);
+}
+
+function publish_discovery() {
+	if (!HA_ENABLED) return;
+	let body = fs.readfile(HA_FILE);
+	if (body) publish(HA_TOPIC, body, true);
+}
+
+function subscribe(topics) {
+	let body = chr(0, 1);
+	for (let t in topics) body += str16(t) + chr(0);
+	send_packet(0x82, body);
+}
+
+drop = function(reason) {
+	if (handle) { handle.delete(); handle = null; }
+	if (sock) { sock.close(); sock = null; }
+	if (keepalive) keepalive.cancel();
+	if (connected) log(`MQTT disconnected: ${reason}`);
+	connected = false;
+	rxbuf = '';
+	uloop.timer(2000, connect);
+};
+
+function on_message(topic, payload) {
+	if (topic == 'homeassistant/status') {
+		if (payload == 'online') publish_discovery();
+		return;
+	}
+	handle_command(topic, payload);
+}
+
+function on_readable() {
+	let d = sock.recv(4096);
+	if (!d) return drop('closed by broker');
+	rxbuf += d;
+	while (length(rxbuf) >= 2) {
+		let rem = 0, mul = 1, i = 1, ok = false;
+		while (i < 5 && i < length(rxbuf)) {
+			let b = ord(rxbuf, i);
+			rem += (b & 127) * mul;
+			mul *= 128;
+			i++;
+			if (!(b & 128)) { ok = true; break; }
+		}
+		if (!ok || length(rxbuf) < i + rem) break;
+		let first = ord(rxbuf, 0), body = substr(rxbuf, i, rem);
+		rxbuf = substr(rxbuf, i + rem);
+		let type = first >> 4;
+		if (type == 3) {
+			let tl = (ord(body, 0) << 8) | ord(body, 1);
+			on_message(substr(body, 2, tl), substr(body, 2 + tl));
+		}
+	}
+}
+
+connect = function() {
+	sock = socket.connect(BROKER_HOST, BROKER_PORT, null, 3000);
+	if (!sock) {
+		sock = null;
+		uloop.timer(2000, connect);
+		return;
+	}
+	let cid = `routerboxd-${PREFIX}-${time()}`;
+	let ok = send_packet(0x10, str16('MQTT') + chr(4, 2, 0, 60) + str16(cid));
+	let ack = ok ? sock.recv(4) : null;
+	if (!ack || length(ack) < 4 || ord(ack, 0) != 0x20 || ord(ack, 3) != 0) {
+		sock.close();
+		sock = null;
+		uloop.timer(2000, connect);
+		return;
+	}
+	connected = true;
+	handle = uloop.handle(sock, on_readable, uloop.ULOOP_READ);
+	keepalive = uloop.timer(25000, function() {
+		if (connected) send_packet(0xc0, '');
+		this.set(25000);
+	});
+	let topics = [`${PREFIX}/cmd/#`];
+	if (HA_ENABLED) push(topics, 'homeassistant/status');
+	subscribe(topics);
+	publish_discovery();
+	last_clients = null;
+	log('MQTT connected');
+};
+
+/* ---- commands ---- */
+
+handle_command = function(topic, payload) {
+	let key = `${topic}:${payload}`;
+	if (key == `${PREFIX}/cmd/dns:restart`) {
+		log(`Restarting DNS service: ${cfg.dns_service}`);
+		uloop.process('/etc/init.d/' + cfg.dns_service, ['restart'], null, (code) =>
+			event(code == 0 ? 'ok' : 'error', code == 0 ? 'DNS restarted' : 'DNS restart failed'));
+	} else if (key == `${PREFIX}/cmd/wan:reconnect`) {
+		log(`Reconnecting WAN interface: ${cfg.wan}`);
+		bus.call(`network.interface.${cfg.wan}`, 'down');
+		uloop.timer(1000, () => {
+			let r = bus.call(`network.interface.${cfg.wan}`, 'up');
+			event(r != null || bus.error() == null ? 'ok' : 'error',
+			      r != null || bus.error() == null ? 'WAN reconnect requested' : 'WAN reconnect failed');
+		});
+	} else if (key == `${PREFIX}/cmd/reboot:CONFIRM`) {
+		log('Reboot requested by BOX-3');
+		event('ok', 'Router rebooting');
+		uloop.timer(1000, () => uloop.process('/sbin/reboot', [], null, () => {}));
+	} else {
+		log(`Rejected MQTT command: ${topic} [${payload}]`);
+		event('error', 'Command rejected');
+	}
+};
+
+/* ---- probes (cached, run less often than the status tick) ---- */
+
+const PINGOUT = `/tmp/routerboxd-${PREFIX}.ping`;
+
+function probe_dns() {
+	uloop.process('/bin/sh', ['-c', `nslookup ${shq(cfg.dns_name)} 127.0.0.1 >/dev/null 2>&1`], null,
+		(code) => { dns_ok = (code == 0); });
+}
+
+function probe_ping() {
+	uloop.process('/bin/sh', ['-c', `ping -c 1 -W 1 ${shq(cfg.ping_host)} >${PINGOUT} 2>&1`], null,
+		(code) => {
+			ping_ok = (code == 0);
+			ping_ms = 0;
+			if (ping_ok) {
+				let m = match(fs.readfile(PINGOUT) ?? '', /time=([0-9.]+)/);
+				if (m) ping_ms = +m[1];
+			}
+		});
+}
+
+/* ---- status ---- */
+
+
+function read_clients() {
+	let list = [], count = 0;
+	let data = fs.readfile('/tmp/dhcp.leases');
+	if (data) {
+		for (let line in split(trim(data), '\n')) {
+			if (!line) continue;
+			count++;
+			let f = split(line, ' ');
+			if (length(list) >= 16 || !f[2]) continue;
+			push(list, { name: (!f[3] || f[3] == '*') ? f[2] : f[3], ip: f[2] });
+		}
+	}
+	return { count, list };
+}
+
+function tick() {
+	let sys = bus.call('system', 'info') ?? {};
+	let wan = bus.call(`network.interface.${cfg.wan}`, 'status') ?? {};
+	let dev = wan.l3_device ? (bus.call('network.device', 'status', { name: wan.l3_device }) ?? {}) : {};
+	let st = dev.statistics ?? {};
+	let rx = num(st.rx_bytes), tx = num(st.tx_bytes), now = time();
+
+	let rx_kbps = 0, tx_kbps = 0;
+	if (last_ts > 0 && now > last_ts && rx >= last_rx && tx >= last_tx) {
+		let el = now - last_ts;
+		rx_kbps = r1((rx - last_rx) * 8 / (el * 1000.0));
+		tx_kbps = r1((tx - last_tx) * 8 / (el * 1000.0));
+	}
+	last_rx = rx; last_tx = tx; last_ts = now;
+
+	let mem = sys.memory ?? {};
+	let mem_pct = mem.total > 0 ? r1(100.0 * (mem.total - mem.free - mem.buffered - mem.cached) / mem.total) : 0;
+	let temp = +(fs.readfile('/sys/class/thermal/thermal_zone0/temp') ?? 0);
+	let cl = read_clients();
+
+	publish(`${PREFIX}/status`, compact({
+		wan_up: wan.up == true,
+		wan_ip: wan['ipv4-address']?.[0]?.address ?? '-',
+		internet_ok: ping_ok == true,
+		dns_ok: dns_ok == true,
+		latency_ms: ping_ms,
+		rx_kbps, tx_kbps,
+		clients: cl.count,
+		cpu_temp_c: r1(temp / 1000.0),
+		mem_used_pct: mem_pct,
+		load1: r2(num(sys.load?.[0]) / 65536.0),
+		uptime_s: num(sys.uptime),
+		timestamp: now
+	}), true);
+
+	let cj = sprintf('%J', { clients: cl.list });
+	if (cj != last_clients) {
+		last_clients = cj;
+		publish(`${PREFIX}/status/clients`, cj, true);
+	}
+}
+
+uloop.init();
+connect();
+probe_dns();
+probe_ping();
+uloop.timer(cfg.dns_probe * 1000, function() { probe_dns(); this.set(cfg.dns_probe * 1000); });
+uloop.timer(cfg.ping_probe * 1000, function() { probe_ping(); this.set(cfg.ping_probe * 1000); });
+uloop.timer(1500, function() { tick(); this.set(cfg.interval * 1000); });
+log(`Started; WAN=${cfg.wan} interval=${cfg.interval}s prefix=${PREFIX}`);
+uloop.run();

@@ -1,0 +1,24 @@
+#!/bin/sh
+
+[ "$ACTION" = "ifup" ] || exit 0
+[ "$INTERFACE" = "wan" ] || exit 0
+
+LOCK=/tmp/adguard-wan-restart.lock
+
+mkdir "$LOCK" 2>/dev/null || exit 0
+
+(
+    trap 'rmdir "$LOCK"' EXIT
+
+    i=0
+    while [ "$i" -lt 15 ]; do
+        ip route get 1.1.1.1 >/dev/null 2>&1 && break
+        sleep 1
+        i=$((i + 1))
+    done
+
+    ip route get 1.1.1.1 >/dev/null 2>&1 || exit 0
+
+    sleep 2
+    /etc/init.d/adguardhome restart
+) &

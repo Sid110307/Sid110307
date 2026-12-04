@@ -1,0 +1,9 @@
+{
+  "Name": "HeadlessHost",
+  "Author": "local",
+  "Version": "1.0.0",
+  "Description": "Loads a save as multiplayer host on start, freezes time, auto-readies the host for sleep.",
+  "UniqueID": "local.HeadlessHost",
+  "EntryDll": "HeadlessHost.dll",
+  "MinimumApiVersion": "4.0.0"
+}
