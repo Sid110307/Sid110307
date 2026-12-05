@@ -18,7 +18,7 @@ services:
       - /opt/stardew/config:/config
 
   playit:
-    image: ghcr.io/playit-cloud/playit-agent:latest
+    image: ghcr.io/playit-cloud/playit-agent:2.1.0
     container_name: stardew-playit
     restart: unless-stopped
     logging:
