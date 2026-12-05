@@ -16,35 +16,34 @@ namespace HeadlessHost
     public class ModEntry : Mod
     {
         private Config cfg;
-        private bool freeze;
+        private bool? forced;
         private bool loadStarted;
+
+        private bool Frozen => forced ?? (cfg.FreezeTime && Game1.otherFarmers.Count == 0);
         private int titleTicks;
 
         public override void Entry(IModHelper helper)
         {
             cfg = helper.ReadConfig<Config>();
-            freeze = cfg.FreezeTime;
             helper.Events.GameLoop.UpdateTicking += OnUpdateTicking;
             helper.Events.GameLoop.UpdateTicked += OnUpdateTicked;
             helper.ConsoleCommands.Add("server_status", "Show in-game time, date and players online.", (name, args) =>
             {
                 if (!Context.IsWorldReady) { Monitor.Log("No world loaded yet.", LogLevel.Info); return; }
                 var names = string.Join(", ", System.Linq.Enumerable.Select(Game1.getOnlineFarmers(), f => f.Name));
-                Monitor.Log($"{Game1.currentSeason} {Game1.dayOfMonth} Y{Game1.year}, time {Game1.timeOfDay}, freeze {(freeze ? "ON" : "OFF")}, online: {names}", LogLevel.Info);
+                Monitor.Log($"{Game1.currentSeason} {Game1.dayOfMonth} Y{Game1.year}, time {Game1.timeOfDay}, freeze {(Frozen ? "ON" : "OFF")}{(forced.HasValue ? " (forced)" : " (auto)")}, online: {names}", LogLevel.Info);
             });
-            helper.ConsoleCommands.Add("server_freeze", "Freeze or unfreeze in-game time. Usage: server_freeze [on|off]", (name, args) =>
+            helper.ConsoleCommands.Add("server_freeze", "Force time frozen or running, or go back to automatic (frozen only while nobody has joined). Usage: server_freeze [on|off|auto]", (name, args) =>
             {
-                if (args.Length > 0)
-                    freeze = args[0].ToLowerInvariant() is "on" or "1" or "true";
-                else
-                    freeze = !freeze;
-                Monitor.Log($"Time freeze is {(freeze ? "ON" : "OFF")}.", LogLevel.Info);
+                var a = args.Length > 0 ? args[0].ToLowerInvariant() : "auto";
+                forced = a is "on" or "1" or "true" ? true : a is "off" or "0" or "false" ? false : (bool?)null;
+                Monitor.Log($"Time freeze is {(forced.HasValue ? (forced.Value ? "forced ON" : "forced OFF") : "automatic")}.", LogLevel.Info);
             });
         }
 
         private void OnUpdateTicking(object sender, UpdateTickingEventArgs e)
         {
-            if (freeze && Context.IsWorldReady)
+            if (Context.IsWorldReady && Frozen)
                 Game1.gameTimeInterval = 0;
         }
 
