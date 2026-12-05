@@ -1,7 +1,7 @@
 #!/bin/sh
 # Full backup to /tmp, then a minimal keep-list for sysupgrade (the boot partition is only 64 MB).
 D=/root/restore
-cp /etc/sysupgrade.conf $D/sysupgrade.conf.full
+grep -q "minimal keep-list" /etc/sysupgrade.conf || cp /etc/sysupgrade.conf $D/sysupgrade.conf.full
 apk info | sort > $D/apk-installed.txt
 grep -v "^#" /etc/apk/world | sort > $D/apk-world.txt
 pip freeze > $D/pip-freeze.txt 2>/dev/null

@@ -1,2 +1,3 @@
 #!/bin/sh
-exec docker exec -it stardew tmux attach -t smapi
+# Interactive SMAPI console. Leave with Ctrl-b then d. Prefer: sdv <command>
+exec docker exec -it -e TERM=xterm-256color stardew tmux attach -d -t smapi

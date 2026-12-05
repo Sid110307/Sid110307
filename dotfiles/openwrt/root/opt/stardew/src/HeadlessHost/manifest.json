@@ -1,9 +1,10 @@
 {
   "Name": "HeadlessHost",
   "Author": "local",
-  "Version": "1.0.0",
-  "Description": "Loads a save as multiplayer host on start, freezes time, auto-readies the host for sleep.",
+  "Version": "1.4.0",
+  "Description": "Loads a save as multiplayer host on start, freezes time, auto-readies the host for sleep, keeps the host bot hidden, parked in the Desert without quests, and takes !freeze and !status in chat.",
   "UniqueID": "local.HeadlessHost",
   "EntryDll": "HeadlessHost.dll",
   "MinimumApiVersion": "4.0.0"
 }
+

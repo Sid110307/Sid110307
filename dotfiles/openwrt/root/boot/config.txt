@@ -14,3 +14,4 @@ include distroconfig.txt
 # Place your custom settings here.
 dtparam=i2c1=on
 
+dtoverlay=disable-wifi-pi5
