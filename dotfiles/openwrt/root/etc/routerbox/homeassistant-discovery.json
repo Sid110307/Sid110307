@@ -1,6 +1,8 @@
 {
   "dev": {
-    "ids": ["routerbox_openwrt"],
+    "ids": [
+      "routerbox_openwrt"
+    ],
     "name": "RouterBox",
     "mf": "OpenWrt",
     "mdl": "Raspberry Pi 5 Model B",
@@ -132,6 +134,94 @@
       "payload_press": "CONFIRM",
       "device_class": "restart",
       "enabled_by_default": false
+    },
+    "ups_battery": {
+      "p": "sensor",
+      "name": "UPS Battery",
+      "unique_id": "routerbox_ups_battery",
+      "device_class": "battery",
+      "unit_of_measurement": "%",
+      "state_class": "measurement",
+      "value_template": "{{ value_json.ups_percent }}",
+      "availability": [
+        {
+          "topic": "routerbox/status",
+          "value_template": "{{ 'online' if value_json.ups_ok else 'offline' }}"
+        }
+      ]
+    },
+    "ups_voltage": {
+      "p": "sensor",
+      "name": "UPS Battery Voltage",
+      "unique_id": "routerbox_ups_voltage",
+      "device_class": "voltage",
+      "unit_of_measurement": "V",
+      "state_class": "measurement",
+      "value_template": "{{ value_json.ups_voltage_v }}",
+      "availability": [
+        {
+          "topic": "routerbox/status",
+          "value_template": "{{ 'online' if value_json.ups_ok else 'offline' }}"
+        }
+      ]
+    },
+    "ups_current": {
+      "p": "sensor",
+      "name": "UPS Battery Current",
+      "unique_id": "routerbox_ups_current",
+      "device_class": "current",
+      "unit_of_measurement": "A",
+      "state_class": "measurement",
+      "value_template": "{{ value_json.ups_current_a }}",
+      "availability": [
+        {
+          "topic": "routerbox/status",
+          "value_template": "{{ 'online' if value_json.ups_ok else 'offline' }}"
+        }
+      ],
+      "enabled_by_default": false
+    },
+    "ups_runtime": {
+      "p": "sensor",
+      "name": "UPS Runtime Left",
+      "unique_id": "routerbox_ups_runtime",
+      "device_class": "duration",
+      "unit_of_measurement": "min",
+      "state_class": "measurement",
+      "value_template": "{{ value_json.ups_runtime_min }}",
+      "availability": [
+        {
+          "topic": "routerbox/status",
+          "value_template": "{{ 'online' if value_json.ups_ok else 'offline' }}"
+        }
+      ],
+      "enabled_by_default": false
+    },
+    "mains_power": {
+      "p": "binary_sensor",
+      "name": "Mains Power",
+      "unique_id": "routerbox_mains_power",
+      "device_class": "power",
+      "value_template": "{{ 'ON' if value_json.ups_mains else 'OFF' }}",
+      "availability": [
+        {
+          "topic": "routerbox/status",
+          "value_template": "{{ 'online' if value_json.ups_ok else 'offline' }}"
+        }
+      ]
+    },
+    "ups_charging": {
+      "p": "binary_sensor",
+      "name": "UPS Charging",
+      "unique_id": "routerbox_ups_charging",
+      "device_class": "battery_charging",
+      "value_template": "{{ 'ON' if value_json.ups_charging else 'OFF' }}",
+      "availability": [
+        {
+          "topic": "routerbox/status",
+          "value_template": "{{ 'online' if value_json.ups_ok else 'offline' }}"
+        }
+      ]
     }
   }
 }

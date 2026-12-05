@@ -14,6 +14,7 @@ const PREFIX = getenv('ROUTERBOX_PREFIX') || 'routerbox';
 const HA_ENABLED = PREFIX == 'routerbox';
 const HA_TOPIC = 'homeassistant/device/routerbox/config';
 const HA_FILE = '/etc/routerbox/homeassistant-discovery.json';
+const UPS_FILE = '/tmp/ups.json';
 
 openlog('routerbox', 0, LOG_USER);
 function log(msg) { syslog(LOG_INFO, msg); }
@@ -214,6 +215,13 @@ function probe_ping() {
 
 /* ---- status ---- */
 
+function read_ups() {
+	let st = fs.stat(UPS_FILE);
+	if (!st || time() - st.mtime > 15) return null;
+	let u = json(fs.readfile(UPS_FILE) ?? '');
+	return type(u) == 'object' ? u : null;
+}
+
 
 function read_clients() {
 	let list = [], count = 0;
@@ -250,7 +258,19 @@ function tick() {
 	let temp = +(fs.readfile('/sys/class/thermal/thermal_zone0/temp') ?? 0);
 	let cl = read_clients();
 
+	let ups = read_ups();
+	let upsf = ups ? {
+		ups_ok: true,
+		ups_percent: r1(num(ups.percent)),
+		ups_voltage_v: r2(num(ups.voltage_v)),
+		ups_current_a: r2(num(ups.current_a)),
+		ups_mains: ups.mains == true,
+		ups_charging: ups.charging == true,
+		ups_runtime_min: int(num(ups.runtime_min))
+	} : { ups_ok: false };
+
 	publish(`${PREFIX}/status`, compact({
+		...upsf,
 		wan_up: wan.up == true,
 		wan_ip: wan['ipv4-address']?.[0]?.address ?? '-',
 		internet_ok: ping_ok == true,
