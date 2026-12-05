@@ -7,7 +7,6 @@
 /etc/config/nlbwmon
 /etc/config/vnstat
 /etc/config/system
-/etc/config/wireless
 /etc/hotplug.d/iface/95-adguard-wan
 /etc/init.d/routerboxd
 /etc/init.d/routerbox-mqtt
