@@ -15,3 +15,5 @@ include distroconfig.txt
 dtparam=i2c1=on
 
 dtoverlay=disable-wifi-pi5
+dtparam=pciex1_gen=3
+usb_max_current_enable=1

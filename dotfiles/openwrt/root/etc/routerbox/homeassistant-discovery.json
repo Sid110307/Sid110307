@@ -1,227 +1,381 @@
 {
-  "dev": {
-    "ids": [
-      "routerbox_openwrt"
-    ],
-    "name": "RouterBox",
-    "mf": "OpenWrt",
-    "mdl": "Raspberry Pi 5 Model B",
-    "configuration_url": "http://192.168.0.1/"
+ "dev": {
+  "ids": [
+   "routerbox_openwrt"
+  ],
+  "name": "RouterBox",
+  "mf": "OpenWrt",
+  "mdl": "Raspberry Pi 5 Model B",
+  "configuration_url": "http://192.168.0.1/"
+ },
+ "o": {
+  "name": "routerboxd",
+  "sw": "1.0"
+ },
+ "state_topic": "routerbox/status",
+ "cmps": {
+  "wan": {
+   "p": "binary_sensor",
+   "name": "WAN",
+   "unique_id": "routerbox_wan",
+   "device_class": "connectivity",
+   "value_template": "{{ 'ON' if value_json.wan_up else 'OFF' }}"
   },
-  "o": {
-    "name": "routerboxd",
-    "sw": "1.0"
+  "internet": {
+   "p": "binary_sensor",
+   "name": "Internet",
+   "unique_id": "routerbox_internet",
+   "device_class": "connectivity",
+   "value_template": "{{ 'ON' if value_json.internet_ok else 'OFF' }}"
   },
-  "state_topic": "routerbox/status",
-  "cmps": {
-    "wan": {
-      "p": "binary_sensor",
-      "name": "WAN",
-      "unique_id": "routerbox_wan",
-      "device_class": "connectivity",
-      "value_template": "{{ 'ON' if value_json.wan_up else 'OFF' }}"
-    },
-    "internet": {
-      "p": "binary_sensor",
-      "name": "Internet",
-      "unique_id": "routerbox_internet",
-      "device_class": "connectivity",
-      "value_template": "{{ 'ON' if value_json.internet_ok else 'OFF' }}"
-    },
-    "dns": {
-      "p": "binary_sensor",
-      "name": "DNS",
-      "unique_id": "routerbox_dns",
-      "device_class": "connectivity",
-      "value_template": "{{ 'ON' if value_json.dns_ok else 'OFF' }}"
-    },
-    "wan_ip": {
-      "p": "sensor",
-      "name": "WAN IP",
-      "unique_id": "routerbox_wan_ip",
-      "value_template": "{{ value_json.wan_ip }}",
-      "icon": "mdi:ip-network"
-    },
-    "latency": {
-      "p": "sensor",
-      "name": "Latency",
-      "unique_id": "routerbox_latency",
-      "device_class": "duration",
-      "unit_of_measurement": "ms",
-      "state_class": "measurement",
-      "value_template": "{{ value_json.latency_ms }}"
-    },
-    "download": {
-      "p": "sensor",
-      "name": "Download",
-      "unique_id": "routerbox_download",
-      "device_class": "data_rate",
-      "unit_of_measurement": "kbit/s",
-      "state_class": "measurement",
-      "value_template": "{{ value_json.rx_kbps }}"
-    },
-    "upload": {
-      "p": "sensor",
-      "name": "Upload",
-      "unique_id": "routerbox_upload",
-      "device_class": "data_rate",
-      "unit_of_measurement": "kbit/s",
-      "state_class": "measurement",
-      "value_template": "{{ value_json.tx_kbps }}"
-    },
-    "clients": {
-      "p": "sensor",
-      "name": "Clients",
-      "unique_id": "routerbox_clients",
-      "state_class": "measurement",
-      "value_template": "{{ value_json.clients }}",
-      "icon": "mdi:devices"
-    },
-    "cpu_temperature": {
-      "p": "sensor",
-      "name": "CPU Temperature",
-      "unique_id": "routerbox_cpu_temperature",
-      "device_class": "temperature",
-      "unit_of_measurement": "°C",
-      "state_class": "measurement",
-      "value_template": "{{ value_json.cpu_temp_c }}"
-    },
-    "memory": {
-      "p": "sensor",
-      "name": "Memory Usage",
-      "unique_id": "routerbox_memory",
-      "unit_of_measurement": "%",
-      "state_class": "measurement",
-      "value_template": "{{ value_json.mem_used_pct }}",
-      "icon": "mdi:memory"
-    },
-    "load": {
-      "p": "sensor",
-      "name": "Load 1m",
-      "unique_id": "routerbox_load1",
-      "state_class": "measurement",
-      "value_template": "{{ value_json.load1 }}",
-      "icon": "mdi:cpu-64-bit"
-    },
-    "uptime": {
-      "p": "sensor",
-      "name": "Uptime",
-      "unique_id": "routerbox_uptime",
-      "device_class": "duration",
-      "unit_of_measurement": "s",
-      "state_class": "measurement",
-      "value_template": "{{ value_json.uptime_s }}"
-    },
-    "restart_dns": {
-      "p": "button",
-      "name": "Restart DNS",
-      "unique_id": "routerbox_restart_dns",
-      "command_topic": "routerbox/cmd/dns",
-      "payload_press": "restart"
-    },
-    "reconnect_wan": {
-      "p": "button",
-      "name": "Reconnect WAN",
-      "unique_id": "routerbox_reconnect_wan",
-      "command_topic": "routerbox/cmd/wan",
-      "payload_press": "reconnect"
-    },
-    "reboot": {
-      "p": "button",
-      "name": "Reboot Router",
-      "unique_id": "routerbox_reboot",
-      "command_topic": "routerbox/cmd/reboot",
-      "payload_press": "CONFIRM",
-      "device_class": "restart",
-      "enabled_by_default": false
-    },
-    "ups_battery": {
-      "p": "sensor",
-      "name": "UPS Battery",
-      "unique_id": "routerbox_ups_battery",
-      "device_class": "battery",
-      "unit_of_measurement": "%",
-      "state_class": "measurement",
-      "value_template": "{{ value_json.ups_percent }}",
-      "availability": [
-        {
-          "topic": "routerbox/status",
-          "value_template": "{{ 'online' if value_json.ups_ok else 'offline' }}"
-        }
-      ]
-    },
-    "ups_voltage": {
-      "p": "sensor",
-      "name": "UPS Battery Voltage",
-      "unique_id": "routerbox_ups_voltage",
-      "device_class": "voltage",
-      "unit_of_measurement": "V",
-      "state_class": "measurement",
-      "value_template": "{{ value_json.ups_voltage_v }}",
-      "availability": [
-        {
-          "topic": "routerbox/status",
-          "value_template": "{{ 'online' if value_json.ups_ok else 'offline' }}"
-        }
-      ]
-    },
-    "ups_current": {
-      "p": "sensor",
-      "name": "UPS Battery Current",
-      "unique_id": "routerbox_ups_current",
-      "device_class": "current",
-      "unit_of_measurement": "A",
-      "state_class": "measurement",
-      "value_template": "{{ value_json.ups_current_a }}",
-      "availability": [
-        {
-          "topic": "routerbox/status",
-          "value_template": "{{ 'online' if value_json.ups_ok else 'offline' }}"
-        }
-      ],
-      "enabled_by_default": false
-    },
-    "ups_runtime": {
-      "p": "sensor",
-      "name": "UPS Runtime Left",
-      "unique_id": "routerbox_ups_runtime",
-      "device_class": "duration",
-      "unit_of_measurement": "min",
-      "state_class": "measurement",
-      "value_template": "{{ value_json.ups_runtime_min }}",
-      "availability": [
-        {
-          "topic": "routerbox/status",
-          "value_template": "{{ 'online' if value_json.ups_ok else 'offline' }}"
-        }
-      ],
-      "enabled_by_default": false
-    },
-    "mains_power": {
-      "p": "binary_sensor",
-      "name": "Mains Power",
-      "unique_id": "routerbox_mains_power",
-      "device_class": "power",
-      "value_template": "{{ 'ON' if value_json.ups_mains else 'OFF' }}",
-      "availability": [
-        {
-          "topic": "routerbox/status",
-          "value_template": "{{ 'online' if value_json.ups_ok else 'offline' }}"
-        }
-      ]
-    },
-    "ups_charging": {
-      "p": "binary_sensor",
-      "name": "UPS Charging",
-      "unique_id": "routerbox_ups_charging",
-      "device_class": "battery_charging",
-      "value_template": "{{ 'ON' if value_json.ups_charging else 'OFF' }}",
-      "availability": [
-        {
-          "topic": "routerbox/status",
-          "value_template": "{{ 'online' if value_json.ups_ok else 'offline' }}"
-        }
-      ]
+  "dns": {
+   "p": "binary_sensor",
+   "name": "DNS",
+   "unique_id": "routerbox_dns",
+   "device_class": "connectivity",
+   "value_template": "{{ 'ON' if value_json.dns_ok else 'OFF' }}"
+  },
+  "wan_ip": {
+   "p": "sensor",
+   "name": "WAN IP",
+   "unique_id": "routerbox_wan_ip",
+   "value_template": "{{ value_json.wan_ip }}",
+   "icon": "mdi:ip-network"
+  },
+  "latency": {
+   "p": "sensor",
+   "name": "Latency",
+   "unique_id": "routerbox_latency",
+   "unit_of_measurement": "ms",
+   "state_class": "measurement",
+   "value_template": "{{ value_json.latency_ms }}",
+   "suggested_display_precision": 1,
+   "icon": "mdi:timer-outline"
+  },
+  "download": {
+   "p": "sensor",
+   "name": "Download",
+   "unique_id": "routerbox_download",
+   "device_class": "data_rate",
+   "unit_of_measurement": "kbit/s",
+   "state_class": "measurement",
+   "value_template": "{{ value_json.rx_kbps }}"
+  },
+  "upload": {
+   "p": "sensor",
+   "name": "Upload",
+   "unique_id": "routerbox_upload",
+   "device_class": "data_rate",
+   "unit_of_measurement": "kbit/s",
+   "state_class": "measurement",
+   "value_template": "{{ value_json.tx_kbps }}"
+  },
+  "clients": {
+   "p": "sensor",
+   "name": "Clients",
+   "unique_id": "routerbox_clients",
+   "state_class": "measurement",
+   "value_template": "{{ value_json.clients }}",
+   "icon": "mdi:devices"
+  },
+  "cpu_temperature": {
+   "p": "sensor",
+   "name": "CPU Temperature",
+   "unique_id": "routerbox_cpu_temperature",
+   "device_class": "temperature",
+   "unit_of_measurement": "\u00b0C",
+   "state_class": "measurement",
+   "value_template": "{{ value_json.cpu_temp_c }}"
+  },
+  "memory": {
+   "p": "sensor",
+   "name": "Memory Usage",
+   "unique_id": "routerbox_memory",
+   "unit_of_measurement": "%",
+   "state_class": "measurement",
+   "value_template": "{{ value_json.mem_used_pct }}",
+   "icon": "mdi:memory"
+  },
+  "load": {
+   "p": "sensor",
+   "name": "Load 1m",
+   "unique_id": "routerbox_load1",
+   "state_class": "measurement",
+   "value_template": "{{ value_json.load1 }}",
+   "icon": "mdi:cpu-64-bit"
+  },
+  "uptime": {
+   "p": "sensor",
+   "name": "Uptime",
+   "unique_id": "routerbox_uptime",
+   "device_class": "duration",
+   "unit_of_measurement": "s",
+   "state_class": "measurement",
+   "value_template": "{{ value_json.uptime_s }}"
+  },
+  "restart_dns": {
+   "p": "button",
+   "name": "Restart DNS",
+   "unique_id": "routerbox_restart_dns",
+   "command_topic": "routerbox/cmd/dns",
+   "payload_press": "restart"
+  },
+  "reconnect_wan": {
+   "p": "button",
+   "name": "Reconnect WAN",
+   "unique_id": "routerbox_reconnect_wan",
+   "command_topic": "routerbox/cmd/wan",
+   "payload_press": "reconnect"
+  },
+  "reboot": {
+   "p": "button",
+   "name": "Reboot Router",
+   "unique_id": "routerbox_reboot",
+   "command_topic": "routerbox/cmd/reboot",
+   "payload_press": "CONFIRM",
+   "device_class": "restart",
+   "enabled_by_default": false
+  },
+  "ups_battery": {
+   "p": "sensor",
+   "name": "UPS Battery",
+   "unique_id": "routerbox_ups_battery",
+   "device_class": "battery",
+   "unit_of_measurement": "%",
+   "state_class": "measurement",
+   "value_template": "{{ value_json.get('ups_percent') }}",
+   "availability": [
+    {
+     "topic": "routerbox/status",
+     "value_template": "{{ 'online' if value_json.get('ups_ok') else 'offline' }}"
     }
+   ]
+  },
+  "ups_voltage": {
+   "p": "sensor",
+   "name": "UPS Battery Voltage",
+   "unique_id": "routerbox_ups_voltage",
+   "device_class": "voltage",
+   "unit_of_measurement": "V",
+   "state_class": "measurement",
+   "value_template": "{{ value_json.get('ups_voltage_v') }}",
+   "availability": [
+    {
+     "topic": "routerbox/status",
+     "value_template": "{{ 'online' if value_json.get('ups_ok') else 'offline' }}"
+    }
+   ]
+  },
+  "ups_current": {
+   "p": "sensor",
+   "name": "UPS Battery Current",
+   "unique_id": "routerbox_ups_current",
+   "device_class": "current",
+   "unit_of_measurement": "A",
+   "state_class": "measurement",
+   "value_template": "{{ value_json.get('ups_current_a') }}",
+   "availability": [
+    {
+     "topic": "routerbox/status",
+     "value_template": "{{ 'online' if value_json.get('ups_ok') else 'offline' }}"
+    }
+   ],
+   "enabled_by_default": false
+  },
+  "ups_runtime": {
+   "p": "sensor",
+   "name": "UPS Runtime Left",
+   "unique_id": "routerbox_ups_runtime",
+   "device_class": "duration",
+   "unit_of_measurement": "min",
+   "state_class": "measurement",
+   "value_template": "{{ value_json.get('ups_runtime_min') }}",
+   "availability": [
+    {
+     "topic": "routerbox/status",
+     "value_template": "{{ 'online' if value_json.get('ups_ok') else 'offline' }}"
+    }
+   ],
+   "enabled_by_default": false
+  },
+  "mains_power": {
+   "p": "binary_sensor",
+   "name": "Mains Power",
+   "unique_id": "routerbox_mains_power",
+   "device_class": "power",
+   "value_template": "{{ 'ON' if value_json.get('ups_mains') else 'OFF' }}",
+   "availability": [
+    {
+     "topic": "routerbox/status",
+     "value_template": "{{ 'online' if value_json.get('ups_ok') else 'offline' }}"
+    }
+   ]
+  },
+  "ups_charging": {
+   "p": "binary_sensor",
+   "name": "UPS Charging",
+   "unique_id": "routerbox_ups_charging",
+   "device_class": "battery_charging",
+   "value_template": "{{ 'ON' if value_json.get('ups_charging') else 'OFF' }}",
+   "availability": [
+    {
+     "topic": "routerbox/status",
+     "value_template": "{{ 'online' if value_json.get('ups_ok') else 'offline' }}"
+    }
+   ]
+  },
+  "download_speed": {
+   "p": "sensor",
+   "name": "Download Speed",
+   "unique_id": "routerbox_download_speed",
+   "icon": "mdi:download-network",
+   "value_template": "{% set v = value_json.rx_kbps | float(0) %}{% if v >= 1000000 %}{{ (v / 1000000) | round(2) }} Gbit/s{% elif v >= 1000 %}{{ (v / 1000) | round(2) }} Mbit/s{% else %}{{ v | round(0) | int }} kbit/s{% endif %}"
+  },
+  "upload_speed": {
+   "p": "sensor",
+   "name": "Upload Speed",
+   "unique_id": "routerbox_upload_speed",
+   "icon": "mdi:upload-network",
+   "value_template": "{% set v = value_json.tx_kbps | float(0) %}{% if v >= 1000000 %}{{ (v / 1000000) | round(2) }} Gbit/s{% elif v >= 1000 %}{{ (v / 1000) | round(2) }} Mbit/s{% else %}{{ v | round(0) | int }} kbit/s{% endif %}"
+  },
+  "disk_boot_used": {
+   "p": "sensor",
+   "name": "Boot Partition Used",
+   "unique_id": "routerbox_disk_boot_used",
+   "state_topic": "routerbox/status/disks",
+   "state_class": "measurement",
+   "icon": "mdi:harddisk",
+   "entity_category": "diagnostic",
+   "availability": [
+    {
+     "topic": "routerbox/status/disks",
+     "value_template": "{{ 'online' if value_json.get('boot') else 'offline' }}"
+    }
+   ],
+   "unit_of_measurement": "%",
+   "value_template": "{{ value_json['boot'].used_pct }}",
+   "suggested_display_precision": 0
+  },
+  "disk_overlay_used": {
+   "p": "sensor",
+   "name": "SD Card Used",
+   "unique_id": "routerbox_disk_overlay_used",
+   "state_topic": "routerbox/status/disks",
+   "state_class": "measurement",
+   "icon": "mdi:harddisk",
+   "entity_category": "diagnostic",
+   "availability": [
+    {
+     "topic": "routerbox/status/disks",
+     "value_template": "{{ 'online' if value_json.get('overlay') else 'offline' }}"
+    }
+   ],
+   "unit_of_measurement": "%",
+   "value_template": "{{ value_json['overlay'].used_pct }}",
+   "suggested_display_precision": 0
+  },
+  "disk_overlay_free": {
+   "p": "sensor",
+   "name": "SD Card Free",
+   "unique_id": "routerbox_disk_overlay_free",
+   "state_topic": "routerbox/status/disks",
+   "state_class": "measurement",
+   "icon": "mdi:harddisk",
+   "entity_category": "diagnostic",
+   "availability": [
+    {
+     "topic": "routerbox/status/disks",
+     "value_template": "{{ 'online' if value_json.get('overlay') else 'offline' }}"
+    }
+   ],
+   "unit_of_measurement": "GB",
+   "device_class": "data_size",
+   "value_template": "{{ value_json['overlay'].free_gb }}",
+   "suggested_display_precision": 1
+  },
+  "disk_opt_used": {
+   "p": "sensor",
+   "name": "NVMe Used",
+   "unique_id": "routerbox_disk_opt_used",
+   "state_topic": "routerbox/status/disks",
+   "state_class": "measurement",
+   "icon": "mdi:harddisk",
+   "entity_category": "diagnostic",
+   "availability": [
+    {
+     "topic": "routerbox/status/disks",
+     "value_template": "{{ 'online' if value_json.get('opt') else 'offline' }}"
+    }
+   ],
+   "unit_of_measurement": "%",
+   "value_template": "{{ value_json['opt'].used_pct }}",
+   "suggested_display_precision": 0
+  },
+  "disk_opt_free": {
+   "p": "sensor",
+   "name": "NVMe Free",
+   "unique_id": "routerbox_disk_opt_free",
+   "state_topic": "routerbox/status/disks",
+   "state_class": "measurement",
+   "icon": "mdi:harddisk",
+   "entity_category": "diagnostic",
+   "availability": [
+    {
+     "topic": "routerbox/status/disks",
+     "value_template": "{{ 'online' if value_json.get('opt') else 'offline' }}"
+    }
+   ],
+   "unit_of_measurement": "GB",
+   "device_class": "data_size",
+   "value_template": "{{ value_json['opt'].free_gb }}",
+   "suggested_display_precision": 1
+  },
+  "ups_power": {
+   "p": "sensor",
+   "name": "UPS Battery Power",
+   "unique_id": "routerbox_ups_power",
+   "device_class": "power",
+   "unit_of_measurement": "W",
+   "state_class": "measurement",
+   "value_template": "{{ value_json.get('ups_power_w') }}",
+   "suggested_display_precision": 1,
+   "entity_category": "diagnostic",
+   "availability": [
+    {
+     "topic": "routerbox/status",
+     "value_template": "{{ 'online' if value_json.get('ups_ok') else 'offline' }}"
+    }
+   ]
+  },
+  "ups_input_power": {
+   "p": "sensor",
+   "name": "UPS Input Power",
+   "unique_id": "routerbox_ups_input_power",
+   "device_class": "power",
+   "unit_of_measurement": "W",
+   "state_class": "measurement",
+   "value_template": "{{ value_json.get('ups_vbus_w') }}",
+   "suggested_display_precision": 1,
+   "entity_category": "diagnostic",
+   "availability": [
+    {
+     "topic": "routerbox/status",
+     "value_template": "{{ 'online' if value_json.get('ups_ok') else 'offline' }}"
+    }
+   ]
+  },
+  "stardew_server": {
+   "p": "switch",
+   "name": "Stardew Server",
+   "unique_id": "routerbox_stardew_server",
+   "icon": "mdi:sprout",
+   "state_topic": "routerbox/status/services",
+   "value_template": "{{ 'start' if value_json.stardew else 'stop' }}",
+   "state_on": "start",
+   "state_off": "stop",
+   "command_topic": "routerbox/cmd/stardew",
+   "payload_on": "start",
+   "payload_off": "stop"
   }
+ }
 }

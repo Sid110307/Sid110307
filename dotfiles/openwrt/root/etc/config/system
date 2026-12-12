@@ -9,8 +9,7 @@ config system
 	option clock_hourcycle 'h12'
 	option log_proto 'udp'
 	option conloglevel '8'
-	option cronloglevel '7'
-	option log_file '/overlay/log/messages'
+	option cronloglevel '9'
 
 config timeserver 'ntp'
 	list server '0.openwrt.pool.ntp.org'

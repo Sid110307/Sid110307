@@ -30,6 +30,8 @@ let cfg = {};
 	cfg.dns_name = get('dns_test_name', 'openwrt.org');
 	cfg.dns_probe = max(+get('dns_probe_interval', 30), 2);
 	cfg.ping_probe = max(+get('ping_probe_interval', 30), 2);
+	cfg.disk_probe = max(+get('disk_probe_interval', 60), 5);
+	cfg.service_probe = max(+get('service_probe_interval', 30), 5);
 }
 
 function shq(s) { return "'" + replace(s, "'", "'\\''") + "'"; }
@@ -49,6 +51,8 @@ function r2(v) { return int(v * 100 + 0.5) / 100.0; }
 let bus = ubus.connect();
 let last_rx = 0, last_tx = 0, last_ts = 0, last_clients = null;
 let dns_ok = null, ping_ok = null, ping_ms = 0;
+let last_disks = null, disk_json = null;
+let last_services = null, services_json = null;
 let sock = null, handle = null, rxbuf = '', connected = false;
 let keepalive = null;
 let drop, connect, handle_command;
@@ -163,6 +167,8 @@ connect = function() {
 	subscribe(topics);
 	publish_discovery();
 	last_clients = null;
+	last_disks = null;
+	last_services = null;
 	log('MQTT connected');
 };
 
@@ -181,6 +187,13 @@ handle_command = function(topic, payload) {
 			let r = bus.call(`network.interface.${cfg.wan}`, 'up');
 			event(r != null || bus.error() == null ? 'ok' : 'error',
 			      r != null || bus.error() == null ? 'WAN reconnect requested' : 'WAN reconnect failed');
+		});
+	} else if (key == `${PREFIX}/cmd/stardew:start` || key == `${PREFIX}/cmd/stardew:stop`) {
+		let start = (payload == 'start');
+		log(`Stardew server ${start ? 'start' : 'stop'} requested`);
+		uloop.process('/usr/bin/docker', start ? ['start', 'stardew'] : ['stop', '-t', '40', 'stardew'], null, (code) => {
+			event(code == 0 ? 'ok' : 'error', code == 0 ? (start ? 'Stardew starting' : 'Stardew stopped') : 'Stardew command failed');
+			probe_services();
 		});
 	} else if (key == `${PREFIX}/cmd/reboot:CONFIRM`) {
 		log('Reboot requested by BOX-3');
@@ -211,6 +224,45 @@ function probe_ping() {
 				if (m) ping_ms = +m[1];
 			}
 		});
+}
+
+
+const DFOUT = `/tmp/routerboxd-${PREFIX}.df`;
+
+function probe_disks() {
+	uloop.process('/bin/sh', ['-c', `df -kP >${DFOUT} 2>/dev/null`], null, (code) => {
+		if (code != 0) return;
+		let seen = {}, out = {};
+		for (let line in split(fs.readfile(DFOUT) ?? '', '\n')) {
+			let f = split(trim(line), /\s+/);
+			if (length(f) < 6 || !match(f[0], /^\/dev\/(mmcblk|nvme|sd|vd)/)) continue;
+			let mnt = f[5];
+			if (seen[f[0]] && length(seen[f[0]]) <= length(mnt)) continue;
+			seen[f[0]] = mnt;
+		}
+		for (let line in split(fs.readfile(DFOUT) ?? '', '\n')) {
+			let f = split(trim(line), /\s+/);
+			if (length(f) < 6 || seen[f[0]] != f[5]) continue;
+			let key = replace(replace(f[5], /^\//, ''), /\//g, '_');
+			let size = +f[1] * 1024.0, used = +f[2] * 1024.0, free = +f[3] * 1024.0;
+			out[key] = {
+				mount: f[5], dev: replace(f[0], '/dev/', ''),
+				size_gb: r2(size / 1073741824.0), used_gb: r2(used / 1073741824.0),
+				free_gb: r2(free / 1073741824.0),
+				used_pct: size > 0 ? r1(100.0 * used / size) : 0
+			};
+		}
+		disk_json = compact(out);
+	});
+}
+
+
+const SVCOUT = `/tmp/routerboxd-${PREFIX}.svc`;
+
+function probe_services() {
+	uloop.process('/bin/sh', ['-c', `docker inspect -f '{{.State.Running}}' stardew >${SVCOUT} 2>/dev/null || echo false >${SVCOUT}`], null, (code) => {
+		services_json = compact({ stardew: trim(fs.readfile(SVCOUT) ?? '') == 'true' });
+	});
 }
 
 /* ---- status ---- */
@@ -266,7 +318,10 @@ function tick() {
 		ups_current_a: r2(num(ups.current_a)),
 		ups_mains: ups.mains == true,
 		ups_charging: ups.charging == true,
-		ups_runtime_min: int(num(ups.runtime_min))
+		ups_runtime_min: int(num(ups.runtime_min)),
+		ups_power_w: r1(num(ups.power_w)),
+		ups_vbus_v: r2(num(ups.vbus_v)),
+		ups_vbus_w: r1(num(ups.vbus_w))
 	} : { ups_ok: false };
 
 	publish(`${PREFIX}/status`, compact({
@@ -285,6 +340,16 @@ function tick() {
 		timestamp: now
 	}), true);
 
+	if (services_json != null && services_json != last_services) {
+		last_services = services_json;
+		publish(`${PREFIX}/status/services`, services_json, true);
+	}
+
+	if (disk_json != null && disk_json != last_disks) {
+		last_disks = disk_json;
+		publish(`${PREFIX}/status/disks`, disk_json, true);
+	}
+
 	let cj = sprintf('%J', { clients: cl.list });
 	if (cj != last_clients) {
 		last_clients = cj;
@@ -296,6 +361,10 @@ uloop.init();
 connect();
 probe_dns();
 probe_ping();
+probe_disks();
+probe_services();
+uloop.timer(cfg.service_probe * 1000, function() { probe_services(); this.set(cfg.service_probe * 1000); });
+uloop.timer(cfg.disk_probe * 1000, function() { probe_disks(); this.set(cfg.disk_probe * 1000); });
 uloop.timer(cfg.dns_probe * 1000, function() { probe_dns(); this.set(cfg.dns_probe * 1000); });
 uloop.timer(cfg.ping_probe * 1000, function() { probe_ping(); this.set(cfg.ping_probe * 1000); });
 uloop.timer(1500, function() { tick(); this.set(cfg.interval * 1000); });

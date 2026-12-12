@@ -1,6 +1,6 @@
-/overlay/log/messages {
-    size 2M
-    rotate 5
+/opt/log/messages {
+    size 4M
+    rotate 8
     compress
     delaycompress
     copytruncate
@@ -8,10 +8,13 @@
     notifempty
 }
 
-/tmp/*.log {
-    size 512k
-    rotate 2
+/opt/log/*.log {
+    size 1M
+    rotate 4
+    compress
+    delaycompress
     copytruncate
     missingok
     notifempty
 }
+
