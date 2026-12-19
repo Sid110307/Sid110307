@@ -6,3 +6,4 @@
 */5 * * * * /usr/bin/stardew-idle
 */5 * * * * /usr/bin/routerwatch
 30 4 * * * /usr/bin/auto-upgrade
+*/10 * * * * /usr/bin/takeout-import >/dev/null 2>&1
