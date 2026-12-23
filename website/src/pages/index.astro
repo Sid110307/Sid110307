@@ -98,20 +98,11 @@ const slotOf = (name: string) => ({ "IISc Water": "water", MediKin: "medi", Lygh
 
         <Chapter
             id="circuits"
-            title={["Signals,", "traced to <em>copper</em>."]}
-            text="PCB layouts, firmware, and CAD for sensing hardware, from microfluidic sodium sensors at ICER to a BLE nephelometric turbidity instrument, a low-power MSP430 soil-moisture node, a custom spin coater, and the UROFLO portable flow-measurement system."
+            title={["Hardware that", "<em>measures</em>."]}
+            text="I design circuit boards, firmware, and enclosures for instruments used in the lab and in the field, from water and soil sensing to medical flow measurement."
             scene="circuit"
             color="circuit"
-            facts={[
-                { value: "850 nm", label: "turbidity illumination" },
-                { value: "MSP430", label: "low-power sensing" },
-                { value: "BLE", label: "wireless readout" },
-            ]}
-            links={[
-                { label: "Microfluidic sensor", note: "Patent application", url: withBase("/publications/"), internal: true },
-                link("UROFLO", "Portable flow measurement"),
-                { label: "Turbidity and soil moisture", note: "iSenso Tech", url: find("Turbidity")?.url },
-            ]}
+            links={[{ label: "View projects", note: "Embedded and instruments", url: withBase("/projects/#embedded-systems-scientific-instrumentation"), internal: true }]}
         />
 
         <Chapter
