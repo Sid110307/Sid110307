@@ -1,4 +1,4 @@
-import { defineConfig, passthroughImageService } from "astro/config";
+import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import react from "@astrojs/react";
 
@@ -8,9 +8,6 @@ export default defineConfig({
     trailingSlash: "always",
     output: "static",
     integrations: [sitemap(), react()],
-    image: {
-        service: passthroughImageService(),
-    },
     markdown: {
         syntaxHighlight: "prism",
     },

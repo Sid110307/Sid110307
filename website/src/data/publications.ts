@@ -7,9 +7,9 @@ export interface Publication {
 
 export const PUBLICATIONS: Publication[] = [
 	{
-		title: "Biomimetic Conjugated Molecule-Based Sensor for Sodium Ion in Sweat Using Microfluidics Wearable Device Architecture for Real-Time Detection",
-		number: "MS-MAT-2024-105",
-		date: "August 9, 2024",
+		title: "A Microfluidic Sensing Device",
+		number: "202641141735",
+		date: "November 26, 2026",
 		authors: [
 			"Praveen C Ramamurthy",
 			"Pavithra Narasimhappa",
@@ -17,12 +17,7 @@ export const PUBLICATIONS: Publication[] = [
 			"Radhika Varshney",
 			"Retinder Kour",
 			"Simranjeet Singh",
-			"Vishakha Chauhan",
-			"Ashutosh C Panchal",
-			"Aman Thakur",
-			"Siddharth Praveen Bharadwaj",
-			"Yash Bajpai",
-			"T.S. Sunil Kumar Naik",
+			"Siddharth P Bharadwaj",
 		],
 	},
 ];

@@ -30,23 +30,30 @@ I build software and hardware across the stack, ranging from low-level systems a
 <table width="100%">
 <tr>
 <td width="50%" valign="top" align="left">
-<div align="center"><strong><a href="https://github.com/Sid110307/Ankura">Ankura</a></strong></div>
+<div align="center"><strong><a href="https://ankura.iiscwater.org">Ankura</a></strong></div>
 Citizen-science platform for geotagged reporting, rescue, transplantation, and lifecycle tracking of naturally growing saplings.
 </td>
 <td width="50%" valign="top" align="left">
-<div align="center"><strong><a href="https://github.com/Sid110307/KaveriApp">Cauvery Janavahini</a></strong></div>
+<div align="center"><strong><a href="https://cauvery.iiscwater.org">Cauvery Janavahini</a></strong></div>
 Citizen-science platform for collecting and organising community knowledge and environmental observations across the Cauvery basin.
 </td>
 </tr>
 
 <tr>
 <td width="50%" valign="top" align="left">
-<div align="center"><strong><a href="https://github.com/Sid110307/TreeMap">TreeMap</a></strong></div>
+<div align="center"><strong><a href="https://treemap.iiscwater.org">TreeMap</a></strong></div>
 Geospatial tree-mapping app with GPS logging, imagery, interactive maps, cloud sync, offline collection, and environmental data analysis.
 </td>
 <td width="50%" valign="top" align="left">
 <div align="center"><strong><a href="https://github.com/Sid110307/UrbanFlow">UrbanFlow</a></strong></div>
 Bengaluru stormwater-drain atlas and flood-response platform with scenario simulation, 3D risk visualisation, evidence-gated analysis, and AI-assisted operations.
+</td>
+</tr>
+
+<tr>
+<td width="50%" valign="top" align="left">
+<div align="center"><strong><a href="https://earther.iiscwater.org">Earther</a></strong></div>
+Mobile earthing-voltage data logger that records electrical measurements together with GPS location data.
 </td>
 </tr>
 </table>
@@ -56,23 +63,23 @@ Bengaluru stormwater-drain atlas and flood-response platform with scenario simul
 <table width="100%">
 <tr>
 <td width="50%" valign="top" align="left">
-<div align="center"><strong><a href="https://github.com/Sid110307/Uroflowmetry">Uroflowmetry</a></strong></div>
-Portable uroflowmetry system with custom sensing electronics, automated flow measurement, local networking, reporting, and self-draining hardware.
+<div align="center"><strong><a href="https://medikin.co.in/uroflo/">UROFLO</a></strong></div>
+Portable uroflow measurement system with custom sensing electronics, automated flow measurement, local networking, reporting, and self-draining hardware.
 </td>
 <td width="50%" valign="top" align="left">
-<div align="center"><strong><a href="https://github.com/Sid110307/Turbidity">Turbidity</a></strong></div>
+<div align="center"><strong><a href="https://isensotech.org">Turbidity</a></strong></div>
 Portable BLE nephelometric turbidity instrument using 850 nm illumination, spectral detection, onboard calibration, and battery-powered operation.
 </td>
 </tr>
 
 <tr>
 <td width="50%" valign="top" align="left">
-<div align="center"><strong><a href="https://github.com/Sid110307/SmartMoisture-MSP430">SmartMoisture-MSP430</a></strong></div>
+<div align="center"><strong><a href="https://isensotech.org">SmartMoisture-MSP430</a></strong></div>
 MSP430-based low-power soil moisture and temperature sensing system with BLE communication.
 </td>
 <td width="50%" valign="top" align="left">
-<div align="center"><strong><a href="https://github.com/Sid110307/SpinCoat-PCB">SpinCoat-PCB</a></strong></div>
-Custom-built large-area laboratory spin coater with in-house electronics, motor control, and PCB design.
+<div align="center"><strong><a href="https://isensotech.org">SpinCoater</a></strong></div>
+Custom-built 182 mm large-area laboratory spin coater with in-house electronics, motor control, and firmware.
 </td>
 </tr>
 </table>
@@ -137,7 +144,7 @@ Low-level C++ audio experiment for generating and playing sound through the Linu
 <table width="100%">
 <tr>
 <td width="50%" valign="top" align="left">
-<div align="center"><strong><a href="https://github.com/Sid110307/PVDashboard">PVDashboard</a></strong></div>
+<div align="center"><strong>PVDashboard</strong></div>
 PV reliability monitoring and visualisation platform for working with experimental photovoltaic data.
 </td>
 <td width="50%" valign="top" align="left">
@@ -174,27 +181,20 @@ Android BLE utility for discovering devices and interacting with BLE services an
 
 <tr>
 <td width="50%" valign="top" align="left">
-<div align="center"><strong><a href="https://github.com/Sid110307/Attendifier">Attendifier</a></strong></div>
+<div align="center"><strong><a href="https://sid110307.github.io/Attendifier">Attendifier</a></strong></div>
 Camera-based attendance logging and tracking application using face recognition, OpenCV, and cloud-backed records.
 </td>
-<td width="50%" valign="top" align="left">
-<div align="center"><strong><a href="https://github.com/Sid110307/Earther">Earther</a></strong></div>
-Mobile earthing-voltage data logger that records electrical measurements together with GPS location data.
-</td>
-</tr>
-
-<tr>
 <td width="50%" valign="top" align="left">
 <div align="center"><strong><a href="https://github.com/Sid110307/Insider-Engine">Insider-Engine</a></strong></div>
 Experimental SDL2-based game engine exploring custom graphics and game-development systems.
 </td>
+</tr>
+
+<tr>
 <td width="50%" valign="top" align="left">
 <div align="center"><strong><a href="https://github.com/Sid110307/WiiSandbox">WiiSandbox</a></strong></div>
 Nintendo Wii homebrew development sandbox with tooling for creating, building, managing, and deploying projects to SD or USB storage.
 </td>
-</tr>
-
-<tr>
 <td width="50%" valign="top" align="left">
 <div align="center"><strong><a href="https://github.com/Sid110307/FaceCounter">FaceCounter</a></strong></div>
 Experimental face-detection and counting project for desktop and mobile.

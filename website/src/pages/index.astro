@@ -1,21 +1,36 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Chapter from "../components/home/Chapter.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import PublicationCard from "../components/PublicationCard.astro";
-import ExperienceEntry from "../components/ExperienceEntry.astro";
 import SocialIcon from "../components/Social";
-import { AUTHOR, GITHUB_STATS, SOCIAL_LINKS, SITE_DESCRIPTION } from "../data/site";
-import { PROJECTS, FEATURED_PROJECTS } from "../data/projects";
+import Resume from "../components/Resume.astro";
+import { AUTHOR, SOCIAL_LINKS, SITE_DESCRIPTION } from "../data/site";
+import { PROJECTS, FEATURED_PROJECTS, type Project, type ProjectArea } from "../data/projects";
 import { EXPERIENCE } from "../data/experience";
-import { PUBLICATIONS } from "../data/publications";
 import { withBase, getCanonicalUrl } from "../utils";
+import "../styles/home.css";
 
-const allProjects = PROJECTS.flatMap((section) => section.projects);
-const featured = FEATURED_PROJECTS.map((name) => allProjects.find((project) => project.name === name)).filter((project): project is (typeof allProjects)[number] => Boolean(project));
-const firstPublication = PUBLICATIONS[0];
+const flat = PROJECTS.flatMap((section) => section.projects.map((project) => ({ project, area: (project.area ?? section.area) as ProjectArea })));
+const find = (name: string) => flat.find((entry) => entry.project.name === name)?.project;
+const link = (name: string, note: string) => ({ label: name, note, url: find(name)?.url });
+
+const featured = FEATURED_PROJECTS
+	.map((name) => flat.find((entry) => entry.project.name === name))
+	.filter((entry): entry is { project: Project; area: ProjectArea } => Boolean(entry));
+
+const posts = (await getCollection("posts", ({ data }) => !data.draft))
+	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+const latestPost = posts[0];
+
+const currentRoles = EXPERIENCE.filter((entry) => entry.date.includes("Present"));
+const roleColors = ["var(--dot-water)", "var(--dot-pulse)", "var(--dot-lift)"];
+const chips = ["Python", "C++", "TypeScript", "Kotlin", "React", "React Native", "KiCad", "BLE", "MSP430", "x86 Assembly", "Android", "PostgreSQL", "Supabase", "FreeCAD", "Node.js", "ESP32", "OpenGL"];
+const chain = [...SOCIAL_LINKS.map((social) => social.label), "Email", "Resume"];
+const slotOf = (name: string) => ({ "IISc Water": "water", MediKin: "medi", LyghtPod: "lyght", Tono: "tono", Mesh: "mesh", "schema-cms": "schema", TreeMap: "tree", UROFLO: "uro", HustleX: "hustle", Kin: "kin" })[name];
 ---
 
-<BaseLayout title="Hey, I'm Siddharth" description={SITE_DESCRIPTION} canonical={getCanonicalUrl("/")}>
+<BaseLayout title="Siddharth Praveen Bharadwaj" description={SITE_DESCRIPTION} canonical={getCanonicalUrl("/")} bare>
     <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
 		"@context": "https://schema.org",
 		"@type": "Person",
@@ -30,79 +45,202 @@ const firstPublication = PUBLICATIONS[0];
 			"https://dev.to/@sid110307",
 		],
 	})} />
-    <section class="site-shell hero">
-        <div class="hero__copy">
-            <div class="hero__intro">
-                <h1>Hey, I&apos;m Siddharth</h1>
-                <p class="hero__lede">{SITE_DESCRIPTION}</p>
+
+    <div class="stage" aria-hidden="true">
+        <canvas data-field data-chips={JSON.stringify(chips)} data-chain={JSON.stringify(chain)}></canvas>
+    </div>
+
+    <div class="story" data-story>
+        <section id="top" class="chapter chapter--hero" data-chapter data-scene="scatter" data-color="calm" aria-labelledby="hero-title">
+            <div class="chapter__pin">
+                <div class="site-shell">
+                    <div class="chapter__copy" data-copy>
+                        <h1 id="hero-title" class="hero-title" data-copy-item>
+                            <span class="hero-line"><span>Siddharth</span></span>
+                            <span class="hero-line hero-line--sub"><span>Praveen <em>Bharadwaj</em></span></span>
+                        </h1>
+                        <div class="hero-intro" data-copy-item>
+                            <p class="hero-lede">{SITE_DESCRIPTION}</p>
+                        </div>
+                        <ul class="hero-roles" data-copy-item aria-label="Current roles">
+                            {currentRoles.map((role, index) => (
+                                <li class="hero-role" style={`--c: ${roleColors[index % roleColors.length]}`}>
+                                    <p class="hero-role__title">{role.title}</p>
+                                    <p class="hero-role__org">{role.short}<small>{role.date}</small></p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
             </div>
-            <div class="hero__actions" aria-label="Social links">
-                {SOCIAL_LINKS.map((link) => (
-                        <a class="btn" href={link.url} target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.5rem;">
-                            <SocialIcon label={link.label} />
-                            {link.label}
-                        </a>
-                ))}
+        </section>
+
+        <Chapter
+            id="water"
+            title={["Rivers and rain,", "as <em>open data</em>."]}
+            text="As Software Developer at the Interdisciplinary Centre for Water Research I am the lead developer of IISc Water, a suite of citizen-science apps built with KSCST and the Government of Karnataka. Android and web clients take observations through a record, review, and publish workflow that releases verified data under CC BY 4.0."
+            scene="river"
+            color="water"
+            facts={[
+                { value: "8,373 km", label: "river network mapped" },
+                { value: "10,142", label: "water bodies" },
+                { value: "6,812", label: "plant species" },
+            ]}
+            links={[
+                link("IISc Water", "Four citizen-science apps"),
+                link("Cauvery Janavahini", "River observations"),
+            ]}
+        />
+
+        <Chapter
+            id="field"
+            side="right"
+            title={["Saplings,", "mapped <em>one by one</em>."]}
+            text="Geotagged reporting, rescue, transplantation, and lifecycle tracking for naturally growing saplings. Offline-first GPS tree mapping with imagery and interactive maps. An earthing-voltage logger that pairs every measurement with its location."
+            scene="trees"
+            color="tree"
+            facts={[
+                { value: "4", label: "citizen-science apps" },
+                { value: "CC BY 4.0", label: "published open data" },
+            ]}
+            links={[
+                link("Ankura", "Sapling rescue and tracking"),
+                link("TreeMap", "Offline tree mapping"),
+                link("Earther", "Earthing readings on a map"),
+            ]}
+        />
+
+        <Chapter
+            id="circuits"
+            title={["Signals,", "traced to <em>copper</em>."]}
+            text="PCB layouts, firmware, and CAD for sensing hardware, from microfluidic sodium sensors at ICER to a BLE nephelometric turbidity instrument, a low-power MSP430 soil-moisture node, a custom spin coater, and the UROFLO portable flow-measurement system."
+            scene="circuit"
+            color="circuit"
+            facts={[
+                { value: "850 nm", label: "turbidity illumination" },
+                { value: "MSP430", label: "low-power sensing" },
+                { value: "BLE", label: "wireless readout" },
+            ]}
+            links={[
+                { label: "Microfluidic sensor", note: "Patent application", url: withBase("/publications/"), internal: true },
+                link("UROFLO", "Portable flow measurement"),
+                { label: "Turbidity and soil moisture", note: "iSenso Tech", url: find("Turbidity")?.url },
+            ]}
+        />
+
+        <Chapter
+            id="systems"
+            title={["Down to", "the <em>metal</em>."]}
+            text="An x86-64 kernel with SMP, paging, and interrupts. A stack-based virtual machine and its toolchain. A 6502 emulator and a framebuffer graphics library. I like knowing exactly what runs underneath."
+            scene="memory"
+            color="memory"
+            facts={[
+                { value: "x86-64", label: "SMP, paging, APIC" },
+                { value: "C / C++ / asm", label: "freestanding code" },
+            ]}
+            links={[
+                link("Mesh", "x86-64 kernel"),
+                ...(latestPost ? [{ label: "Bringing an x86_64 kernel online", note: "Read the write-up", url: withBase(`/posts/${latestPost.id}/`), internal: true }] : []),
+                link("quarklang-vm", "Stack-based VM"),
+                link("6502-Emulator", "MOS 6502 in C++"),
+            ]}
+        />
+
+        <Chapter
+            id="medikin"
+            title={["Built to", "be <em>worn</em>."]}
+            text="As CTO of Innpact Ventures I led LyghtPod, an IP67 two-pod joint-motion wearable, Tono, a ring that turns consultations into clinical notes, and UROFLO, alongside the MediKin home-nursing platform."
+            scene="pulse"
+            color="pulse"
+            facts={[
+                { value: "IP67", label: "LyghtPod enclosure" },
+                { value: "13", label: "languages in MediKin" },
+            ]}
+            links={[
+                link("LyghtPod", "Joint-motion wearable"),
+                link("Tono", "Clinical-notes ring"),
+                link("UROFLO", "Portable flow measurement"),
+                link("MediKin", "Home nursing platform"),
+            ]}
+        />
+
+        <Chapter
+            id="hustle"
+            side="right"
+            title={["Every rep,", "<em>counted</em>."]}
+            text="At HustleX I designed the PCB and firmware for Kin, a magnetic clip-on sensor pod for barbells and weight stacks, with a 6-axis IMU and Bluetooth Low Energy, and I am building the full tech stack for GRIT, a digital resistance system that replaces the weight stack on cable machines."
+            scene="lift"
+            color="lift"
+            facts={[
+                { value: "6-axis", label: "IMU in the clip-on pod" },
+                { value: "BLE", label: "wireless readout" },
+            ]}
+            links={[link("HustleX", "Gamified fitness"), { label: "Kin", note: "Clip-on sensor pod", url: "https://hustlex.club/kin" }]}
+        />
+
+        <div class="flow" data-scene="constellation" data-color="calm" data-dim="0.32">
+            <section id="work" class="flow__section site-shell" aria-labelledby="work-title">
+                <header class="section-head" data-reveal>
+                    <h2 id="work-title" class="section-title">Things I have <em>shipped</em>.</h2>
+                    <a class="link-arrow" href={withBase("/projects/")}>All projects <span aria-hidden="true">→</span></a>
+                </header>
+                <div class="work-grid depth" data-reveal-group>
+                    {featured.map((entry, index) => (
+                        <ProjectCard project={entry.project} area={entry.area} index={index} slot={slotOf(entry.project.name)} />
+                    ))}
+                </div>
+            </section>
+
+            <section id="roles" class="flow__section site-shell" aria-labelledby="roles-title">
+                <header class="section-head" data-reveal>
+                    <h2 id="roles-title" class="section-title">Where I <em>work</em>.</h2>
+                    <a class="link-arrow" href={withBase("/experience/")}>Full experience <span aria-hidden="true">→</span></a>
+                </header>
+                <ol class="roles depth" data-reveal-group>
+                    {EXPERIENCE.map((entry, index) => (
+                        <li class="role" style={`--c: ${["var(--dot-water)", "var(--dot-pulse)", "var(--dot-memory)", "var(--dot-lift)"][index % 4]}`}>
+                            <p class="role__date">{entry.date}</p>
+                            <div class="role__head">
+                                <h3 class="role__title">{entry.title}</h3>
+                                <p class="role__org">{entry.organization}</p>
+                            </div>
+                            <p class="role__text">{entry.bullets[0]}</p>
+                        </li>
+                    ))}
+                </ol>
+            </section>
+
+        </div>
+
+        <section id="contact" class="chapter chapter--contact" data-chapter data-hold-end data-scene="contact" data-color="calm" aria-labelledby="contact-title">
+            <div class="chapter__pin">
+                <div class="site-shell">
+                    <div class="chapter__copy" data-copy>
+                        <h2 id="contact-title" class="chapter__title chapter__title--xl" data-copy-item><span class="line">Let&apos;s build</span><span class="line"><em>something</em>.</span></h2>
+                        <p class="chapter__text" data-copy-item>Have a project, a problem, or an instrument that needs software? Send a note.</p>
+                        <div class="contact-row" data-copy-item>
+                            <a class="mail" href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>
+                            <button type="button" class="btn btn--small" data-copy={AUTHOR.email} data-copy-target="email"><span>Copy</span></button>
+                            <Resume class="btn btn--primary btn--small" />
+                            <span class="visually-hidden" role="status" aria-live="polite" data-copy-status="email"></span>
+                        </div>
+                        <ul class="socials" data-copy-item aria-label="Social links">
+                            {SOCIAL_LINKS.map((social) => (
+                                <li>
+                                    <a class="btn btn--small" href={social.url} target="_blank" rel="noopener noreferrer">
+                                        <SocialIcon label={social.label} />
+                                        <span>{social.label}</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
             </div>
-        </div>
-        <img class="hero__avatar"
-                src={AUTHOR.avatar}
-                alt={`${AUTHOR.name} avatar`}
-                width="240"
-                height="240"
-                loading="eager"
-                decoding="async" />
-    </section>
-    <section class="site-shell section">
-        <p class="section__eyebrow">
-            <a style="text-decoration: none; color: inherit;" href={withBase("/projects/")}>Featured projects</a>
-        </p>
-        <div class="card-grid">
-			{featured.map((project) =>
-                    <ProjectCard project={project} noTags />)}
-        </div>
-        <p><a href={withBase("/projects/")}>Browse all projects →</a></p>
-    </section>
-    <section class="site-shell section">
-        <p class="section__eyebrow">
-            <a
-                class="section-link"
-                href={withBase("/experience/")}
-            >
-                Current experience
-            </a>
-        </p>
-        <div class="experience-timeline">
-            {EXPERIENCE.map((entry, index) => (
-                <ExperienceEntry
-                    entry={entry}
-                    current={index === 0}
-                />
-            ))}
-        </div>
-    </section>
-    <section class="site-shell section">
-        <p class="section__eyebrow">
-            <a style="text-decoration: none; color: inherit;" href={withBase("/publications/")}>Patents /
-                publications</a>
-        </p>
-        <div class="card-grid">
-			{firstPublication ?
-                    <PublicationCard publication={firstPublication} /> : null}
-        </div>
-    </section>
-    <section class="site-shell section">
-        <p class="section__eyebrow">GitHub stats</p>
-        <div class="stats-grid">
-			{GITHUB_STATS.map((stat) => (
-                    <img style="width: 100%; height: auto; border-radius: 0.7rem; background: var(--bg-soft);"
-                         src={stat.src}
-                         alt={stat.alt}
-                         width={stat.width}
-                         height={stat.height}
-                         loading="lazy"
-                         decoding="async" />
-			))}
-        </div>
-    </section>
+        </section>
+    </div>
+
+    <script>
+        import "../scripts/home.ts";
+    </script>
 </BaseLayout>

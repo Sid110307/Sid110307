@@ -1,20 +1,40 @@
 ---
 import SocialIcon from "../components/Social";
-import { LICENSE, SOCIAL_LINKS } from "../data/site";
+import Resume from "./Resume.astro";
+import { AUTHOR, LICENSE, SOCIAL_LINKS } from "../data/site";
+import { NAVIGATION } from "../data/navigation";
+import { withBase } from "../utils";
+
+const { hideMail = false } = Astro.props;
 ---
 
 <footer class="site-footer">
-    <div class="site-shell site-footer__inner">
-        <p>{LICENSE}</p>
-        <ul class="site-footer__links" aria-label="Social links">
-			{SOCIAL_LINKS.map((link) => (
-                    <li class="site-footer__link">
-                        <a href={link.url} target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+    <div class="site-shell">
+        <div class="site-footer__top">
+            {!hideMail && (
+                <a class="site-footer__mail" href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>
+            )}
+            <nav aria-label="Footer">
+                <ul class="site-footer__nav">
+					{NAVIGATION.map((item) => (
+                        <li><a href={withBase(item.url)}>{item.title}</a></li>
+					))}
+                    <li><Resume /></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="site-footer__bottom">
+            <p>{LICENSE}</p>
+            <ul class="site-footer__links" aria-label="Social links">
+				{SOCIAL_LINKS.map((link) => (
+                    <li>
+                        <a href={link.url} target="_blank" rel="noopener noreferrer">
                             <SocialIcon label={link.label} />
                             {link.label}
                         </a>
                     </li>
-			))}
-        </ul>
+				))}
+            </ul>
+        </div>
     </div>
 </footer>

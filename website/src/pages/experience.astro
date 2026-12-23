@@ -1,38 +1,80 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SkillGroup from "../components/SkillGroup.astro";
-import ExperienceEntry from "../components/ExperienceEntry.astro";
 import { SKILLS, EXPERIENCE } from "../data/experience";
 import { getCanonicalUrl, slugify } from "../utils";
 
-const description = "Skills grouped by category and a concise timeline of experience.";
+const description = "A timeline of roles across research, embedded hardware, and software, plus the tools and languages I work with.";
+const COLORS = ["var(--t1)", "var(--accent)", "var(--t2)", "var(--t3)", "var(--t5)", "var(--t4)", "var(--t1)", "var(--t2)", "var(--t3)", "var(--t5)", "var(--t4)", "var(--t1)"];
+const MONTHS: Record<string, number> = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+const toYear = (label: string) => {
+	if (label === "Present") return new Date().getFullYear() + new Date().getMonth() / 12 + 1 / 12;
+	const [month, year] = label.split(" ");
+	return Number(year) + MONTHS[month] / 12;
+};
+const spans = EXPERIENCE.map((entry) => {
+	const [from, to] = entry.date.split(" - ");
+	return { start: toYear(from), end: toYear(to), year: from.split(" ")[1] };
+});
+const axisStart = Math.floor(Math.min(...spans.map((s) => s.start)));
+const axisEnd = Math.max(...spans.map((s) => s.end));
+const pct = (value: number) => ((value - axisStart) / (axisEnd - axisStart)) * 100;
+const ticks = Array.from({ length: Math.floor(axisEnd) - axisStart + 1 }, (_, i) => axisStart + i).filter((year) => year >= axisStart);
 ---
 
 <BaseLayout title="Experience" description={description} canonical={getCanonicalUrl("/experience/")}>
-    <section class="site-shell section">
-        <p class="section__eyebrow">Experience</p>
-        <h1 class="section__title">Skills and experience</h1>
-        <p>{description}</p>
-        <section class="section">
-            <h2>Skills</h2>
-            <div class="card-grid" style="display: flex; flex-direction: column;">
-				{SKILLS.map((group) => (
-                        <div id={slugify(group.title)}>
-                            <SkillGroup group={group} />
-                        </div>
-				))}
+    <div class="site-shell">
+        <header class="page-head">
+            <h1 class="page-head__title">Expe<b>rience</b></h1>
+            <p class="page-head__lede">{description}</p>
+        </header>
+        <section class="exp" data-exp style={`--n:${EXPERIENCE.length}`} aria-label="Timeline">
+            <div class="exp__pin">
+                <div class="exp__stage">
+                    {EXPERIENCE.map((entry, index) => (
+                        <article class="exp__item" data-exp-item style={`--c:${COLORS[index % COLORS.length]}`}>
+                            <div class="exp__year-wrap">
+                                <p class="exp__year" aria-hidden="true">{spans[index].year}</p>
+                                <p class="exp__date">{entry.date}</p>
+                            </div>
+                            <div class="exp__main">
+                                <h2 class="exp__role">{entry.title}</h2>
+                                <p class="exp__org">{entry.organization}</p>
+                                <ul class="exp__bullets">
+                                    {entry.bullets.map((bullet) => <li>{bullet}</li>)}
+                                </ul>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+                <div class="exp__timeline" aria-hidden="true">
+                    <ol class="exp__axis">
+                        {EXPERIENCE.map((entry, index) => (
+                            <li class="exp__axis-row">
+                                <span class="exp__bar" data-exp-bar style={`--s:${pct(spans[index].start).toFixed(2)}%;--w:${(pct(spans[index].end) - pct(spans[index].start)).toFixed(2)}%;--c:${COLORS[index % COLORS.length]}`}>{entry.short}</span>
+                            </li>
+                        ))}
+                    </ol>
+                    <div class="exp__years">
+                        {ticks.map((year) => <span style={`--x:${pct(year).toFixed(2)}%`}>{year}</span>)}
+                    </div>
+                </div>
             </div>
         </section>
-       <section class="section">
-            <h2>Experience</h2>
-            <div class="experience-timeline">
-                {EXPERIENCE.map((entry, index) => (
-                    <ExperienceEntry
-                        entry={entry}
-                        current={index === 0}
-                    />
+        <section class="skills" aria-labelledby="skills-title">
+            <h2 id="skills-title" class="section-title">Skills and <em>tools</em></h2>
+            <div class="skills__list">
+                {SKILLS.map((group, index) => (
+                    <section id={slugify(group.title)} class="skills__group" data-cat={index} style={`--c:${COLORS[index % COLORS.length]}`}>
+                        <h3>{group.title}</h3>
+                        <ul aria-label={group.title}>
+                            {group.items.map((item) => <li>{item.name}</li>)}
+                        </ul>
+                    </section>
                 ))}
             </div>
         </section>
-    </section>
+    </div>
+    <script>
+		import "../scripts/exp.ts";
+    </script>
 </BaseLayout>

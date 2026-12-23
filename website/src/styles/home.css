@@ -1,0 +1,883 @@
+.stage {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    height: 100vh;
+    height: 100lvh;
+    pointer-events: none;
+}
+
+html:not(.home-js) .stage {
+    background-image: radial-gradient(circle, rgba(207, 207, 204, 0.22) 1.2px, transparent 1.6px);
+    background-size: 30px 30px;
+}
+
+.stage {
+    perspective: 1400px;
+}
+
+.stage canvas {
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 50%;
+    will-change: transform;
+}
+
+.story {
+    position: relative;
+    overflow-x: clip;
+    z-index: 1;
+}
+
+html.is-grab,
+html.is-grab * {
+    cursor: grab !important;
+}
+
+html.is-grabbing,
+html.is-grabbing * {
+    cursor: grabbing !important;
+}
+
+[data-color="water"] { --chapter-accent: var(--dot-water); }
+[data-color="tree"] { --chapter-accent: var(--dot-tree); }
+[data-color="circuit"] { --chapter-accent: var(--dot-circuit); }
+[data-color="memory"] { --chapter-accent: var(--dot-memory); }
+[data-color="pulse"] { --chapter-accent: var(--dot-pulse); }
+[data-color="lift"] { --chapter-accent: var(--dot-lift); }
+[data-color="calm"] { --chapter-accent: var(--accent-text); }
+
+/* Chapters */
+
+.chapter {
+    position: relative;
+    min-height: 150vh;
+}
+
+.chapter--hero {
+    min-height: 165vh;
+}
+
+.chapter--contact {
+    min-height: 125vh;
+}
+
+.chapter__pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 100vh;
+    height: 100svh;
+    padding-top: var(--header-h);
+    perspective: 1400px;
+}
+
+.chapter__copy {
+    width: min(100%, 44rem);
+    transform-style: preserve-3d;
+    transform-origin: 0 50%;
+    will-change: opacity, transform;
+}
+
+.chapter--right .chapter__copy {
+    margin-left: auto;
+    transform-origin: 100% 50%;
+}
+
+.chapter__copy.is-off {
+    pointer-events: none;
+}
+
+.chapter__title {
+    padding-bottom: 0.06em;
+    font-size: clamp(2.3rem, min(5.8vw, 9.5svh), 7.6rem);
+    font-weight: 300;
+    line-height: 0.96;
+    letter-spacing: -0.05em;
+    text-wrap: initial;
+}
+
+.chapter__title .line {
+    display: block;
+}
+
+@media (min-width: 900px) {
+    .chapter__title .line {
+        white-space: nowrap;
+    }
+}
+
+.chapter__title em {
+    color: var(--chapter-accent);
+    font-weight: 800;
+}
+
+.chapter__text {
+    max-width: 46ch;
+    margin: clamp(1rem, 2.4svh, 1.8rem) 0 0;
+    color: var(--ink-2);
+    font-size: clamp(0.92rem, 1vw, 1.3rem);
+    line-height: 1.55;
+}
+
+.facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.4rem;
+    margin: clamp(1.1rem, 3svh, 2.2rem) 0 0;
+}
+
+.facts__item {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.1rem;
+}
+
+.facts dt {
+    font-size: 0.92rem;
+    color: var(--ink-2);
+}
+
+.facts dd {
+    margin: 0;
+    font-size: clamp(1.8rem, 3vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+}
+
+.chapter__links {
+    display: grid;
+    max-width: 36rem;
+    margin: clamp(1.2rem, 3svh, 2.2rem) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chapter__links a,
+.chapter__link-static {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    padding: 0.6rem 0;
+    text-decoration: none;
+    transition: transform 350ms var(--ease), color 250ms ease;
+}
+
+.chapter__links a:hover,
+.chapter__links a:focus-visible {
+    transform: translateX(0.5rem);
+    color: var(--chapter-accent);
+}
+
+.chapter__link-name {
+    font-size: clamp(1.15rem, 1.5vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.chapter__link-note {
+    flex: 1;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+}
+
+.chapter__link-arrow {
+    color: var(--chapter-accent);
+}
+
+/* Chapter personalities */
+
+#water .chapter__title {
+    font-size: clamp(2.5rem, min(6.7vw, 10.9svh), 9.2rem);
+    font-weight: 100;
+}
+
+#water .facts dd {
+    color: var(--dot-water);
+    font-weight: 300;
+    font-size: clamp(2rem, 4vw, 5rem);
+}
+
+#water .chapter__copy {
+    width: min(100%, 36rem);
+}
+
+#field .chapter__title {
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    text-align: right;
+}
+
+#field .chapter__title em {
+    font-weight: 200;
+}
+
+#field .chapter__copy {
+    width: min(100%, 46rem);
+}
+
+#field .chapter__title {
+    font-size: clamp(2.2rem, min(5.4vw, 9.2svh), 6.7rem);
+}
+
+#field .chapter__text {
+    margin-left: auto;
+}
+
+#field .facts {
+    justify-content: flex-end;
+}
+
+#field .facts__item {
+    padding: 0.8rem 1.2rem;
+    background: var(--t2);
+    color: #0b0b0b;
+}
+
+#field .facts dt {
+    color: #2a2a28;
+}
+
+#field .chapter__links {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+#field .chapter__links a {
+    padding: 0.55rem 1rem;
+    background: var(--surface-2);
+}
+
+#field .chapter__links a:hover {
+    transform: translateY(-3px);
+    background: var(--accent);
+    color: #0b0b0b;
+}
+
+#field .chapter__link-note,
+#field .chapter__link-arrow {
+    display: none;
+}
+
+#circuits .chapter__copy {
+    width: min(100%, 52rem);
+}
+
+#circuits .chapter__title {
+    font-size: clamp(2.5rem, min(8vw, 12.6svh), 10.9rem);
+    font-weight: 100;
+    letter-spacing: -0.07em;
+}
+
+#circuits .chapter__title em {
+    font-weight: 700;
+}
+
+#circuits .facts__item {
+    padding: 0.7rem 1.1rem;
+    background: var(--surface-2);
+}
+
+#circuits .facts dd {
+    color: var(--dot-circuit);
+}
+
+#circuits .chapter__links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+    max-width: 50rem;
+}
+
+#circuits .chapter__links a {
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.7rem 0.9rem;
+    background: var(--t2);
+    color: #0b0b0b;
+}
+
+#circuits .chapter__link-note {
+    color: #3d3d3a;
+    font-size: 0.85rem;
+}
+
+#circuits .chapter__link-arrow {
+    display: none;
+}
+
+#circuits .chapter__links a:hover {
+    transform: translateY(-3px);
+    color: #0b0b0b;
+}
+
+#systems .chapter__title {
+    font-size: clamp(2.5rem, min(7.6vw, 11.8svh), 10.1rem);
+    font-weight: 800;
+    letter-spacing: -0.065em;
+}
+
+#systems .chapter__title em {
+    font-weight: 100;
+}
+
+#systems .facts dd {
+    color: var(--dot-memory);
+}
+
+#medikin .chapter__title {
+    font-weight: 400;
+    letter-spacing: -0.055em;
+}
+
+#medikin .facts {
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+#medikin .facts__item {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+#medikin .facts dd {
+    min-width: 5.5rem;
+    color: var(--dot-pulse);
+}
+
+#hustle .chapter__title {
+    font-size: clamp(2.5rem, min(7.6vw, 11.8svh), 10.1rem);
+    font-weight: 900;
+    letter-spacing: -0.07em;
+}
+
+#hustle .chapter__title em {
+    font-weight: 200;
+}
+
+#hustle .chapter__copy {
+    width: min(100%, 38rem);
+}
+
+#hustle .facts__item {
+    padding: 0.8rem 1.2rem;
+    background: var(--t2);
+    color: #0b0b0b;
+}
+
+#hustle .facts dt {
+    color: #2a2a28;
+}
+
+#hustle .chapter__links a {
+    padding: 0.55rem 0;
+}
+
+/* Hero */
+
+@keyframes line-in {
+    from {
+        transform: translateY(112%);
+    }
+}
+
+.hero-title {
+    font-size: clamp(3.4rem, min(9vw, 19svh), 12.5rem);
+    font-weight: 200;
+    line-height: 0.88;
+    letter-spacing: -0.065em;
+}
+
+.hero-line {
+    display: block;
+    overflow: hidden;
+    padding: 0.04em 1.5em 0.1em 0;
+    margin: 0 -1.5em -0.1em 0;
+}
+
+.hero-line > span {
+    display: inline-block;
+    animation: line-in 1300ms var(--ease) 150ms backwards;
+}
+
+.hero-line--sub {
+    margin-top: 0.1em;
+    font-size: 0.36em;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+.hero-line--sub > span {
+    animation-delay: 320ms;
+}
+
+.hero-line--sub em {
+    font-weight: 800;
+    color: var(--accent-text);
+}
+
+.hero-intro {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(0.9rem, 1.6vw, 2rem);
+    margin-top: clamp(1rem, 3svh, 2.2rem);
+}
+
+.hero-lede {
+    max-width: 38ch;
+    margin: 0;
+    font-size: clamp(1rem, 1.25vw, 1.6rem);
+    line-height: 1.45;
+    color: var(--ink-2);
+}
+
+.hero-roles {
+    display: grid;
+    gap: clamp(0.6rem, 1.8svh, 1.2rem);
+    margin: clamp(1.2rem, 3.6svh, 2.6rem) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero-role {
+    display: grid;
+    gap: 0.05rem;
+}
+
+.hero-role__title {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.3vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.hero-role__org {
+    margin: 0;
+    color: var(--c);
+    font-size: clamp(1rem, 1.35vw, 1.7rem);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+}
+
+.hero-role__org small {
+    margin-left: 0.7rem;
+    color: var(--ink-2);
+    font-size: 0.78em;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.chapter--hero .hero-intro { animation: rise 1000ms var(--ease) 650ms backwards; }
+.chapter--hero .hero-roles { animation: rise 1000ms var(--ease) 820ms backwards; }
+
+/* Flow sections */
+
+.flow {
+    display: grid;
+    gap: clamp(5rem, 12vw, 14rem);
+    padding-block: clamp(5rem, 11vw, 12rem);
+}
+
+.flow__section {
+    min-width: 0;
+}
+
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: clamp(1.8rem, 4vw, 5rem);
+}
+
+.section-head .section-title em {
+    font-weight: 800;
+}
+
+.work-grid {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 56rem) {
+    .work-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-areas:
+            "water water water water water water water medi medi medi medi medi"
+            "lyght lyght lyght lyght tono tono tono tono uro uro uro uro"
+            "mesh mesh mesh mesh mesh tree tree tree tree tree tree tree"
+            "schema schema schema schema schema schema schema hustle hustle hustle hustle hustle"
+            "schema schema schema schema schema schema schema kin kin kin kin kin";
+    }
+
+    .work-grid > [data-slot="water"] { grid-area: water; }
+    .work-grid > [data-slot="medi"] { grid-area: medi; }
+    .work-grid > [data-slot="lyght"] { grid-area: lyght; }
+    .work-grid > [data-slot="tono"] { grid-area: tono; }
+    .work-grid > [data-slot="mesh"] { grid-area: mesh; }
+    .work-grid > [data-slot="tree"] { grid-area: tree; }
+    .work-grid > [data-slot="schema"] { grid-area: schema; }
+    .work-grid > [data-slot="uro"] { grid-area: uro; }
+    .work-grid > [data-slot="hustle"] { grid-area: hustle; }
+    .work-grid > [data-slot="kin"] { grid-area: kin; }
+}
+
+.work-grid .pcard--poster {
+    flex-wrap: nowrap;
+}
+
+.work-grid .pcard--poster .pcard__media {
+    position: relative;
+    flex: 1 1 0;
+    align-self: stretch;
+    width: auto;
+    min-width: 0;
+    min-height: 15rem;
+    margin: 0;
+}
+
+.work-grid .pcard--poster .pcard__media img {
+    position: absolute;
+    inset: clamp(1rem, 2vw, 2.4rem);
+    width: calc(100% - 2 * clamp(1rem, 2vw, 2.4rem));
+    height: calc(100% - 2 * clamp(1rem, 2vw, 2.4rem));
+    object-fit: contain;
+    object-position: center;
+}
+
+.work-grid .pcard--poster:not([data-slot="tree"]) {
+    flex-direction: column;
+}
+
+.work-grid .pcard--poster:not([data-slot="tree"]) .pcard__body {
+    flex: 0 0 auto;
+}
+
+.work-grid .pcard--poster:not([data-slot="tree"]) .pcard__media {
+    min-height: 22rem;
+}
+
+.work-grid .pcard--poster[data-slot="tree"] .pcard__body {
+    flex: 1 1 55%;
+}
+
+.work-grid .pcard--poster[data-slot="tree"] .pcard__media {
+    flex: 1 1 40%;
+    min-height: 16rem;
+}
+
+@media (max-width: 55.99rem) {
+    .work-grid .pcard--poster {
+        flex-direction: column;
+    }
+
+    .work-grid .pcard--poster .pcard__media {
+        flex: 0 0 auto;
+        min-height: 20rem;
+    }
+}
+
+.roles {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: linear-gradient(var(--rule), var(--rule)) 0 0 / 100% 3px no-repeat;
+}
+
+.role {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 0.4rem clamp(1rem, 4vw, 6rem);
+    padding: clamp(1.4rem, 3vw, 3.5rem) 0;
+    transition: background 300ms ease, padding 400ms var(--ease);
+}
+
+.role:hover {
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    padding-inline: clamp(0.6rem, 1.5vw, 2rem);
+}
+
+.role__head {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+}
+
+.role__date {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.role__text {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.role__title {
+    font-size: clamp(1.8rem, 4.4vw, 6rem);
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+}
+
+.role:nth-child(odd) .role__title {
+    font-weight: 800;
+}
+
+.role__org {
+    margin: 0.5rem 0 0;
+    color: var(--c);
+    font-size: clamp(1rem, 1.4vw, 1.7rem);
+    font-weight: 600;
+}
+
+.role__date {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: clamp(1rem, 1.3vw, 1.6rem);
+    font-weight: 600;
+}
+
+.role__text {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--ink-2);
+}
+
+@media (max-width: 56rem) {
+    .role {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .role__head,
+    .role__date,
+    .role__text {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .role__date {
+        order: -1;
+    }
+}
+
+/* Contact */
+
+.chapter--contact .chapter__title {
+    font-size: clamp(2.7rem, min(8.4vw, 14.3svh), 10.9rem);
+    font-weight: 100;
+    letter-spacing: -0.07em;
+    line-height: 0.9;
+}
+
+.chapter--contact .chapter__title em {
+    font-weight: 800;
+}
+
+.contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.2rem;
+    margin-top: clamp(1.4rem, 4svh, 2.6rem);
+}
+
+.mail {
+    font-size: clamp(1.15rem, 3.4vw, 4.2rem);
+    font-weight: 300;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+    white-space: nowrap;
+    text-decoration-line: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.18em;
+}
+
+.mail:hover {
+    color: var(--accent-text);
+}
+
+.socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: clamp(1.2rem, 3.4svh, 2.4rem) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Compact layouts: dots live in the upper part of the screen, copy sits below */
+
+@media (max-width: 899px) {
+    .chapter__pin {
+        align-items: flex-end;
+        padding-bottom: clamp(0.8rem, 3svh, 1.6rem);
+    }
+
+    .chapter__copy,
+    #water .chapter__copy,
+    #field .chapter__copy,
+    #hustle .chapter__copy,
+    #circuits .chapter__copy {
+        width: 100%;
+    }
+
+    .chapter:not(.chapter--hero) .chapter__copy {
+        padding: 1.1rem 1.15rem 1.2rem;
+        background: color-mix(in srgb, var(--bg) 94%, transparent);
+    }
+
+    #field .chapter__title,
+    #field .chapter__text,
+    #field .facts,
+    #field .chapter__links {
+        text-align: left;
+        justify-content: flex-start;
+        margin-left: 0;
+    }
+
+    .chapter__title,
+    #water .chapter__title,
+    #circuits .chapter__title,
+    #systems .chapter__title,
+    #hustle .chapter__title {
+        font-size: clamp(2.1rem, 9.6vw, 3.4rem);
+    }
+
+    .chapter--contact .chapter__title {
+        font-size: clamp(2.6rem, 13vw, 4.6rem);
+    }
+
+    .chapter__text {
+        margin-top: 0.7rem;
+        font-size: 0.96rem;
+        line-height: 1.5;
+    }
+
+    .facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+        gap: 0.5rem;
+        margin-top: 0.9rem;
+    }
+
+    #medikin .facts__item {
+        flex-direction: column-reverse;
+        gap: 0.1rem;
+    }
+
+    #medikin .facts dd {
+        min-width: 0;
+    }
+
+    .facts dt {
+        font-size: 0.62rem;
+    }
+
+    .facts dd {
+        font-size: 1.15rem !important;
+    }
+
+    #field .facts__item,
+    #hustle .facts__item,
+    #circuits .facts__item {
+        padding: 0.45rem 0.6rem;
+    }
+
+    .chapter__links,
+    #circuits .chapter__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.9rem;
+    }
+
+    .chapter__links a,
+    .chapter__link-static,
+    #circuits .chapter__links a,
+    #field .chapter__links a {
+        flex-direction: row;
+        padding: 0.4rem 0.75rem;
+        background: var(--surface-2);
+        color: var(--ink);
+        font-size: 0.86rem;
+    }
+
+    #circuits .chapter__links a {
+        background: var(--t2);
+        color: #0b0b0b;
+    }
+
+    .chapter__link-note,
+    .chapter__link-arrow {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: clamp(3.2rem, 17vw, 5.6rem);
+    }
+
+    .hero-lede {
+        font-size: 0.95rem;
+    }
+
+    .hero-roles {
+        gap: 0.5rem;
+        margin-top: 0.9rem;
+    }
+
+    .hero-role__title {
+        font-size: 1.12rem;
+    }
+
+    .hero-role__org {
+        font-size: 0.92rem;
+    }
+
+    .hero-role__org small {
+        display: block;
+        margin-left: 0;
+    }
+}
+
+@media (max-height: 520px) {
+    .chapter {
+        min-height: auto;
+    }
+
+    .chapter__pin {
+        position: static;
+        height: auto;
+        min-height: 100svh;
+        padding-block: 5rem 3rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chapter {
+        min-height: auto;
+    }
+
+    .chapter__pin {
+        position: static;
+        height: auto;
+        min-height: 100svh;
+        padding-block: 5rem 3rem;
+    }
+
+    .hero-line > span {
+        animation: none;
+    }
+}

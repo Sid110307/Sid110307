@@ -1,7 +1,9 @@
 ---
 import { AUTHOR } from "../data/site";
 import { NAVIGATION } from "../data/navigation";
-import ThemeToggle from "./ThemeToggle.astro";
+import { Image } from "astro:assets";
+import avatar from "../assets/images/avatar.jpeg";
+import Resume from "./Resume.astro";
 import { withBase } from "../utils";
 
 interface Props {
@@ -14,25 +16,29 @@ const { pathname } = Astro.props as Props;
 <header class="site-header">
     <div class="site-shell site-header__inner">
         <a class="brand" href={withBase("/")} aria-label={`${AUTHOR.name} home`}>
-            <span>{AUTHOR.username}</span>
+            <Image class="brand__avatar" src={avatar} alt="" width={64} height={64} loading="eager" />
+            <span class="brand__name">{AUTHOR.username}</span>
         </a>
+        <nav id="primary-nav" class="site-nav" aria-label="Primary">
+            <ul class="site-nav__list">
+				{NAVIGATION.map((item) => {
+					const href = withBase(item.url);
+					const current = pathname === href || pathname === href.replace(/\/$/, "");
+					return (
+                        <li>
+                            <a class="site-nav__link" href={href} aria-current={current ? "page" : undefined}>{item.title}</a>
+                        </li>
+					);
+				})}
+                <li class="site-nav__resume"><Resume class="site-nav__link" /></li>
+            </ul>
+        </nav>
         <div class="site-header__actions">
-            <nav class="site-nav" aria-label="Primary">
-                <ul class="site-nav__list">
-					{NAVIGATION.map((item) => {
-						const href = withBase(item.url);
-						const current = pathname === href || pathname === href.replace(/\/$/, "");
-						return (
-                                <li>
-                                    <a class="site-nav__link" href={href} aria-current={current ? "page" : undefined}>
-										{item.title}
-                                    </a>
-                                </li>
-						);
-					})}
-                </ul>
-            </nav>
-            <ThemeToggle />
+            <Resume class="resume-link" />
+            <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </div>
 </header>

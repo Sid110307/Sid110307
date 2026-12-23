@@ -1,12 +1,23 @@
 export interface Project {
 	name: string;
-	url: string;
+	url?: string;
+	image?: string;
+	imageAlt?: string;
 	description: string;
 	technologies?: string[];
 	area?: ProjectArea;
 }
 
 export type ProjectArea = "geospatial" | "embedded" | "systems" | "apps" | "creative" | "other";
+
+export const AREA_LABELS: Record<ProjectArea, string> = {
+	geospatial: "Geospatial",
+	embedded: "Embedded",
+	systems: "Systems",
+	apps: "Apps",
+	creative: "Creative",
+	other: "Other",
+};
 
 export interface ProjectSection {
 	title: string;
@@ -21,9 +32,11 @@ const README_PROJECTS: ProjectSection[] = [
 		area: "geospatial",
 		description: "Community reporting, environmental mapping, and spatial analysis.",
 		projects: [
-			{ name: "Ankura", url: "https://github.com/Sid110307/Ankura", description: "Citizen-science platform for geotagged reporting, rescue, transplantation, and lifecycle tracking of naturally growing saplings." },
-			{ name: "Cauvery Janavahini", url: "https://github.com/Sid110307/KaveriApp", description: "Citizen-science platform for collecting and organising community knowledge and environmental observations across the Cauvery basin." },
-			{ name: "TreeMap", url: "https://github.com/Sid110307/TreeMap", description: "Geospatial tree-mapping app with GPS logging, imagery, interactive maps, cloud sync, offline collection, and environmental data analysis." },
+			{ name: "IISc Water", image: "iisc-water.webp", imageAlt: "IISc Water announcement card: citizen science for Karnataka water and trees", url: "https://iiscwater.org", description: "Citizen-science suite from the Indian Institute of Science with Android and web apps for Cauvery river observations, sapling rescue, tree mapping, and building earthing readings, published as open data." },
+			{ name: "Ankura", image: "ankura.webp", imageAlt: "Ankura app screen for recording saplings that need rescue", url: "https://ankura.iiscwater.org", description: "Citizen-science platform for geotagged reporting, rescue, transplantation, and lifecycle tracking of naturally growing saplings." },
+			{ name: "Cauvery Janavahini", image: "cauvery-janavahini.webp", imageAlt: "Cauvery Janavahini poster describing the record, review and publish workflow", url: "https://cauvery.iiscwater.org", description: "Citizen-science app for recording water quality, sanitation, biodiversity, outfalls, water levels, and river stories along the Cauvery, with reviewer-verified public records." },
+			{ name: "TreeMap", image: "treemap.webp", imageAlt: "TreeMap app showing trees mapped on an interactive map", url: "https://treemap.iiscwater.org", description: "Geospatial tree-mapping app with GPS logging, imagery, interactive maps, cloud sync, offline collection, and environmental data analysis." },
+			{ name: "Earther", image: "earther.webp", imageAlt: "Earther app logo with earthing symbol", url: "https://earther.iiscwater.org", description: "Mobile earthing-voltage data logger that records electrical measurements together with GPS location data.", area: "apps" },
 			{ name: "UrbanFlow", url: "https://github.com/Sid110307/UrbanFlow", description: "Bengaluru stormwater-drain atlas and flood-response platform with scenario simulation, 3D risk visualisation, evidence-gated analysis, and AI-assisted operations." },
 		],
 	},
@@ -32,10 +45,12 @@ const README_PROJECTS: ProjectSection[] = [
 		area: "embedded",
 		description: "Custom electronics, sensing, and laboratory instruments.",
 		projects: [
-			{ name: "Uroflowmetry", url: "https://github.com/Sid110307/Uroflowmetry", description: "Portable uroflowmetry system with custom sensing electronics, automated flow measurement, local networking, reporting, and self-draining hardware." },
-			{ name: "Turbidity", url: "https://github.com/Sid110307/Turbidity", description: "Portable BLE nephelometric turbidity instrument using 850 nm illumination, spectral detection, onboard calibration, and battery-powered operation.", technologies: ["BLE"] },
-			{ name: "SmartMoisture-MSP430", url: "https://github.com/Sid110307/SmartMoisture-MSP430", description: "MSP430-based low-power soil moisture and temperature sensing system with BLE communication.", technologies: ["MSP430", "BLE"] },
-			{ name: "SpinCoat-PCB", url: "https://github.com/Sid110307/SpinCoat-PCB", description: "Custom-built large-area laboratory spin coater with in-house electronics, motor control, and PCB design." },
+			{ name: "LyghtPod", image: "lyghtpod.webp", imageAlt: "LyghtPod two-pod joint-motion wearable", url: "https://medikin.co.in/lyghtpod/", description: "IP67 two-pod wearable that measures joint angle, reps, and smoothness across about 30 movements for home, sport, and physiotherapy use." },
+			{ name: "Tono", image: "tono.webp", imageAlt: "Tono ring that turns consultations into clinical notes", url: "https://medikin.co.in/tono/", description: "Ring for doctors that listens to consultations in Indian languages and writes structured clinical notes." },
+			{ name: "UROFLO", image: "uroflo.webp", imageAlt: "UROFLO portable device", url: "https://medikin.co.in/uroflo/", description: "Portable urine-flow measurement system with custom sensing electronics, automated flow measurement, local networking, reporting, and self-draining hardware." },
+			{ name: "Turbidity", url: "https://isensotech.org", description: "Portable BLE nephelometric turbidity instrument using 850 nm illumination, spectral detection, onboard calibration, and battery-powered operation.", technologies: ["BLE"] },
+			{ name: "SmartMoisture-MSP430", url: "https://isensotech.org", description: "MSP430-based low-power soil moisture and temperature sensing system with BLE communication.", technologies: ["MSP430", "BLE"] },
+			{ name: "SpinCoater", url: "https://isensotech.org", description: "Custom-built 182 mm large-area laboratory spin coater with in-house electronics, motor control, and firmware." },
 		],
 	},
 	{
@@ -43,9 +58,9 @@ const README_PROJECTS: ProjectSection[] = [
 		area: "systems",
 		description: "Kernels, language tools, graphics, and low-level experiments.",
 		projects: [
-			{ name: "Mesh", url: "https://github.com/Sid110307/Mesh", description: "x86-64 operating-system kernel with SMP, paging, virtual memory, scheduling, framebuffer output, interrupts, and low-level hardware support.", technologies: ["C++", "x86 Assembly"] },
+			{ name: "Mesh", image: "mesh.webp", imageAlt: "Mesh kernel logo", url: "https://github.com/Sid110307/Mesh", description: "x86-64 operating-system kernel with SMP, paging, virtual memory, scheduling, framebuffer output, interrupts, and low-level hardware support.", technologies: ["C++", "x86 Assembly"] },
 			{ name: "LoganLink", url: "https://github.com/Sid110307/LoganLink", description: "Connected-vehicle system for OBD-II supported cars with a K-line dongle, Android app, and features like live data, trip logging, fuel tracking, and alerts.", technologies: ["C", "Kotlin", "Android"] },
-			{ name: "schema-cms", url: "https://github.com/Sid110307/schema-cms", description: "Extensible schema-driven desktop CMS for editing structured JavaScript content using pluggable document, collection, media, and graph editors.", technologies: ["TypeScript", "React"] },
+			{ name: "schema-cms", image: "schema-cms.webp", imageAlt: "Desktop app built on schema-cms editing a publications list", url: "https://github.com/Sid110307/schema-cms", description: "Extensible schema-driven desktop CMS for editing structured JavaScript content using pluggable document, collection, media, and graph editors.", technologies: ["TypeScript", "React"] },
 			{ name: "quarklang-vm", url: "https://github.com/Sid110307/quarklang-vm", description: "Virtual machine and toolchain for QuarkLang, a stack-based assembly-like language with compilation, execution, disassembly, and debugging.", technologies: ["C"] },
 			{ name: "AxiLang", url: "https://github.com/Sid110307/AxiLang", description: "Scripting language designed for programmable control of the AxiDraw pen plotter.", technologies: ["C++"] },
 			{ name: "WiiScript", url: "https://github.com/Sid110307/WiiScript", description: "On-console Lua scripting environment for Nintendo Wii homebrew with an integrated editor, runtime, and graphics/input support.", technologies: ["Lua"] },
@@ -59,8 +74,10 @@ const README_PROJECTS: ProjectSection[] = [
 		area: "apps",
 		description: "Applications for monitoring, fitness, video, and event operations.",
 		projects: [
-			{ name: "PVDashboard", url: "https://github.com/Sid110307/PVDashboard", description: "PV reliability monitoring and visualisation platform for working with experimental photovoltaic data." },
-			{ name: "HustleX", url: "https://hustlex.club", description: "Gamified fitness platform that turns physical activity into real-world value through challenges and access to product discounts and partner offers as rewards." },
+			{ name: "PVDashboard", image: "pvdashboard.webp", imageAlt: "PV Reliability Dashboard with energy trend and panel statistics", description: "PV reliability monitoring and visualisation platform for working with experimental photovoltaic data." },
+			{ name: "MediKin", image: "medikin.webp", imageAlt: "MediKin home-nursing service poster", url: "https://medikin.co.in", description: "Home-nursing and hospital-companion platform with a 13-language app, offline-first checklists, health records, and daily-sealed audit trails." },
+			{ name: "HustleX", image: "hustlex.webp", imageAlt: "HustleX fitness app daily streak screen", url: "https://hustlex.club", description: "Gamified fitness platform that turns physical activity into real-world value through challenges and access to product discounts and partner offers as rewards." },
+			{ name: "Kin", area: "embedded", url: "https://hustlex.club/kin", description: "Magnetic clip-on sensor pod for barbells and weight stacks with a 6-axis IMU and Bluetooth Low Energy, with custom PCB and firmware for HustleX.", technologies: ["BLE", "KiCad"] },
 			{ name: "VLCBulkClipper", url: "https://github.com/Sid110307/VLCBulkClipper", description: "VLC companion tool for marking, previewing, and exporting multiple clips from a video in bulk." },
 			{ name: "ConferenceDashboard", url: "https://github.com/Sid110307/ConferenceDashboard", description: "Full-stack conference operations platform covering attendees, communications, accommodation, food, finance, feedback, certificates, and helpdesk workflows." },
 		],
@@ -70,10 +87,9 @@ const README_PROJECTS: ProjectSection[] = [
 		area: "creative",
 		description: "Earlier games, mobile apps, and graphics experiments.",
 		projects: [
-			{ name: "ShadowDoom", url: "https://github.com/Sid110307/ShadowDoom", description: "Terminal-based fantasy RPG in Python.", technologies: ["Python"] },
+			{ name: "ShadowDoom", image: "shadowdoom.webp", imageAlt: "ShadowDoom terminal RPG main menu", url: "https://github.com/Sid110307/ShadowDoom", description: "Terminal-based fantasy RPG in Python.", technologies: ["Python"] },
 			{ name: "BLEConnector", url: "https://github.com/Sid110307/BLEConnector", description: "Android BLE utility for discovering devices and interacting with BLE services and characteristics.", technologies: ["Kotlin", "Android"], area: "apps" },
-			{ name: "Attendifier", url: "https://github.com/Sid110307/Attendifier", description: "Camera-based attendance logging and tracking application using face recognition, OpenCV, and cloud-backed records.", technologies: ["OpenCV"], area: "apps" },
-			{ name: "Earther", url: "https://github.com/Sid110307/Earther", description: "Mobile earthing-voltage data logger that records electrical measurements together with GPS location data.", area: "apps" },
+			{ name: "Attendifier", url: "https://sid110307.github.io/Attendifier/", description: "Camera-based attendance logging and tracking application using face recognition, OpenCV, and cloud-backed records.", technologies: ["OpenCV"], area: "apps" },
 			{ name: "Insider-Engine", url: "https://github.com/Sid110307/Insider-Engine", description: "Experimental SDL2-based game engine exploring custom graphics and game-development systems.", technologies: ["SDL2"] },
 			{ name: "WiiSandbox", url: "https://github.com/Sid110307/WiiSandbox", description: "Nintendo Wii homebrew development sandbox with tooling for creating, building, managing, and deploying projects to SD or USB storage.", area: "systems" },
 			{ name: "FaceCounter", url: "https://github.com/Sid110307/FaceCounter", description: "Experimental face-detection and counting project for desktop and mobile.", area: "apps" },
@@ -87,12 +103,12 @@ const ADDITIONAL_PROJECTS: ProjectSection[] = [
 		area: "embedded",
 		description: "Other electronics, sensing, and simulation work on GitHub.",
 		projects: [
-			{ name: "MicrofluidDevice", url: "https://github.com/Sid110307/MicrofluidDevice", description: "Sodium microfluidic device project." },
 			{ name: "SolarPerch", url: "https://github.com/Sid110307/SolarPerch", description: "Solar-powered autonomous bird-bath fountain controller using an ESP32, LiPo battery, water-level sensing, and energy monitoring." },
 			{ name: "SuperMotor", url: "https://github.com/Sid110307/SuperMotor", description: "Simulation of two motors and a wheel.", technologies: ["C++"] },
 			{ name: "LoRa", url: "https://github.com/Sid110307/LoRa", description: "Python experiments with LoRa radio communication.", technologies: ["Python"] },
-			{ name: "OmniIR", url: "https://github.com/Sid110307/OmniIR", description: "Universal infrared remote project.", technologies: ["C", "C++", "CMake"] },
+			{ name: "OmniIR", description: "Universal infrared remote project.", technologies: ["C", "C++", "CMake"] },
 			{ name: "MSP430-Development", url: "https://github.com/Sid110307/MSP430-Development", description: "Programs and experiments for TI MSP430 microcontrollers.", technologies: ["C", "Make"] },
+			{ name: "PD", url: "https://github.com/Sid110307/PD", description: "USB-C Power Delivery board with a display and settings.", technologies: ["C"] },
 		],
 	},
 	{
@@ -100,6 +116,9 @@ const ADDITIONAL_PROJECTS: ProjectSection[] = [
 		area: "systems",
 		description: "Projects exploring OS kernels, emulators, and system-level code.",
 		projects: [
+			{ name: "InsiderOS", url: "https://github.com/Sid110307/InsiderOS", description: "Minimalistic operating system.", technologies: ["C"] },
+			{ name: "TestOS", url: "https://github.com/Sid110307/TestOS", description: "Simple operating system.", technologies: ["C++"] },
+			{ name: "QQL", url: "https://github.com/Sid110307/QQL", description: "Language and parsing experiment.", technologies: ["C++", "CMake"] },
 			{ name: "FreakOS", url: "https://github.com/Sid110307/FreakOS", description: "Operating system learning project written in C and assembly.", technologies: ["C", "Assembly"] },
 			{
 				name: "Mesh",
@@ -152,17 +171,14 @@ const ADDITIONAL_PROJECTS: ProjectSection[] = [
 		description: "Android apps for various utilities and experiments.",
 		projects: [
 			{
-				name: "SmartMoisture",
-				url: "https://github.com/Sid110307/Indriya-App/tree/master/app/src/main/java/com/indriya/one/core/app/moisture",
-				description: "BLE moisture sensor app with custom equation support to transform raw values",
-				technologies: ["Kotlin", "Android"],
-			},
-			{
 				name: "Turbidity",
-				url: "https://github.com/Sid110307/Indriya-App/tree/master/app/src/main/java/com/indriya/one/core/app/turbidity",
+				url: "https://isensotech.org",
 				description: "App for BLE nephelometric turbidity sensor with calibration, logging, and graphing",
 				technologies: ["Kotlin", "Android"],
 			},
+			{ name: "EchoMap", url: "https://github.com/Sid110307/EchoMap", description: "Acoustic echo mapping prototype for Android.", technologies: ["Kotlin", "Android"] },
+			{ name: "RelayController", url: "https://github.com/Sid110307/RelayController", description: "Relay controller for a Raspberry Pi.", technologies: ["Kotlin"] },
+			{ name: "iOS-Apps", url: "https://github.com/Sid110307/iOS-Apps", description: "Collection of iOS apps in a single repository.", technologies: ["Swift", "iOS"] },
 			{
 				name: "BLEConnector",
 				url: "https://github.com/Sid110307/BLEConnector",
@@ -320,6 +336,10 @@ const ADDITIONAL_PROJECTS: ProjectSection[] = [
 				description: "Discord bot for investor feedback",
 				technologies: ["Python"],
 			},
+			{ name: "PyDE", url: "https://github.com/Sid110307/PyDE", description: "Minimal Python editor.", technologies: ["Python"] },
+			{ name: "PDFImager", url: "https://github.com/Sid110307/PDFImager", description: "Converts PDF pages to images.", technologies: ["Python"] },
+			{ name: "TubeYou", url: "https://github.com/Sid110307/TubeYou", description: "Simple video player.", technologies: ["JavaScript"] },
+			{ name: "CoolCalc", url: "https://github.com/Sid110307/CoolCalc", description: "Basic arithmetic calculator.", technologies: ["C++"] },
 			{
 				name: "Garble",
 				url: "https://github.com/Sid110307/Garble",
@@ -349,4 +369,4 @@ export const PROJECTS: ProjectSection[] = [
 	})).filter((section) => section.projects.length > 0),
 ];
 
-export const FEATURED_PROJECTS = ["Mesh", "schema-cms", "SmartMoisture-MSP430", "TreeMap", "UrbanFlow", "Uroflowmetry"];
+export const FEATURED_PROJECTS = ["IISc Water", "MediKin", "LyghtPod", "Tono", "UROFLO", "Mesh", "TreeMap", "schema-cms", "HustleX", "Kin"];

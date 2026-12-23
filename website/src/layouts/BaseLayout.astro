@@ -5,7 +5,8 @@ import Seo from "../components/Seo.astro";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "../data/site";
 import { getCanonicalUrl, withBase } from "../utils";
 
-import "prismjs/themes/prism-tomorrow.css";
+import "../styles/global.css";
+import "../styles/pages.css";
 
 interface Props {
 	title?: string;
@@ -13,6 +14,7 @@ interface Props {
 	canonical?: string;
 	ogType?: "website" | "article";
 	image?: string;
+	bare?: boolean;
 }
 
 const {
@@ -21,31 +23,28 @@ const {
 	canonical = Astro.url.pathname,
 	ogType = "website",
 	image,
+	bare = false,
 } = Astro.props as Props;
 
 const canonicalUrl = canonical.startsWith("http") ? canonical : getCanonicalUrl(canonical);
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="dark" />
 
-    <title>{title}</title>
     <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
-    <link rel="stylesheet" href={withBase("/styles.css")} />
-    <link rel="preconnect" href="https://avatars.githubusercontent.com" />
-    <link rel="preconnect" href="https://github-readme-stats-sid110307.vercel.app" />
-    <link rel="preconnect" href="https://github-stats-extended.vercel.app" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@100..900&display=swap" />
 
     <Seo title={title} description={description} canonical={canonicalUrl} ogType={ogType} image={image} />
     <slot name="head" />
     <script is:inline>
-		const stored = localStorage.getItem("theme");
-		const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-		document.documentElement.dataset.theme = stored === "dark" || stored === "light" ? stored : (prefersDark ? "dark" : "light");
 		document.documentElement.classList.add("js-anim");
     </script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
@@ -59,34 +58,12 @@ const canonicalUrl = canonical.startsWith("http") ? canonical : getCanonicalUrl(
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
     <Header pathname={Astro.url.pathname} />
-    <main id="content" class="site-main">
+    <main id="content" class:list={["site-main", { "site-main--bare": bare }]}>
         <slot />
     </main>
-    <Footer />
+    <Footer hideMail={bare} />
     <script>
-		const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		const targets = document.querySelectorAll(
-			".hero, .section, .card-grid, .stack, .experience-timeline, .post-grid",
-		);
-
-		if (!prefersReducedMotion && "IntersectionObserver" in window) {
-			const observer = new IntersectionObserver(
-				(entries) => {
-					for (const entry of entries) {
-						if (entry.isIntersecting) {
-							entry.target.classList.add("reveal--visible");
-							observer.unobserve(entry.target);
-						}
-					}
-				},
-				{ threshold: 0.15, rootMargin: "0px 0px -10% 0px" },
-			);
-
-			targets.forEach((el) => {
-				el.classList.add("reveal");
-				observer.observe(el);
-			});
-		}
+		import "../scripts/site.ts";
     </script>
 </body>
 </html>

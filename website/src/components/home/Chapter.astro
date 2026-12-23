@@ -1,0 +1,64 @@
+---
+import type { FormationName } from "../../scripts/dots/formations";
+
+interface Link {
+	label: string;
+	note: string;
+	url?: string;
+	internal?: boolean;
+}
+
+interface Props {
+	id: string;
+	title: string[];
+	text: string;
+	scene: FormationName;
+	color: string;
+	side?: "right";
+	facts?: { value: string; label: string }[];
+	links?: Link[];
+}
+
+const { id, title, text, scene, color, side, facts = [], links = [] } = Astro.props as Props;
+---
+
+<section id={id} class:list={["chapter", { "chapter--right": side === "right" }]} data-chapter data-scene={scene} data-color={color} aria-labelledby={`${id}-title`}>
+    <div class="chapter__pin">
+        <div class="site-shell">
+            <div class="chapter__copy" data-copy>
+                <h2 id={`${id}-title`} class="chapter__title" data-copy-item set:html={title.map((line) => `<span class="line">${line}</span>`).join("")} />
+                <p class="chapter__text" data-copy-item>{text}</p>
+                {facts.length > 0 && (
+                    <dl class="facts" data-copy-item>
+                        {facts.map((fact) => (
+                            <div class="facts__item">
+                                <dt>{fact.label}</dt>
+                                <dd>{fact.value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                )}
+                {links.length > 0 && (
+                    <ul class="chapter__links" data-copy-item>
+                        {links.map((link) => (
+                            <li>
+                                {link.url ? (
+                                    <a href={link.url} {...(link.internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
+                                        <span class="chapter__link-name">{link.label}</span>
+                                        <span class="chapter__link-note">{link.note}</span>
+                                        <span class="chapter__link-arrow" aria-hidden="true">↗</span>
+                                    </a>
+                                ) : (
+                                    <span class="chapter__link-static">
+                                        <span class="chapter__link-name">{link.label}</span>
+                                        <span class="chapter__link-note">{link.note}</span>
+                                    </span>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </div>
+        </div>
+    </div>
+</section>

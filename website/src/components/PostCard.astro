@@ -1,31 +1,39 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { formatDate, getReadingTime } from "../utils";
-import { withBase } from "../utils";
+import { formatDate, getReadingTime, withBase } from "../utils";
 
 interface Props {
 	post: CollectionEntry<"posts">;
+	index?: number;
 }
 
-const { post } = Astro.props as Props;
+const { post, index = 0 } = Astro.props as Props;
 const { title, description, publishDate, category, tags } = post.data;
 const readingTime = getReadingTime(post.body);
+const field = ["navy", "mist", "ink"][index % 3];
+const day = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(publishDate);
+const year = publishDate.getUTCFullYear();
 ---
 
-<article class="post-card">
-    <a style="text-decoration: none; color: inherit;" href={withBase(`/posts/${post.id}/`)}>
-        <h3 class="post-card__title">{title}</h3>
-        <p class="post-card__meta">
-            <time datetime={publishDate.toISOString()}>{formatDate(publishDate)}</time>
-			{category ? <span> · {category}</span> : null}
-            <span> · {readingTime} min read</span>
-        </p>
+<article class:list={["post-card", "field", `field--${field}`]} data-reveal>
+    <div class="post-card__date" aria-hidden="true">
+        {day}
+        <small>{year}</small>
+    </div>
+    <div>
+        <h3 class="post-card__title">
+            <a class="post-card__link" href={withBase(`/posts/${post.id}/`)}>{title}</a>
+        </h3>
         <p class="post-card__description">{description}</p>
-		{tags.length ? (
-                <ul class="tag-list" aria-label={`${title} tags`}>
-					{tags.map((tag) =>
-                            <li class="tag">{tag}</li>)}
-                </ul>
-		) : null}
-    </a>
+        <p class="post-card__description">
+            <time datetime={publishDate.toISOString()}>{formatDate(publishDate)}</time>
+            {category ? ` · ${category}` : null} · {readingTime} min read
+        </p>
+        {tags.length ? (
+            <ul class="tag-list" aria-label={`${title} tags`}>
+                {tags.map((tag) => <li class="tag">{tag}</li>)}
+            </ul>
+        ) : null}
+        <span class="post-card__cta" aria-hidden="true">Read post <span>→</span></span>
+    </div>
 </article>

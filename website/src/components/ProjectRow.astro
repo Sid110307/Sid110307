@@ -1,0 +1,30 @@
+---
+import { Image } from "astro:assets";
+import type { Project } from "../data/projects";
+import { getProjectImage } from "../lib/project-image";
+
+interface Props {
+	project: Project;
+}
+
+const { project } = Astro.props as Props;
+const image = getProjectImage(project.image);
+---
+
+<li class="project-row">
+    {image && (
+        <span class="project-row__thumb">
+            <Image src={image} alt={project.imageAlt ?? ""} widths={[96, 192]} sizes="5rem" loading="lazy" decoding="async" />
+        </span>
+    )}
+    <span class="project-row__text">
+        {project.url ? (
+            <a class="project-row__name" href={project.url} target="_blank" rel="noopener noreferrer">
+                {project.name}<span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
+        ) : (
+            <span class="project-row__name">{project.name}</span>
+        )}
+        <span class="project-row__description">{project.description}</span>
+    </span>
+</li>

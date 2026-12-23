@@ -9,13 +9,13 @@ const posts = (await getCollection("posts", ({ data }) => !data.draft))
 ---
 
 <BaseLayout title="Blog" description="Technical articles and notes." canonical={getCanonicalUrl("/posts/")}>
-    <section class="site-shell section">
-        <p class="section__eyebrow">Blog</p>
-        <h1 class="section__title">Posts</h1>
-        <p>Technical articles and notes.</p>
+    <div class="site-shell">
+        <header class="page-head">
+            <h1 class="page-head__title">Po<b>sts</b></h1>
+            <p class="page-head__lede">Technical articles and notes, {posts.length} so far.</p>
+        </header>
         <div class="post-grid">
-			{posts.map((post) =>
-                    <PostCard post={post} />)}
+			{posts.map((post, index) => <PostCard post={post} index={index} />)}
         </div>
-    </section>
+    </div>
 </BaseLayout>

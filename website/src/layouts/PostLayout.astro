@@ -70,9 +70,6 @@ const tocItems = buildHeadingTree(headings);
 	})} />
     <article class="site-shell post-page">
         <div class="post-page__header prose">
-            <p class="section__eyebrow">
-                <a href={withBase("/posts/")}>Back to posts</a>
-            </p>
             <header class="stack">
                 <h1>{title}</h1>
                 <p class="post-page__description">{description}</p>
@@ -125,6 +122,7 @@ const tocItems = buildHeadingTree(headings);
                             <span />
 					)}
                 </nav>
+                <a class="post-back" href={withBase("/posts/")}>All posts</a>
             </div>
 			{tocItems.length > 0 && (
                     <aside class="toc post-page__toc" aria-label="Table of contents">
