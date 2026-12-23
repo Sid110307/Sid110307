@@ -649,6 +649,14 @@
     margin-block: 0.3rem;
 }
 
+@media (min-width: 56rem) {
+    .prose > p {
+        text-align: justify;
+        hyphens: manual;
+        text-wrap: pretty;
+    }
+}
+
 .prose a {
     text-decoration-color: var(--accent);
 }
