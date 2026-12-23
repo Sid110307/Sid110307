@@ -21,7 +21,7 @@ const pct = (value: number) => ((value - axisStart) / (axisEnd - axisStart)) * 1
 const ticks = Array.from({ length: Math.floor(axisEnd) - axisStart + 1 }, (_, i) => axisStart + i).filter((year) => year >= axisStart);
 ---
 
-<BaseLayout title="Experience" description={description} canonical={getCanonicalUrl("/experience/")}>
+<BaseLayout title="Experience" description={description} canonical={getCanonicalUrl("/experience/")} ogKey="experience">
     <div class="site-shell">
         <header class="page-head">
             <h1 class="page-head__title">Expe<b>rience</b></h1>

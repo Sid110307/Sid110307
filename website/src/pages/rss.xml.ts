@@ -1,5 +1,6 @@
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
+import { withBase } from "../utils";
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "../data/site";
 
 export const GET = async () => {
@@ -8,11 +9,12 @@ export const GET = async () => {
 	return rss({
 		title: SITE_TITLE,
 		description: SITE_DESCRIPTION,
-		site: new URL(`${SITE_URL}/Sid110307/`),
+		site: `${SITE_URL}${withBase("/")}`,
 		items: posts.map((post) => ({
 			title: post.data.title,
 			description: post.data.description,
-			link: `/posts/${post.id}/`,
+			link: withBase(`/posts/${post.id}/`),
+			categories: [...(post.data.category ? [post.data.category] : []), ...post.data.tags],
 			pubDate: post.data.publishDate,
 		})),
 	});

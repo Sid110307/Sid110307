@@ -2,6 +2,7 @@ const BASE = "/Sid110307";
 
 export const withBase = (path: string): string => path.startsWith(BASE) ? path : path === "/" ? BASE + "/" : path.startsWith("/") ? BASE + path : BASE + "/" + path;
 export const getCanonicalUrl = (path: string): string => "https://sid110307.github.io" + withBase(path);
+export const getOgImage = (key: string): string => getCanonicalUrl(`/og/${key}.png`);
 export const slugify = (value: string): string => {
 	return value
 		.toLowerCase()

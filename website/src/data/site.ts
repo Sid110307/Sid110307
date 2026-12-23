@@ -17,3 +17,5 @@ export const SOCIAL_LINKS = [
 	{ label: "X/Twitter", url: "https://x.com/CoolorFoolSRS" },
 	{ label: "DEV Community", url: "https://dev.to/@sid110307" },
 ];
+export const GA_MEASUREMENT_ID = "G-ZQCL4MQ4CY";
+export const BING_SITE_VERIFICATION = "D8735B6B7B91E33BCC402ABEB61841A7";

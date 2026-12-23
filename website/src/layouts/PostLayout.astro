@@ -2,7 +2,8 @@
 import BaseLayout from "./BaseLayout.astro";
 import TocList, { type TocNode } from "../components/Toc.astro";
 import { formatDate } from "../utils";
-import { getCanonicalUrl, withBase } from "../utils";
+import { getCanonicalUrl, getOgImage, withBase } from "../utils";
+import { PERSON_ID, WEBSITE_ID, graph, personSchema } from "../lib/schema";
 import type { CollectionEntry } from "astro:content";
 
 interface Props {
@@ -13,6 +14,8 @@ interface Props {
 	tags: string[];
 	readingTime: number;
 	headings: Array<{ depth: number; slug: string; text: string }>;
+	slug: string;
+	wordCount: number;
 	previousPost?: CollectionEntry<"posts"> | null;
 	nextPost?: CollectionEntry<"posts"> | null;
 }
@@ -25,10 +28,33 @@ const {
 	tags,
 	readingTime,
 	headings,
+	slug,
+	wordCount,
 	previousPost,
 	nextPost,
 } = Astro.props as Props;
 const canonical = getCanonicalUrl(Astro.url.pathname);
+const articleSchema = graph(
+	{
+		"@type": "BlogPosting",
+		"@id": `${canonical}#article`,
+		headline: title,
+		description,
+		image: getOgImage(`posts/${slug}`),
+		datePublished: publishDate.toISOString(),
+		dateModified: publishDate.toISOString(),
+		mainEntityOfPage: canonical,
+		url: canonical,
+		inLanguage: "en",
+		wordCount,
+		keywords: tags.join(", "),
+		articleSection: category,
+		author: { "@id": PERSON_ID },
+		publisher: { "@id": PERSON_ID },
+		isPartOf: { "@id": WEBSITE_ID },
+	},
+	personSchema(),
+);
 
 const buildHeadingTree = (
 	headings: Array<{ depth: number; slug: string; text: string }>,
@@ -54,20 +80,9 @@ const buildHeadingTree = (
 const tocItems = buildHeadingTree(headings);
 ---
 
-<BaseLayout title={title} description={description} ogType="article" canonical={canonical}>
-    <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
-		"@context": "https://schema.org",
-		"@type": "BlogPosting",
-		headline: title,
-		description,
-		datePublished: publishDate.toISOString(),
-		dateModified: publishDate.toISOString(),
-		mainEntityOfPage: canonical,
-		author: {
-			"@type": "Person",
-			name: "Siddharth Praveen Bharadwaj",
-		},
-	})} />
+<BaseLayout title={title} description={description} ogType="article" canonical={canonical} ogKey={`posts/${slug}`} published={publishDate} tags={tags}
+            crumbs={[{ name: "Blog", url: getCanonicalUrl("/posts/") }, { name: title, url: canonical }]}>
+    <script is:inline slot="head" type="application/ld+json" set:html={articleSchema} />
     <article class="site-shell post-page">
         <div class="post-page__header prose">
             <header class="stack">

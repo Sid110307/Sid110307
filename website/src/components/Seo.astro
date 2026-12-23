@@ -1,5 +1,6 @@
 ---
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, GOOGLE_SITE_VERIFICATION } from "../data/site";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, GOOGLE_SITE_VERIFICATION, SOCIAL_LINKS } from "../data/site";
+import { withBase } from "../utils";
 
 interface Props {
 	title?: string;
@@ -7,6 +8,10 @@ interface Props {
 	canonical?: string;
 	ogType?: "website" | "article";
 	image?: string;
+	imageAlt?: string;
+	noindex?: boolean;
+	published?: Date;
+	tags?: string[];
 }
 
 const {
@@ -15,7 +20,12 @@ const {
 	canonical = SITE_URL,
 	ogType = "website",
 	image,
+	imageAlt = title,
+	noindex = false,
+	published,
+	tags = [],
 } = Astro.props as Props;
+const twitter = SOCIAL_LINKS.find((social) => social.label === "X/Twitter")?.url.split("/").pop();
 
 const fullTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
 ---
@@ -23,17 +33,29 @@ const fullTitle = title === SITE_TITLE ? title : `${title} · ${SITE_TITLE}`;
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+<link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={withBase("/rss.xml")} />
+<meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+<meta name="author" content={SITE_TITLE} />
 <meta name="theme-color" content="#0b0b0b" />
 <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />
 <meta property="og:site_name" content={SITE_TITLE} />
+<meta property="og:locale" content="en_US" />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content={ogType} />
 <meta property="og:url" content={canonical} />
-{image ?
-<meta property="og:image" content={image} /> : null}
-<meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+{image && <meta property="og:image" content={image} />}
+{image && <meta property="og:image:type" content="image/png" />}
+{image && <meta property="og:image:width" content="1200" />}
+{image && <meta property="og:image:height" content="630" />}
+{image && <meta property="og:image:alt" content={imageAlt} />}
+{published && <meta property="article:published_time" content={published.toISOString()} />}
+{published && <meta property="article:author" content={SITE_URL + withBase("/")} />}
+{tags.map((tag) => <meta property="article:tag" content={tag} />)}
+<meta name="twitter:card" content="summary_large_image" />
+{twitter && <meta name="twitter:site" content={"@" + twitter} />}
+{twitter && <meta name="twitter:creator" content={"@" + twitter} />}
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
-{image ?
-<meta name="twitter:image" content={image} /> : null}
+{image && <meta name="twitter:image" content={image} />}
+{image && <meta name="twitter:image:alt" content={imageAlt} />}

@@ -31,21 +31,6 @@ const slotOf = (name: string) => ({ "IISc Water": "water", MediKin: "medi", Lygh
 ---
 
 <BaseLayout title="Siddharth Praveen Bharadwaj" description={SITE_DESCRIPTION} canonical={getCanonicalUrl("/")} bare>
-    <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify({
-		"@context": "https://schema.org",
-		"@type": "Person",
-		name: AUTHOR.name,
-		alternateName: AUTHOR.username,
-		email: AUTHOR.email,
-		url: `${getCanonicalUrl("/")}`,
-		sameAs: [
-			"https://github.com/Sid110307",
-			"https://linkedin.com/in/sid110307",
-			"https://x.com/CoolorFoolSRS",
-			"https://dev.to/@sid110307",
-		],
-	})} />
-
     <div class="stage" aria-hidden="true">
         <canvas data-field data-chips={JSON.stringify(chips)} data-chain={JSON.stringify(chain)}></canvas>
     </div>

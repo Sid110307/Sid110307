@@ -1,0 +1,20 @@
+---
+import { BING_SITE_VERIFICATION, GA_MEASUREMENT_ID } from "../data/site";
+const enabled = import.meta.env.PROD && /^G-[A-Z0-9]+$/.test(GA_MEASUREMENT_ID);
+---
+
+{BING_SITE_VERIFICATION && <meta name="msvalidate.01" content={BING_SITE_VERIFICATION} />}
+{enabled && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>}
+{enabled && <script is:inline define:vars={{ id: GA_MEASUREMENT_ID }}>
+	window.dataLayer = window.dataLayer || [];
+	function gtag() { dataLayer.push(arguments); }
+	gtag("js", new Date());
+	gtag("config", id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+	document.addEventListener("click", (event) => {
+		const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+		if (!link) return;
+		const href = link.getAttribute("href") || "";
+		if (href.startsWith("mailto:")) gtag("event", "contact_email", { transport_type: "beacon" });
+		else if (href.endsWith(".pdf")) gtag("event", "resume_download", { transport_type: "beacon" });
+	});
+</script>}

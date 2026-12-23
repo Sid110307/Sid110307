@@ -7,7 +7,7 @@ export default defineConfig({
     base: "/Sid110307",
     trailingSlash: "always",
     output: "static",
-    integrations: [sitemap(), react()],
+    integrations: [sitemap({ lastmod: new Date() }), react()],
     markdown: {
         syntaxHighlight: "prism",
     },

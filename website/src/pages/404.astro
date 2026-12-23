@@ -5,7 +5,8 @@ import { withBase, getCanonicalUrl } from "../utils";
 
 <BaseLayout title="Page not found"
             description="The page you were looking for could not be found."
-            canonical={getCanonicalUrl("/404.html")}>
+            canonical={getCanonicalUrl("/404.html")}
+            noindex>
     <div class="site-shell not-found">
         <h1 class="not-found__code" aria-label="404">404</h1>
         <p class="page-head__lede">The page you were looking for could not be found.</p>

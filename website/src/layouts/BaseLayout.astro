@@ -2,8 +2,10 @@
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Seo from "../components/Seo.astro";
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "../data/site";
-import { getCanonicalUrl, withBase } from "../utils";
+import Analytics from "../components/Analytics.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../data/site";
+import { breadcrumbSchema, graph, personSchema, websiteSchema } from "../lib/schema";
+import { getCanonicalUrl, getOgImage, withBase } from "../utils";
 
 import "../styles/global.css";
 import "../styles/pages.css";
@@ -14,6 +16,11 @@ interface Props {
 	canonical?: string;
 	ogType?: "website" | "article";
 	image?: string;
+	ogKey?: string;
+	noindex?: boolean;
+	published?: Date;
+	tags?: string[];
+	crumbs?: Array<{ name: string; url: string }>;
 	bare?: boolean;
 }
 
@@ -23,10 +30,24 @@ const {
 	canonical = Astro.url.pathname,
 	ogType = "website",
 	image,
+	ogKey = "site",
+	noindex = false,
+	published,
+	tags,
+	crumbs,
 	bare = false,
 } = Astro.props as Props;
 
 const canonicalUrl = canonical.startsWith("http") ? canonical : getCanonicalUrl(canonical);
+const ogImage = image ?? getOgImage(ogKey);
+const isHome = canonicalUrl === getCanonicalUrl("/");
+const trail = crumbs ?? (isHome || noindex ? [] : [{ name: title, url: canonicalUrl }]);
+const breadcrumbs = trail.length ? [{ name: "Home", url: getCanonicalUrl("/") }, ...trail] : [];
+const schema = graph(
+	websiteSchema(),
+	...(isHome ? [personSchema()] : []),
+	...(breadcrumbs.length ? [breadcrumbSchema(breadcrumbs)] : []),
+);
 ---
 
 <!doctype html>
@@ -42,18 +63,13 @@ const canonicalUrl = canonical.startsWith("http") ? canonical : getCanonicalUrl(
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@100..900&display=swap" />
 
-    <Seo title={title} description={description} canonical={canonicalUrl} ogType={ogType} image={image} />
+    <Seo title={title} description={description} canonical={canonicalUrl} ogType={ogType} image={ogImage} noindex={noindex} published={published} tags={tags} />
+    <Analytics />
     <slot name="head" />
     <script is:inline>
 		document.documentElement.classList.add("js-anim");
     </script>
-    <script is:inline type="application/ld+json" set:html={JSON.stringify({
-		"@context": "https://schema.org",
-		"@type": "WebSite",
-		name: SITE_TITLE,
-		url: `${SITE_URL}${withBase("/")}`,
-		description: SITE_DESCRIPTION,
-	})} />
+    <script is:inline type="application/ld+json" set:html={schema} />
 </head>
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
