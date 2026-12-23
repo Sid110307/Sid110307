@@ -8,6 +8,7 @@ import Resume from "../components/Resume.astro";
 import { AUTHOR, SOCIAL_LINKS, SITE_DESCRIPTION } from "../data/site";
 import { PROJECTS, FEATURED_PROJECTS, type Project, type ProjectArea } from "../data/projects";
 import { EXPERIENCE } from "../data/experience";
+import LinkedText from "../components/LinkedText.astro";
 import { withBase, getCanonicalUrl } from "../utils";
 import "../styles/home.css";
 
@@ -187,9 +188,9 @@ const slotOf = (name: string) => ({ "IISc Water": "water", MediKin: "medi", Lygh
                             <p class="role__date">{entry.date}</p>
                             <div class="role__head">
                                 <h3 class="role__title">{entry.title}</h3>
-                                <p class="role__org">{entry.organization}</p>
+                                <p class="role__org"><LinkedText text={entry.organization} /></p>
                             </div>
-                            <p class="role__text">{entry.bullets[0]}</p>
+                            <p class="role__text"><LinkedText text={entry.bullets[0]} /></p>
                         </li>
                     ))}
                 </ol>

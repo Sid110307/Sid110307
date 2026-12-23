@@ -74,7 +74,7 @@ const README_PROJECTS: ProjectSection[] = [
 		area: "apps",
 		description: "Applications for monitoring, fitness, video, and event operations.",
 		projects: [
-			{ name: "PVDashboard", image: "pvdashboard.webp", imageAlt: "PV Reliability Dashboard with energy trend and panel statistics", description: "PV reliability monitoring and visualisation platform for working with experimental photovoltaic data." },
+			{ name: "PVDashboard", url: "https://pvd.iiscwater.org", image: "pvdashboard.webp", imageAlt: "PV Reliability Dashboard with energy trend and panel statistics", description: "PV reliability monitoring and visualisation platform for working with experimental photovoltaic data." },
 			{ name: "MediKin", image: "medikin.webp", imageAlt: "MediKin home-nursing service poster", url: "https://medikin.co.in", description: "Home-nursing and hospital-companion platform with a 13-language app, offline-first checklists, health records, and daily-sealed audit trails." },
 			{ name: "HustleX", image: "hustlex.webp", imageAlt: "HustleX fitness app daily streak screen", url: "https://hustlex.club", description: "Gamified fitness platform that turns physical activity into real-world value through challenges and access to product discounts and partner offers as rewards." },
 			{ name: "Kin", area: "embedded", url: "https://hustlex.club/kin", description: "Magnetic clip-on sensor pod for barbells and weight stacks with a 6-axis IMU and Bluetooth Low Energy, with custom PCB and firmware for HustleX.", technologies: ["BLE", "KiCad"] },

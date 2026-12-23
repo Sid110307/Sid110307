@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import LinkedText from "../components/LinkedText.astro";
 import { SKILLS, EXPERIENCE } from "../data/experience";
 import { getCanonicalUrl, slugify } from "../utils";
 
@@ -38,9 +39,9 @@ const ticks = Array.from({ length: Math.floor(axisEnd) - axisStart + 1 }, (_, i)
                             </div>
                             <div class="exp__main">
                                 <h2 class="exp__role">{entry.title}</h2>
-                                <p class="exp__org">{entry.organization}</p>
+                                <p class="exp__org"><LinkedText text={entry.organization} /></p>
                                 <ul class="exp__bullets">
-                                    {entry.bullets.map((bullet) => <li>{bullet}</li>)}
+                                    {entry.bullets.map((bullet) => <li><LinkedText text={bullet} /></li>)}
                                 </ul>
                             </div>
                         </article>

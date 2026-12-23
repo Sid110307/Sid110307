@@ -1,0 +1,20 @@
+---
+const LINKS: Record<string, string> = {
+	"IISc Water": "https://iiscwater.org",
+	"iiscwater.org": "https://iiscwater.org",
+	"Cauvery Janavahini": "https://cauvery.iiscwater.org",
+	Ankura: "https://ankura.iiscwater.org",
+	TreeMap: "https://treemap.iiscwater.org",
+	Earther: "https://earther.iiscwater.org",
+	MediKin: "https://medikin.co.in",
+	UROFLO: "https://medikin.co.in/uroflo/",
+	LyghtPod: "https://medikin.co.in/lyghtpod/",
+	Tono: "https://medikin.co.in/tono/",
+	HustleX: "https://hustlex.club",
+	Kin: "https://hustlex.club/kin",
+};
+const PATTERN = new RegExp(`\\b(${Object.keys(LINKS).map((key) => key.replaceAll(".", "\\.")).join("|")})\\b`);
+const parts = Astro.props.text.split(PATTERN);
+---
+
+{parts.map((part: string) => LINKS[part] ? <a href={LINKS[part]} target="_blank" rel="noopener">{part}</a> : part)}

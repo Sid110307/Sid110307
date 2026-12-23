@@ -144,7 +144,7 @@ Low-level C++ audio experiment for generating and playing sound through the Linu
 <table width="100%">
 <tr>
 <td width="50%" valign="top" align="left">
-<div align="center"><strong>PVDashboard</strong></div>
+<div align="center"><strong><a href="https://pvd.iiscwater.org">PVDashboard</a></strong></div>
 PV reliability monitoring and visualisation platform for working with experimental photovoltaic data.
 </td>
 <td width="50%" valign="top" align="left">
