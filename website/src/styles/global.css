@@ -34,7 +34,7 @@
     --dot-lift: var(--accent);
 
     --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
-    --pad: max(1.25rem, 5vw);
+    --pad: clamp(1.25rem, 4vw, 2.5rem);
     --header-h: 4.25rem;
     --gap: clamp(0.75rem, 1.5vw, 2rem);
 }
@@ -48,7 +48,7 @@
 html {
     background: var(--bg);
     color: var(--ink);
-    font-size: clamp(16px, calc(11px + 0.55vw), 28px);
+    font-size: 100%;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
@@ -162,6 +162,8 @@ em {
 
 .site-shell {
     width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
     padding-inline: var(--pad);
 }
 
@@ -569,7 +571,7 @@ em {
 }
 
 .page-head__title {
-    font-size: clamp(2.8rem, 8vw, 9rem);
+    font-size: clamp(2.25rem, 5.6vw, 4.95rem);
     font-weight: 200;
     line-height: 0.88;
     letter-spacing: -0.055em;
@@ -589,7 +591,7 @@ em {
 }
 
 .section-title {
-    font-size: clamp(2.2rem, 6vw, 7rem);
+    font-size: clamp(2.2rem, 4.2vw, 3.85rem);
     font-weight: 200;
     letter-spacing: -0.045em;
     line-height: 0.95;
@@ -610,12 +612,10 @@ em {
 
 @media (min-width: 56rem) {
     .pgrid > .pcard--poster { grid-column: span 6; }
-    .pgrid > .pcard--banner { grid-column: span 7; }
+    .pgrid > .pcard--banner { grid-column: span 6; }
     .pgrid > .pcard--badge { grid-column: span 5; }
     .pgrid > .pcard--type { grid-column: span 4; }
     .pgrid > .pcard--type:nth-child(3n) { grid-column: span 5; }
-    .pgrid > .pcard--banner:nth-child(odd) { grid-column: span 8; }
-    .pgrid > .pcard--banner:first-child { grid-column: 1 / -1; }
 }
 
 .pcard {
@@ -647,11 +647,11 @@ em {
     flex: 1;
     flex-direction: column;
     min-width: 0;
-    padding: clamp(1.3rem, 2.4vw, 3rem);
+    padding: clamp(1.3rem, 2.4vw, 2rem);
 }
 
 .pcard__title {
-    font-size: clamp(1.5rem, 2.7vw, 3.4rem);
+    font-size: clamp(1.5rem, 1.89vw, 2rem);
     font-weight: 700;
     line-height: 0.95;
     letter-spacing: -0.045em;
@@ -676,6 +676,31 @@ em {
     color: var(--f-ink-2);
     font-size: 1rem;
     line-height: 1.5;
+}
+
+.pcard__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+    margin: 1.25rem 0 0;
+}
+
+.pcard__facts div {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.pcard__facts dt {
+    color: var(--f-ink-2);
+    font-size: 0.85rem;
+}
+
+.pcard__facts dd {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
 }
 
 .pcard__meta {
@@ -735,12 +760,12 @@ em {
 .pcard--poster .pcard__media {
     flex: 0 0 auto;
     align-self: flex-end;
-    width: clamp(8rem, 13vw, 19rem);
-    margin: clamp(1.3rem, 2.4vw, 3rem) clamp(1.3rem, 2.4vw, 3rem) 0 0;
+    width: clamp(8rem, 13vw, 11rem);
+    margin: clamp(1.3rem, 2.4vw, 2rem) clamp(1.3rem, 2.4vw, 2rem) 0 0;
 }
 
 .pcard--poster .pcard__title {
-    font-size: clamp(1.5rem, 2.5vw, 3.1rem);
+    font-size: clamp(1.5rem, 1.75vw, 2rem);
     padding-right: 2.4rem;
     overflow-wrap: normal;
 }
@@ -750,7 +775,7 @@ em {
 }
 
 .pcard--banner .pcard__title {
-    font-size: clamp(1.9rem, 3.9vw, 5.1rem);
+    font-size: clamp(1.9rem, 2.73vw, 2.81rem);
     font-weight: 300;
 }
 
@@ -763,21 +788,21 @@ em {
 }
 
 .pcard--badge .pcard__media {
-    width: clamp(4.5rem, 7vw, 9rem);
-    margin: clamp(1.3rem, 2.4vw, 3rem) 0 0 clamp(1.3rem, 2.4vw, 3rem);
+    width: clamp(4.5rem, 7vw, 6rem);
+    margin: clamp(1.3rem, 2.4vw, 2rem) 0 0 clamp(1.3rem, 2.4vw, 2rem);
 }
 
 .pcard--badge .pcard__title {
-    font-size: clamp(1.9rem, 3.4vw, 4.3rem);
+    font-size: clamp(1.9rem, 2.38vw, 2.37rem);
     font-weight: 800;
 }
 
 .pcard--type {
-    min-height: clamp(14rem, 22vw, 30rem);
+    min-height: 14rem;
 }
 
 .pcard--type .pcard__title {
-    font-size: clamp(1.7rem, 3.4vw, 4.3rem);
+    font-size: clamp(1.7rem, 2.38vw, 2.37rem);
     font-weight: 200;
     letter-spacing: -0.05em;
     padding-right: 2.6rem;
@@ -894,7 +919,7 @@ a.project-row__name:focus-visible {
 }
 
 .site-footer__mail {
-    font-size: clamp(1.5rem, 6.2vw, 9rem);
+    font-size: clamp(1.5rem, 4.34vw, 4.95rem);
     font-weight: 200;
     letter-spacing: -0.05em;
     line-height: 1;
@@ -957,7 +982,7 @@ a.project-row__name:focus-visible {
 
 .not-found__code {
     margin: 0;
-    font-size: clamp(8rem, 36vw, 40rem);
+    font-size: clamp(2.25rem, 25.2vw, 22rem);
     font-weight: 100;
     line-height: 0.8;
     letter-spacing: -0.07em;

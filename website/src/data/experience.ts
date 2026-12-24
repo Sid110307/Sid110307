@@ -159,7 +159,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
 	{
 		title: "Software Developer",
 		organization: "Interdisciplinary Centre for Water Research (ICWaR), Indian Institute of Science, Bengaluru",
-		short: "ICWaR (Indian Institute of Science)",
+		short: "ICWaR (IISc)",
 		date: "Apr 2026 - Present",
 		bullets: [
 			"Lead developer of IISc Water (iiscwater.org), a suite of four citizen-science apps (Cauvery Janavahini, Ankura, TreeMap, Earther) built with KSCST and the Government of Karnataka.",
@@ -184,7 +184,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
 	{
 		title: "Research Intern",
 		organization: "Interdisciplinary Centre for Energy Research (ICER), Indian Institute of Science, Bengaluru",
-		short: "ICER (Indian Institute of Science)",
+		short: "ICER (IISc)",
 		date: "Apr 2023 - Oct 2025",
 		bullets: [
 			"Designed CAD models for microfluidic sensors used to detect specific substances and PCB layouts for sensor electronics.",

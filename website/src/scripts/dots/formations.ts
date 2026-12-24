@@ -616,19 +616,20 @@ export const buildFormation = (name: FormationName, layout: Layout, n: number, s
 
 export const makeLayout = (width: number, height: number): Layout => {
 	const compact = width < 900;
-	const B = (x: number, y: number, w: number, h: number): Box => ({ x: width * x, y: height * y, w: width * w, h: height * h });
+	const span = Math.min(width, 1200);
+	const B = (x: number, y: number, w: number, h: number): Box => ({ x: (width - span) / 2 + span * x, y: height * y, w: span * w, h: height * h });
 	const top = B(0.05, 0.1, 0.9, 0.36);
 	const boxes: Record<FormationName, Box> = compact
 		? { scatter: top, river: B(0, 0.08, 1, 0.42), trees: top, circuit: top, memory: B(0.04, 0.07, 0.92, 0.4), pulse: top, lift: top, constellation: top, contact: top }
 		: {
 			scatter: B(0.44, 0.1, 0.54, 0.84),
 			river: B(0.3, 0.32, 0.7, 0.68),
-			trees: B(0.03, 0.08, 0.5, 0.88),
+			trees: B(0.01, 0.08, 0.47, 0.88),
 			circuit: B(0.44, 0.06, 0.54, 0.88),
 			memory: B(0.42, 0.06, 0.56, 0.88),
 			pulse: B(0.42, 0.1, 0.56, 0.8),
 			lift: B(0.02, 0.08, 0.42, 0.86),
-			constellation: B(0, 0, 1, 1),
+			constellation: { x: 0, y: 0, w: width, h: height },
 			contact: B(0.46, 0, 0.5, 1),
 		};
 	return { width, height, box: boxes.scatter, boxes, compact };

@@ -74,7 +74,7 @@ html.is-grabbing * {
 }
 
 .chapter__copy {
-    width: min(100%, 44rem);
+    width: min(100%, 29rem);
     transform-style: preserve-3d;
     transform-origin: 0 50%;
     will-change: opacity, transform;
@@ -91,7 +91,7 @@ html.is-grabbing * {
 
 .chapter__title {
     padding-bottom: 0.06em;
-    font-size: clamp(2.3rem, min(5.8vw, 9.5svh), 7.6rem);
+    font-size: clamp(2.25rem, min(4.06vw, 6.65svh), 4.18rem);
     font-weight: 300;
     line-height: 0.96;
     letter-spacing: -0.05em;
@@ -141,7 +141,7 @@ html.is-grabbing * {
 
 .facts dd {
     margin: 0;
-    font-size: clamp(1.8rem, 3vw, 3.6rem);
+    font-size: clamp(1.8rem, 2.1vw, 2rem);
     font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 1;
@@ -191,18 +191,18 @@ html.is-grabbing * {
 /* Chapter personalities */
 
 #water .chapter__title {
-    font-size: clamp(2.5rem, min(6.7vw, 10.9svh), 9.2rem);
+    font-size: clamp(2.25rem, min(4.69vw, 7.63svh), 5.06rem);
     font-weight: 100;
 }
 
 #water .facts dd {
     color: var(--dot-water);
     font-weight: 300;
-    font-size: clamp(2rem, 4vw, 5rem);
+    font-size: clamp(2rem, 2.8vw, 2.75rem);
 }
 
 #water .chapter__copy {
-    width: min(100%, 36rem);
+    width: min(100%, 29rem);
 }
 
 #field .chapter__title {
@@ -216,11 +216,11 @@ html.is-grabbing * {
 }
 
 #field .chapter__copy {
-    width: min(100%, 46rem);
+    width: min(100%, 29rem);
 }
 
 #field .chapter__title {
-    font-size: clamp(2.2rem, min(5.4vw, 9.2svh), 6.7rem);
+    font-size: clamp(2.2rem, min(3.78vw, 6.44svh), 3.69rem);
 }
 
 #field .chapter__text {
@@ -270,7 +270,7 @@ html.is-grabbing * {
 }
 
 #circuits .chapter__title {
-    font-size: clamp(2.5rem, min(8vw, 12.6svh), 10.9rem);
+    font-size: clamp(2.25rem, min(5.6vw, 8.82svh), 6rem);
     font-weight: 100;
     letter-spacing: -0.07em;
 }
@@ -317,7 +317,7 @@ html.is-grabbing * {
 }
 
 #systems .chapter__title {
-    font-size: clamp(2.5rem, min(7.6vw, 11.8svh), 10.1rem);
+    font-size: clamp(2.25rem, min(5.32vw, 8.26svh), 5.56rem);
     font-weight: 800;
     letter-spacing: -0.065em;
 }
@@ -353,7 +353,7 @@ html.is-grabbing * {
 }
 
 #hustle .chapter__title {
-    font-size: clamp(2.5rem, min(7.6vw, 11.8svh), 10.1rem);
+    font-size: clamp(2.25rem, min(5.32vw, 8.26svh), 5.56rem);
     font-weight: 900;
     letter-spacing: -0.07em;
 }
@@ -389,7 +389,7 @@ html.is-grabbing * {
 }
 
 .hero-title {
-    font-size: clamp(3.4rem, min(9vw, 19svh), 12.5rem);
+    font-size: clamp(2.25rem, min(6.3vw, 13.3svh), 6.88rem);
     font-weight: 200;
     line-height: 0.88;
     letter-spacing: -0.065em;
@@ -454,7 +454,7 @@ html.is-grabbing * {
 
 .hero-role__title {
     margin: 0;
-    font-size: clamp(1.35rem, 2.3vw, 3rem);
+    font-size: clamp(1.35rem, 1.61vw, 2rem);
     font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 1;
@@ -625,7 +625,7 @@ html.is-grabbing * {
 }
 
 .role__title {
-    font-size: clamp(1.8rem, 4.4vw, 6rem);
+    font-size: clamp(1.8rem, 3.08vw, 3.3rem);
     font-weight: 300;
     letter-spacing: -0.05em;
     line-height: 0.95;
@@ -675,7 +675,7 @@ html.is-grabbing * {
 /* Contact */
 
 .chapter--contact .chapter__title {
-    font-size: clamp(2.7rem, min(8.4vw, 14.3svh), 10.9rem);
+    font-size: clamp(2.25rem, min(5.88vw, 10.01svh), 6rem);
     font-weight: 100;
     letter-spacing: -0.07em;
     line-height: 0.9;
@@ -694,7 +694,7 @@ html.is-grabbing * {
 }
 
 .mail {
-    font-size: clamp(1.15rem, 3.4vw, 4.2rem);
+    font-size: clamp(1.15rem, 2.38vw, 2.31rem);
     font-weight: 300;
     letter-spacing: -0.045em;
     line-height: 1.1;

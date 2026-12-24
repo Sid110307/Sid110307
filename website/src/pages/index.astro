@@ -64,7 +64,7 @@ const slotOf = (name: string) => ({ "IISc Water": "water", MediKin: "medi", Lygh
         <Chapter
             id="water"
             title={["Rivers and rain,", "as <em>open data</em>."]}
-            text="As Software Developer at the Interdisciplinary Centre for Water Research I am the lead developer of IISc Water, a suite of citizen-science apps built with KSCST and the Government of Karnataka. Android and web clients take observations through a record, review, and publish workflow that releases verified data under CC BY 4.0."
+            text="I lead development of IISc Water: four free apps that let anyone record Karnataka's rivers and trees. Reviewed records are published as open data, with KSCST and the Government of Karnataka."
             scene="river"
             color="water"
             facts={[
@@ -82,7 +82,7 @@ const slotOf = (name: string) => ({ "IISc Water": "water", MediKin: "medi", Lygh
             id="field"
             side="right"
             title={["Saplings,", "mapped <em>one by one</em>."]}
-            text="Geotagged reporting, rescue, transplantation, and lifecycle tracking for naturally growing saplings. Offline-first GPS tree mapping with imagery and interactive maps. An earthing-voltage logger that pairs every measurement with its location."
+            text="Saplings growing out of walls get reported, rescued, and replanted. Trees are mapped even without a network, and building earthing readings land on a public map."
             scene="trees"
             color="tree"
             facts={[
@@ -108,12 +108,10 @@ const slotOf = (name: string) => ({ "IISc Water": "water", MediKin: "medi", Lygh
         <Chapter
             id="systems"
             title={["Down to", "the <em>metal</em>."]}
-            text="An x86-64 kernel with SMP, paging, and interrupts. A stack-based virtual machine and its toolchain. A 6502 emulator and a framebuffer graphics library. I like knowing exactly what runs underneath."
+            text="I wrote an operating-system kernel that boots on multiple cores, a virtual machine with its own language tools, and a processor emulator. I like knowing exactly what runs underneath."
             scene="memory"
             color="memory"
             facts={[
-                { value: "x86-64", label: "SMP, paging, APIC" },
-                { value: "C / C++ / asm", label: "freestanding code" },
             ]}
             links={[
                 link("Mesh", "x86-64 kernel"),
@@ -126,7 +124,7 @@ const slotOf = (name: string) => ({ "IISc Water": "water", MediKin: "medi", Lygh
         <Chapter
             id="medikin"
             title={["Built to", "be <em>worn</em>."]}
-            text="As CTO of Innpact Ventures I led LyghtPod, an IP67 two-pod joint-motion wearable, Tono, a ring that turns consultations into clinical notes, and UROFLO, alongside the MediKin home-nursing platform."
+            text="As CTO of Innpact Ventures I built MediKin, so no one has to face a hospital alone, along with LyghtPod for physiotherapy, Tono for doctors' notes, and UROFLO for urine-flow tests."
             scene="pulse"
             color="pulse"
             facts={[
@@ -145,12 +143,11 @@ const slotOf = (name: string) => ({ "IISc Water": "water", MediKin: "medi", Lygh
             id="hustle"
             side="right"
             title={["Every rep,", "<em>counted</em>."]}
-            text="At HustleX I designed the PCB and firmware for Kin, a magnetic clip-on sensor pod for barbells and weight stacks, with a 6-axis IMU and Bluetooth Low Energy, and I am building the full tech stack for GRIT, a digital resistance system that replaces the weight stack on cable machines."
+            text="At HustleX I built Kin, a clip-on pod that counts your reps on real gym equipment, and I am building GRIT, a digital replacement for the weight stack on cable machines."
             scene="lift"
             color="lift"
             facts={[
-                { value: "6-axis", label: "IMU in the clip-on pod" },
-                { value: "BLE", label: "wireless readout" },
+                { value: "300", label: "HustleX users" },
             ]}
             links={[link("HustleX", "Gamified fitness"), { label: "Kin", note: "Clip-on sensor pod", url: "https://hustlex.club/kin" }]}
         />

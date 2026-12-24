@@ -5,6 +5,7 @@ export interface Project {
 	imageAlt?: string;
 	description: string;
 	technologies?: string[];
+	facts?: { value: string; label: string }[];
 	area?: ProjectArea;
 }
 
@@ -32,9 +33,9 @@ const README_PROJECTS: ProjectSection[] = [
 		area: "geospatial",
 		description: "Community reporting, environmental mapping, and spatial analysis.",
 		projects: [
-			{ name: "IISc Water", image: "iisc-water.webp", imageAlt: "IISc Water announcement card: citizen science for Karnataka water and trees", url: "https://iiscwater.org", description: "Citizen-science suite from the Indian Institute of Science with Android and web apps for Cauvery river observations, sapling rescue, tree mapping, and building earthing readings, published as open data." },
+			{ name: "IISc Water", image: "iisc-water.webp", imageAlt: "IISc Water website with counts of rivers and water bodies mapped", url: "https://iiscwater.org", description: "Four free apps that let anyone record Karnataka's rivers and trees. Reviewed records are published as open data, with the Indian Institute of Science and the Government of Karnataka.", facts: [{ value: "4", label: "apps released" }, { value: "8,373 km", label: "of river mapped" }, { value: "10,142", label: "water bodies" }] },
 			{ name: "Ankura", image: "ankura.webp", imageAlt: "Ankura app screen for recording saplings that need rescue", url: "https://ankura.iiscwater.org", description: "Citizen-science platform for geotagged reporting, rescue, transplantation, and lifecycle tracking of naturally growing saplings." },
-			{ name: "Cauvery Janavahini", image: "cauvery-janavahini.webp", imageAlt: "Cauvery Janavahini poster describing the record, review and publish workflow", url: "https://cauvery.iiscwater.org", description: "Citizen-science app for recording water quality, sanitation, biodiversity, outfalls, water levels, and river stories along the Cauvery, with reviewer-verified public records." },
+			{ name: "Cauvery Janavahini", image: "cauvery-janavahini.webp", imageAlt: "Map of verified observations across the Cauvery basin", url: "https://cauvery.iiscwater.org", description: "People along the Cauvery record water quality, outfalls, wildlife, and river stories, and reviewers verify them into a public map." },
 			{ name: "TreeMap", image: "treemap.webp", imageAlt: "TreeMap app showing trees mapped on an interactive map", url: "https://treemap.iiscwater.org", description: "Geospatial tree-mapping app with GPS logging, imagery, interactive maps, cloud sync, offline collection, and environmental data analysis." },
 			{ name: "Earther", image: "earther.webp", imageAlt: "Earther app logo with earthing symbol", url: "https://earther.iiscwater.org", description: "Mobile earthing-voltage data logger that records electrical measurements together with GPS location data.", area: "apps" },
 			{ name: "UrbanFlow", url: "https://github.com/Sid110307/UrbanFlow", description: "Bengaluru stormwater-drain atlas and flood-response platform with scenario simulation, 3D risk visualisation, evidence-gated analysis, and AI-assisted operations." },
@@ -45,11 +46,11 @@ const README_PROJECTS: ProjectSection[] = [
 		area: "embedded",
 		description: "Custom electronics, sensing, and laboratory instruments.",
 		projects: [
-			{ name: "LyghtPod", image: "lyghtpod.webp", imageAlt: "LyghtPod two-pod joint-motion wearable", url: "https://medikin.co.in/lyghtpod/", description: "IP67 two-pod wearable that measures joint angle, reps, and smoothness across about 30 movements for home, sport, and physiotherapy use." },
+			{ name: "LyghtPod", image: "lyghtpod.webp", imageAlt: "LyghtPod two-pod joint-motion wearable", url: "https://medikin.co.in/lyghtpod/", description: "Two-pod wearable that shows you and your physiotherapist how well a joint is moving.", facts: [{ value: "30", label: "movements tracked" }, { value: "IP67", label: "water resistant" }] },
 			{ name: "Tono", image: "tono.webp", imageAlt: "Tono ring that turns consultations into clinical notes", url: "https://medikin.co.in/tono/", description: "Ring for doctors that listens to consultations in Indian languages and writes structured clinical notes." },
 			{ name: "UROFLO", image: "uroflo.webp", imageAlt: "UROFLO portable device", url: "https://medikin.co.in/uroflo/", description: "Portable urine-flow measurement system with custom sensing electronics, automated flow measurement, local networking, reporting, and self-draining hardware." },
-			{ name: "Turbidity", url: "https://isensotech.org", description: "Portable BLE nephelometric turbidity instrument using 850 nm illumination, spectral detection, onboard calibration, and battery-powered operation.", technologies: ["BLE"] },
-			{ name: "SmartMoisture-MSP430", url: "https://isensotech.org", description: "MSP430-based low-power soil moisture and temperature sensing system with BLE communication.", technologies: ["MSP430", "BLE"] },
+			{ name: "Turbidity", url: "https://isensotech.org", description: "Portable instrument that measures how cloudy water is, on battery, and reports to a phone.", technologies: ["BLE"] },
+			{ name: "SmartMoisture-MSP430", url: "https://isensotech.org", description: "Low-power soil moisture and temperature sensor that reports to a phone.", technologies: ["MSP430", "BLE"] },
 			{ name: "SpinCoater", url: "https://isensotech.org", description: "Custom-built 182 mm large-area laboratory spin coater with in-house electronics, motor control, and firmware." },
 		],
 	},
@@ -58,7 +59,7 @@ const README_PROJECTS: ProjectSection[] = [
 		area: "systems",
 		description: "Kernels, language tools, graphics, and low-level experiments.",
 		projects: [
-			{ name: "Mesh", image: "mesh.webp", imageAlt: "Mesh kernel logo", url: "https://github.com/Sid110307/Mesh", description: "x86-64 operating-system kernel with SMP, paging, virtual memory, scheduling, framebuffer output, interrupts, and low-level hardware support.", technologies: ["C++", "x86 Assembly"] },
+			{ name: "Mesh", image: "mesh.webp", imageAlt: "Mesh kernel boot log in QEMU showing four CPUs detected", url: "https://github.com/Sid110307/Mesh", description: "An operating-system kernel written from scratch that boots on multiple CPU cores and manages its own memory.", technologies: ["C++", "x86 Assembly"] },
 			{ name: "LoganLink", url: "https://github.com/Sid110307/LoganLink", description: "Connected-vehicle system for OBD-II supported cars with a K-line dongle, Android app, and features like live data, trip logging, fuel tracking, and alerts.", technologies: ["C", "Kotlin", "Android"] },
 			{ name: "schema-cms", image: "schema-cms.webp", imageAlt: "Desktop app built on schema-cms editing a publications list", url: "https://github.com/Sid110307/schema-cms", description: "Extensible schema-driven desktop CMS for editing structured JavaScript content using pluggable document, collection, media, and graph editors.", technologies: ["TypeScript", "React"] },
 			{ name: "quarklang-vm", url: "https://github.com/Sid110307/quarklang-vm", description: "Virtual machine and toolchain for QuarkLang, a stack-based assembly-like language with compilation, execution, disassembly, and debugging.", technologies: ["C"] },
@@ -74,9 +75,9 @@ const README_PROJECTS: ProjectSection[] = [
 		area: "apps",
 		description: "Applications for monitoring, fitness, video, and event operations.",
 		projects: [
-			{ name: "PVDashboard", url: "https://pvd.iiscwater.org", image: "pvdashboard.webp", imageAlt: "PV Reliability Dashboard with energy trend and panel statistics", description: "PV reliability monitoring and visualisation platform for working with experimental photovoltaic data." },
-			{ name: "MediKin", image: "medikin.webp", imageAlt: "MediKin home-nursing service poster", url: "https://medikin.co.in", description: "Home-nursing and hospital-companion platform with a 13-language app, offline-first checklists, health records, and daily-sealed audit trails." },
-			{ name: "HustleX", image: "hustlex.webp", imageAlt: "HustleX fitness app daily streak screen", url: "https://hustlex.club", description: "Gamified fitness platform that turns physical activity into real-world value through challenges and access to product discounts and partner offers as rewards." },
+			{ name: "PVDashboard", url: "https://pvd.iiscwater.org", image: "pvdashboard.webp", imageAlt: "PV Reliability Dashboard with energy trend and panel statistics", description: "Live monitoring for solar panel reliability experiments, with charts over years of readings that load instantly.", facts: [{ value: "40M", label: "readings" }] },
+			{ name: "MediKin", image: "medikin.webp", imageAlt: "MediKin home-nursing service poster", url: "https://medikin.co.in", description: "A nurse prepares you at home, goes with you to the hospital, and follows up, with every visit recorded in the app.", facts: [{ value: "13", label: "languages" }] },
+			{ name: "HustleX", image: "hustlex.webp", imageAlt: "HustleX fitness app daily streak screen", url: "https://hustlex.club", description: "Fitness app that turns workouts into challenges, rewards, and discounts.", facts: [{ value: "300", label: "users" }] },
 			{ name: "Kin", area: "embedded", url: "https://hustlex.club/kin", description: "Magnetic clip-on sensor pod for barbells and weight stacks with a 6-axis IMU and Bluetooth Low Energy, with custom PCB and firmware for HustleX.", technologies: ["BLE", "KiCad"] },
 			{ name: "VLCBulkClipper", url: "https://github.com/Sid110307/VLCBulkClipper", description: "VLC companion tool for marking, previewing, and exporting multiple clips from a video in bulk." },
 			{ name: "ConferenceDashboard", url: "https://github.com/Sid110307/ConferenceDashboard", description: "Full-stack conference operations platform covering attendees, communications, accommodation, food, finance, feedback, certificates, and helpdesk workflows." },

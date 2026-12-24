@@ -48,6 +48,16 @@ const label = area ? AREA_LABELS[area] : undefined;
             ) : project.name}
         </h3>
         <p class="pcard__text">{project.description}</p>
+        {project.facts && (
+            <dl class="pcard__facts">
+                {project.facts.map((fact) => (
+                    <div>
+                        <dt>{fact.label}</dt>
+                        <dd>{fact.value}</dd>
+                    </div>
+                ))}
+            </dl>
+        )}
         <ul class="pcard__meta" aria-label={`${project.name} details`}>
             {label && <li>{label}</li>}
             {project.technologies?.map((technology) => <li>{technology}</li>)}
