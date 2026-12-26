@@ -23,7 +23,7 @@ namespace HeadlessHost
         private bool loggedSleep;
         private bool sleepStarted;
 
-        private bool Frozen => forced ?? (cfg.FreezeTime && Game1.otherFarmers.Count == 0);
+        private bool Frozen => Game1.otherFarmers.Count == 0 ? cfg.FreezeTime : forced ?? false;
         private int titleTicks;
 
         public override void Entry(IModHelper helper)
@@ -90,6 +90,9 @@ namespace HeadlessHost
 
         private void OnUpdateTicking(object sender, UpdateTickingEventArgs e)
         {
+            // Drop the override once everyone has left, so days can never roll on an empty farm.
+            if (Context.IsWorldReady && Game1.otherFarmers.Count == 0)
+                forced = null;
             if (Context.IsWorldReady && Frozen)
                 Game1.gameTimeInterval = 0;
         }
