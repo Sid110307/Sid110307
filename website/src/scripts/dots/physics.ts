@@ -64,13 +64,12 @@ const spun = (f: Formation, i: number, time: number, out: number[]) => {
 		out[1] = f.y[i];
 		return;
 	}
-	const dx = f.x[i] - sp.cx;
-	const dy = f.y[i] - sp.cy;
-	const r = Math.sqrt(dx * dx + dy * dy);
-	const ang = time * sp.rate * (0.25 + 1.5 * Math.exp((-r / sp.radius) * 1.6));
+	const dx = (f.x[i] - sp.cx) / 1.25;
+	const dy = (f.y[i] - sp.cy) / 0.86;
+	const ang = time * sp.rate;
 	const c = Math.cos(ang), s = Math.sin(ang);
-	out[0] = sp.cx + dx * c - dy * s;
-	out[1] = sp.cy + dx * s + dy * c;
+	out[0] = sp.cx + (dx * c - dy * s) * 1.25;
+	out[1] = sp.cy + (dx * s + dy * c) * 0.86;
 };
 
 const pa = [0, 0];

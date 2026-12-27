@@ -32,7 +32,7 @@ export interface Formation {
 	links: Uint32Array;
 	slot: Uint32Array;
 	grid?: Grid;
-	spin?: { cx: number; cy: number; rate: number; radius: number };
+	spin?: { cx: number; cy: number; rate: number };
 }
 
 type Pt = [number, number];
@@ -198,7 +198,7 @@ const scatter = (layout: Layout, rng: () => number, n: number) => {
 		const core = 1 - r / R;
 		b.push(x, y, core > 0.7 ? 1 : rng() < 0.08 ? 0.5 : 0, 0.3 + core * 0.7);
 	}
-	b.spin = { cx, cy, rate: 0.07, radius: R };
+	b.spin = { cx, cy, rate: 0.07 };
 	b.ambient(layout);
 	return b.finish(layout);
 };
