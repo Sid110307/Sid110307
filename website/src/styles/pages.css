@@ -23,7 +23,7 @@
 }
 
 .project-section__head p {
-    max-width: 50ch;
+    max-width: 65ch;
     margin: 0;
     color: var(--ink-2);
     font-size: clamp(1rem, 1.3vw, 1.5rem);

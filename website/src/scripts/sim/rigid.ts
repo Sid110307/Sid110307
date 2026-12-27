@@ -26,6 +26,7 @@ export class RigidWorld {
 	bodies: Body[] = [];
 	x0 = 0;
 	x1 = 100;
+	y0 = 0;
 	y1 = 100;
 	gravity = 1800;
 	restitution = 0.32;
@@ -229,6 +230,7 @@ export class RigidWorld {
 			const x = this.cx[c], y = this.cy[c];
 			if (x - r < this.x0) this.resolve(oi, -1, this.x0, y, -1, 0, this.x0 - (x - r));
 			if (x + r > this.x1) this.resolve(oi, -1, this.x1, y, 1, 0, x + r - this.x1);
+			if (y - r < this.y0) this.resolve(oi, -1, x, this.y0, 0, -1, this.y0 - (y - r));
 			if (y + r > this.y1) this.resolve(oi, -1, x, this.y1, 0, 1, y + r - this.y1);
 		}
 	}

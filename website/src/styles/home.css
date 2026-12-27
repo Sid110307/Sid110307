@@ -74,7 +74,7 @@ html.is-grabbing * {
 }
 
 .chapter__copy {
-    width: min(100%, 29rem);
+    width: min(100%, clamp(26rem, 40vw, 42rem));
     transform-style: preserve-3d;
     transform-origin: 0 50%;
     will-change: opacity, transform;
@@ -114,7 +114,7 @@ html.is-grabbing * {
 }
 
 .chapter__text {
-    max-width: 46ch;
+    max-width: 58ch;
     margin: clamp(1rem, 2.4svh, 1.8rem) 0 0;
     color: var(--ink-2);
     font-size: clamp(0.92rem, 1vw, 1.3rem);
@@ -202,7 +202,7 @@ html.is-grabbing * {
 }
 
 #water .chapter__copy {
-    width: min(100%, 29rem);
+    width: min(100%, clamp(26rem, 40vw, 42rem));
 }
 
 #field .chapter__title {
@@ -216,7 +216,7 @@ html.is-grabbing * {
 }
 
 #field .chapter__copy {
-    width: min(100%, 29rem);
+    width: min(100%, clamp(26rem, 40vw, 42rem));
 }
 
 #field .chapter__title {
@@ -266,7 +266,7 @@ html.is-grabbing * {
 }
 
 #circuits .chapter__copy {
-    width: min(100%, 52rem);
+    width: min(100%, clamp(26rem, 40vw, 42rem));
 }
 
 #circuits .chapter__title {
@@ -363,7 +363,7 @@ html.is-grabbing * {
 }
 
 #hustle .chapter__copy {
-    width: min(100%, 38rem);
+    width: min(100%, clamp(26rem, 40vw, 42rem));
 }
 
 #hustle .facts__item {

@@ -38,7 +38,7 @@ export const createChain = (labels: string[]): Actor => {
 		scale = env.scale;
 		const compact = env.layout.compact;
 		const dpr = Math.min(window.devicePixelRatio || 1, 2);
-		const fontPx = clamp(compact ? env.layout.width * 0.036 : env.layout.width * 0.013, 13, 30);
+		const fontPx = clamp(compact ? env.layout.width * 0.036 : env.layout.width * 0.013, 13, compact ? 18 : 30);
 		const fills = [palette.calm, palette.water, palette.circuit, palette.memory, palette.tree, palette.lift];
 		sprites = labels.map((t, i) => chipSprite(t, fontPx, hex(fills[i % fills.length]), hex(palette.bg), dpr));
 		const chains = compact ? 3 : 3;

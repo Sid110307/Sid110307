@@ -25,13 +25,12 @@ export const createTiles = (labels: string[]): Actor => {
 			world.add(sprite, i % fills.length);
 		}
 		world.gravity = 1900 * scale;
-		world.setBounds(box.x + 4, box.x + box.w - 4, box.y + box.h * 0.97);
 		enter(env);
 	};
 
 	const enter: Actor["enter"] = (env) => {
 		const box = env.layout.boxes[scene];
-		world.setBounds(box.x + 4, box.x + box.w - 4, box.y + box.h * 0.97);
+		world.setBounds(0, document.documentElement.clientWidth, document.documentElement.clientHeight);
 		const gap = Math.max(8, (world.bodies[0]?.sprite.h ?? 30) * 0.3);
 		const maxW = box.w * 0.88;
 		const rows: { items: typeof world.bodies; w: number; h: number }[] = [];
@@ -83,6 +82,11 @@ export const createTiles = (labels: string[]): Actor => {
 			else return;
 		}
 		idle += h;
+		const { clientWidth, clientHeight } = document.documentElement;
+		if (clientWidth !== world.x1 || clientHeight !== world.y1) {
+			world.setBounds(0, clientWidth, clientHeight);
+			world.wake();
+		}
 		if (sv > 500) {
 			const k = (sv - 500) * 0.55 * h;
 			for (const b of world.bodies) {

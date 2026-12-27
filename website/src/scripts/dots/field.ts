@@ -104,7 +104,7 @@ export const createField = (canvas: HTMLCanvasElement, scenes: SceneDef[], optio
 	const accentOf = (color: string): RGB => palette[(color in palette ? color : "calm") as keyof Palette];
 
 	const pickCount = (compact: boolean) => {
-		let n = compact ? 1100 : 2600;
+		let n = compact ? 1100 : 3800;
 		const cores = navigator.hardwareConcurrency || 8;
 		const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory || 8;
 		if (cores <= 4) n *= 0.75;
@@ -137,7 +137,7 @@ export const createField = (canvas: HTMLCanvasElement, scenes: SceneDef[], optio
 	const resize = () => {
 		const w = canvas.clientWidth || innerWidth;
 		const h = canvas.clientHeight || innerHeight;
-		const compactChanged = (w < 900) !== layout.compact;
+		const compactChanged = (window.innerWidth < 900) !== layout.compact;
 		const heightJump = Math.abs(h - layout.height) / layout.height > 0.18;
 		const widthChanged = Math.abs(w - layout.width) > 1;
 		dpr = Math.min(window.devicePixelRatio || 1, dprCap);

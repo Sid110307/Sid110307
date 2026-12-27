@@ -3,6 +3,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Seo from "../components/Seo.astro";
 import Analytics from "../components/Analytics.astro";
+import StarField from "../components/StarField.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../data/site";
 import { breadcrumbSchema, graph, personSchema, websiteSchema } from "../lib/schema";
 import { getCanonicalUrl, getOgImage, withBase } from "../utils";
@@ -41,6 +42,7 @@ const {
 const canonicalUrl = canonical.startsWith("http") ? canonical : getCanonicalUrl(canonical);
 const ogImage = image ?? getOgImage(ogKey);
 const isHome = canonicalUrl === getCanonicalUrl("/");
+const stars = !bare && !canonicalUrl.startsWith(getCanonicalUrl("/posts/"));
 const trail = crumbs ?? (isHome || noindex ? [] : [{ name: title, url: canonicalUrl }]);
 const breadcrumbs = trail.length ? [{ name: "Home", url: getCanonicalUrl("/") }, ...trail] : [];
 const schema = graph(
@@ -73,6 +75,7 @@ const schema = graph(
 </head>
 <body>
     <a class="skip-link" href="#content">Skip to content</a>
+    {stars && <StarField />}
     <Header pathname={Astro.url.pathname} />
     <main id="content" class:list={["site-main", { "site-main--bare": bare }]}>
         <slot />

@@ -186,7 +186,7 @@ const scatter = (layout: Layout, rng: () => number, n: number) => {
 	const { box } = layout;
 	const cx = box.x + box.w * 0.5;
 	const cy = box.y + box.h * 0.5;
-	const R = Math.min(box.w, box.h) * 0.64;
+	const R = Math.min(box.w * (layout.compact ? 0.64 : 0.4), box.h * 0.64);
 	const arms = 3;
 	const body = Math.round(n * 0.74);
 	for (let k = 0; k < body; k++) {
@@ -615,22 +615,28 @@ export const buildFormation = (name: FormationName, layout: Layout, n: number, s
 };
 
 export const makeLayout = (width: number, height: number): Layout => {
-	const compact = width < 900;
-	const span = Math.min(width, 1200);
-	const B = (x: number, y: number, w: number, h: number): Box => ({ x: (width - span) / 2 + span * x, y: height * y, w: span * w, h: height * h });
+	const compact = window.innerWidth < 900;
+	const B = (x: number, y: number, w: number, h: number): Box => ({ x: width * x, y: height * y, w: width * w, h: height * h });
 	const top = B(0.05, 0.1, 0.9, 0.36);
+	const shell = Math.min(width, 1440);
+	const text = (width - shell) / 2 + Math.min(40, Math.max(20, width * 0.04));
+	const reading = Math.min(672, Math.max(416, width * 0.4));
+	const margin = width * 0.025;
+	const art = width - text - reading - 40 - margin;
+	const right = (y: number, h: number): Box => ({ x: width - margin - art, y: height * y, w: art, h: height * h });
+	const left = (y: number, h: number): Box => ({ x: margin, y: height * y, w: art, h: height * h });
 	const boxes: Record<FormationName, Box> = compact
 		? { scatter: top, river: B(0, 0.08, 1, 0.42), trees: top, circuit: top, memory: B(0.04, 0.07, 0.92, 0.4), pulse: top, lift: top, constellation: top, contact: top }
 		: {
-			scatter: B(0.44, 0.1, 0.54, 0.84),
-			river: B(0.3, 0.32, 0.7, 0.68),
-			trees: B(0.01, 0.08, 0.47, 0.88),
-			circuit: B(0.44, 0.06, 0.54, 0.88),
-			memory: B(0.42, 0.06, 0.56, 0.88),
-			pulse: B(0.42, 0.1, 0.56, 0.8),
-			lift: B(0.02, 0.08, 0.42, 0.86),
+			scatter: right(0.08, 0.88),
+			river: right(0.09, 0.88),
+			trees: left(0.06, 0.92),
+			circuit: right(0.05, 0.92),
+			memory: right(0.05, 0.92),
+			pulse: right(0.07, 0.88),
+			lift: left(0.06, 0.92),
 			constellation: { x: 0, y: 0, w: width, h: height },
-			contact: B(0.46, 0, 0.5, 1),
+			contact: right(0, 1),
 		};
 	return { width, height, box: boxes.scatter, boxes, compact };
 };
