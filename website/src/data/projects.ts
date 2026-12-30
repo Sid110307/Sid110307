@@ -38,6 +38,7 @@ const README_PROJECTS: ProjectSection[] = [
 			{ name: "Cauvery Janavahini", image: "cauvery-janavahini.webp", imageAlt: "Map of verified observations across the Cauvery basin", url: "https://cauvery.iiscwater.org", description: "People along the Cauvery record water quality, outfalls, wildlife, and river stories, and reviewers verify them into a public map." },
 			{ name: "TreeMap", image: "treemap.webp", imageAlt: "TreeMap app showing trees mapped on an interactive map", url: "https://treemap.iiscwater.org", description: "Geospatial tree-mapping app with GPS logging, imagery, interactive maps, cloud sync, offline collection, and environmental data analysis." },
 			{ name: "Earther", image: "earther.webp", imageAlt: "Earther app logo with earthing symbol", url: "https://earther.iiscwater.org", description: "Mobile earthing-voltage data logger that records electrical measurements together with GPS location data.", area: "apps" },
+			{ name: "IISc PV Field", description: "Citizen-science app and website for recording solar panel readings and field jobs with location, working offline. In development." },
 			{ name: "UrbanFlow", url: "https://github.com/Sid110307/UrbanFlow", description: "Bengaluru stormwater-drain atlas and flood-response platform with scenario simulation, 3D risk visualisation, evidence-gated analysis, and AI-assisted operations." },
 		],
 	},

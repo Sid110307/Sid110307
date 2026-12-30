@@ -55,6 +55,10 @@ Bengaluru stormwater-drain atlas and flood-response platform with scenario simul
 <div align="center"><strong><a href="https://earther.iiscwater.org">Earther</a></strong></div>
 Mobile earthing-voltage data logger that records electrical measurements together with GPS location data.
 </td>
+<td width="50%" valign="top" align="left">
+<div align="center"><strong>IISc PV Field</strong></div>
+Citizen-science app and website for recording solar panel readings and field jobs with location, working offline. In development.
+</td>
 </tr>
 </table>
 

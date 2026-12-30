@@ -164,6 +164,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
 		bullets: [
 			"Lead developer of IISc Water (iiscwater.org), a suite of four citizen-science apps (Cauvery Janavahini, Ankura, TreeMap, Earther) built with KSCST and the Government of Karnataka.",
 			"Shipped Android and web clients with a record, review, and publish workflow that releases verified observations as open data (CC BY 4.0).",
+			"Building IISc PV Field, a citizen-science app and website on the same platform for recording solar panel readings and field jobs with location, working offline.",
 			"Cauvery Janavahini collects river observations on water quality, sanitation (WASH), hydrology, biodiversity, outfalls, and river stories along the Cauvery.",
 			"Platform serves a public map of 8,373 km of river network, 10,142 water bodies, and reference records for 6,812 plant species.",
 		],
