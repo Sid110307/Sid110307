@@ -64,7 +64,7 @@ const slotOf = (name: string) => ({ "IISc Water": "water", MediKin: "medi", Lygh
         <Chapter
             id="water"
             title={["Rivers and rain,", "as <em>open data</em>."]}
-            text="I lead development of IISc Water: four free apps that let anyone record Karnataka's rivers and trees. Reviewed records are published as open data, with KSCST and the Government of Karnataka."
+            text="I lead development of IISc Water: five free apps that let anyone record Karnataka's rivers, trees, and field readings. Reviewed records are published as open data, with KSCST and the Government of Karnataka."
             scene="river"
             color="water"
             facts={[
@@ -73,7 +73,7 @@ const slotOf = (name: string) => ({ "IISc Water": "water", MediKin: "medi", Lygh
                 { value: "6,812", label: "plant species" },
             ]}
             links={[
-                link("IISc Water", "Four citizen-science apps"),
+                link("IISc Water", "Five citizen-science apps"),
                 link("Cauvery Janavahini", "River observations"),
             ]}
         />
@@ -82,17 +82,18 @@ const slotOf = (name: string) => ({ "IISc Water": "water", MediKin: "medi", Lygh
             id="field"
             side="right"
             title={["Saplings,", "mapped <em>one by one</em>."]}
-            text="Saplings growing out of walls get reported, rescued, and replanted. Trees are mapped even without a network, and building earthing readings land on a public map."
+            text="Saplings growing out of walls get reported, rescued, and replanted. Trees are mapped even without a network, and earthing and solar panel readings are logged where they are taken."
             scene="trees"
             color="tree"
             facts={[
-                { value: "4", label: "citizen-science apps" },
+                { value: "5", label: "citizen-science apps" },
                 { value: "CC BY 4.0", label: "published open data" },
             ]}
             links={[
                 link("Ankura", "Sapling rescue and tracking"),
                 link("TreeMap", "Offline tree mapping"),
                 link("Earther", "Earthing readings on a map"),
+                link("IISc PV Field", "Solar panel readings"),
             ]}
         />
 
