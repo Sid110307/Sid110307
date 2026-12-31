@@ -11,6 +11,8 @@ I build software and hardware across the stack, ranging from low-level systems a
 - Full-stack, mobile, and geospatial applications
 - Scientific instrumentation and research software
 
+Projects and write-ups are on my [website](https://sid110307.github.io/Sid110307/).
+
 <p align="center">
   <img src="https://img.shields.io/github/followers/Sid110307?style=for-the-badge" alt="Followers" />
   <img src="https://img.shields.io/github/stars/Sid110307?style=for-the-badge" alt="Stars" />

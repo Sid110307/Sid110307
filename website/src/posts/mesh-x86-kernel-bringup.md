@@ -1044,5 +1044,15 @@ per-CPU state and a periodic LAPIC timer. The bootstrap processor can receive ke
 additional processors are brought online with their own stacks and runtime structures.
 
 The implementation is still kernel infrastructure rather than a complete OS as it doesn't have any user processes,
-independent address spaces, syscalls, executable loading, filesystems, device drivers, or anything similar. Scheduling
-is currently focused on kernel threads, and full task switching is not yet implemented.
+independent address spaces, syscalls, executable loading, filesystems, device drivers, or anything similar. Each CPU has a
+priority run queue for kernel threads and switches between them on timer and yield interrupts, although only the idle
+tasks are created at boot.
+
+The design I am working towards gives every process its own physical memory, with memory shared only for a limited time.
+It is described in the [README](https://github.com/Sid110307/Mesh#architecture) and is not implemented yet.
+
+## Related
+
+- [Mesh source code](https://github.com/Sid110307/Mesh)
+- [Other systems programming and developer tools](../../projects/#systems-programming-developer-tools)
+- [From 40 million readings to instant charts](../fast-pv-dashboard-rollups/)

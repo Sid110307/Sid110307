@@ -205,3 +205,9 @@ in the browser's network tab, so a view that regresses shows up immediately.
 3. Store the quantities users ask about, in addition to the raw measurements, and flag bad data instead of deleting it.
 4. Test on the real data. A query that is fine on a small copy can be hopeless on the real table.
 5. Put a timing number on every response, so slowness is something you can see.
+
+## Related
+
+- [The PV Reliability Dashboard](https://pvd.iiscwater.org)
+- [Other full-stack and mobile projects](../../projects/#full-stack-mobile)
+- [Bringing an x86_64 kernel online](../mesh-x86-kernel-bringup/)
