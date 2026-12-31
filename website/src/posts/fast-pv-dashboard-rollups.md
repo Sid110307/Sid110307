@@ -35,7 +35,7 @@ WHERE ts >= DATE_SUB(CURDATE(), INTERVAL DAYOFMONTH(CURDATE()) - 1 DAY)
 ```
 
 I also bounded every scan to a window and stopped selecting columns nobody used. Together that made the dashboard roughly
-ten times faster, which felt like the end of the problem.
+ten times faster, which felt like the end of the problem.[^range]
 
 It was not, because every query still scaled with the size of the table. The dashboard got a little slower each month,
 and a constant-factor speedup cannot keep up with something that grows without limit.
@@ -53,7 +53,7 @@ those.
 | Hourly rollup | ~67 thousand |
 
 That is two to three orders of magnitude less data, and it fits in memory. The hourly rollup is a `GROUP BY` over a time
-window, written with an upsert so the worker can run it over the same hour as many times as it likes:
+window, written with an upsert so the worker can run it over the same hour as many times as it likes[^upsert]:
 
 ```python
 cur.execute("""SELECT PANEL_NAME, DATE_FORMAT(ts,'%Y-%m-%d %H:00:00') AS bucket,
@@ -101,7 +101,7 @@ The route turns that into a 503 with a plain message, and the page shows "being 
 never drawn as zero, because a zero looks like a real measurement and a message does not.
 
 **It cannot hurt the database.** Backfilling years of history has to coexist with people using the dashboard. Each pass
-covers one day of data, runs under a per-statement time limit, and only one worker may run at all:
+covers one day of data, runs under a per-statement time limit, and only one worker may run at all[^lock][^hints]:
 
 ```python
 cur.execute("SELECT GET_LOCK('pvdashboard_maintenance', 0)")
@@ -120,7 +120,7 @@ is committed, so a crash leaves nothing half-written.
 ## Summarise the thing you will be asked about
 
 The most useful summary was one row per measurement cycle (an I-V sweep), holding what people actually ask about: peak
-power, open-circuit voltage, short-circuit current, fill factor. Readings inside a sweep arrive a few hundredths of a
+power, open-circuit voltage, short-circuit current, fill factor.[^iv][^cells] Readings inside a sweep arrive a few hundredths of a
 second apart, so a sweep is found by looking for time gaps and for the voltage falling back to the start:
 
 ```python
@@ -138,7 +138,7 @@ inside it are milliseconds apart, so almost none of the real output got counted.
 far too low.
 
 The fix is to take each sweep's peak power and hold it until the next sweep starts, with a cap so a long outage is not
-credited with output it never produced:
+credited with output it never produced[^window]:
 
 ```sql
 SELECT PANEL_NAME, DATE_FORMAT(started_at, '%Y-%m-%d %H:00:00') AS bucket,
@@ -196,7 +196,7 @@ return task;
 ```
 
 The data route also sends a `Server-Timing` header with how long the handler took. It costs one line and puts the number
-in the browser's network tab, so a view that regresses shows up immediately.
+in the browser's network tab, so a view that regresses shows up immediately.[^timing]
 
 ## What I would tell myself at the start
 
@@ -211,3 +211,12 @@ in the browser's network tab, so a view that regresses shows up immediately.
 - [The PV Reliability Dashboard](https://pvd.iiscwater.org)
 - [Other full-stack and mobile projects](../../projects/#full-stack-mobile)
 - [Bringing an x86_64 kernel online](../mesh-x86-kernel-bringup/)
+
+[^range]: "Range Optimization", *MySQL 8.4 Reference Manual*. <https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html>
+[^upsert]: "INSERT ... ON DUPLICATE KEY UPDATE Statement", *MySQL 8.4 Reference Manual*. <https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html>
+[^lock]: "Locking Functions", *MySQL 8.4 Reference Manual*. <https://dev.mysql.com/doc/refman/8.4/en/locking-functions.html>
+[^hints]: "Optimizer Hints", *MySQL 8.4 Reference Manual*. <https://dev.mysql.com/doc/refman/8.4/en/optimizer-hints.html>
+[^iv]: "Current–voltage characteristic", *Wikipedia*. <https://en.wikipedia.org/wiki/Current%E2%80%93voltage_characteristic>
+[^cells]: "Theory of solar cells", *Wikipedia*. <https://en.wikipedia.org/wiki/Theory_of_solar_cells>
+[^window]: "Window Functions", *MySQL 8.4 Reference Manual*. <https://dev.mysql.com/doc/refman/8.4/en/window-functions.html>
+[^timing]: "Server-Timing header", *MDN Web Docs*. <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Server-Timing>

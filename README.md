@@ -80,7 +80,7 @@ Portable BLE nephelometric turbidity instrument using 850 nm illumination, spect
 
 <tr>
 <td width="50%" valign="top" align="left">
-<div align="center"><strong><a href="https://isensotech.org">SmartMoisture-MSP430</a></strong></div>
+<div align="center"><strong><a href="https://isensotech.org">SmartMoisture</a></strong></div>
 MSP430-based low-power soil moisture and temperature sensing system with BLE communication.
 </td>
 <td width="50%" valign="top" align="left">

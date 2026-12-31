@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import react from "@astrojs/react";
+import { satteri } from "@astrojs/markdown-satteri";
 
 export default defineConfig({
     site: "https://sid110307.github.io",
@@ -10,5 +11,6 @@ export default defineConfig({
     integrations: [sitemap({ lastmod: new Date() }), react()],
     markdown: {
         syntaxHighlight: "prism",
+        processor: satteri({ features: { gfm: { footnotes: { label: "References" } } } }),
     },
 });

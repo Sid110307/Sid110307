@@ -17,7 +17,7 @@ heroAlt: Mesh kernel boot log running under QEMU
 
 [Mesh](https://github.com/Sid110307/Mesh) is a freestanding x86_64 kernel written in C++ and x86 assembly. It boots
 through Limine, replaces the bootloader-provided page tables, installs its own descriptor and interrupt tables,
-configures the local and I/O APICs, starts additional processors and enters an interrupt-driven idle loop.
+configures the local and I/O APICs, starts additional processors and enters an interrupt-driven idle loop.[^limine][^smp]
 
 This post follows that initialization path in execution order. It focuses on the boundaries where the firmware,
 bootloader, CPU state, and kernel code meet. It is not a general introduction to x86 OS dev. I want to document how
@@ -173,7 +173,7 @@ physicalAddress = virtualAddress - kernelDelta;
 ```
 
 This becomes important when Mesh replaces the bootloader-provided page tables. The kernel must recreate mappings for its
-own `.text`, `.rodata`, `.data` and `.bss` sections before loading the new top-level page table into `CR3`.
+own `.text`, `.rodata`, `.data` and `.bss` sections before loading the new top-level page table into `CR3`.[^amd][^paging]
 
 The executable-address request therefore connects two otherwise separate views of the kernel:
 
@@ -228,7 +228,7 @@ overrides.
 This information is required before the kernel can correctly route the PS/2 keyboard interrupt through the I/O APIC.
 
 Providing the RSDP through the boot protocol avoids embedding firmware-specific ACPI discovery logic in the early entry
-path. Parsing and validating the ACPI tables remains the kernel's responsibility.
+path. Parsing and validating the ACPI tables remains the kernel's responsibility.[^acpi5]
 
 ### The kernel still validates the responses
 
@@ -322,6 +322,9 @@ section .text
 
 _start:
     lea rsp, [rel stack_top]
+    cld
+    extern runConstructors
+    call runConstructors
     call kernelMain
 
 .hang:
@@ -342,8 +345,9 @@ stack_top:
 The purpose of `_start` is only:
 
 1. establish a known bootstrap stack
-2. transfer control into the C++ kernel
-3. prevent execution from continuing unpredictably if the C++ entry point returns
+2. clear the direction flag and run global constructors
+3. transfer control into the C++ kernel
+4. prevent execution from continuing unpredictably if the C++ entry point returns
 
 ### Establishing the bootstrap stack
 
@@ -424,7 +428,7 @@ extern "C" [[noreturn]] void kernelMain()
 
 The `extern "C"` linkage is required because the function is referenced directly by assembly. Without it, the C++
 compiler would emit a mangled symbol name which would mess up the naming. It expects the exact symbol `kernelMain`
-rather than `_Z10kernelMainv` or similar.
+rather than `_Z10kernelMainv` or similar.[^sysv]
 
 ### What `call` places on the stack
 
@@ -514,36 +518,28 @@ later.
 
 ### Global constructors
 
-Mesh currently uses global objects, including spinlocks, atomic counters and scheduler arrays. Many of these objects
-either use static zero-initialization or have simple constructors.
-
-However, the entry path does not contain an explicit mechanism for walking `.init_array` and invoking global C++
-constructors.
-
-It is not required just because the kernel is written in C++, but it's needed once the code starts to depend on
-non-trivial static object construction.
+Mesh uses global objects, including spinlocks, atomic counters and scheduler arrays. In a freestanding kernel nothing
+runs their constructors unless the kernel does it, so `_start` calls `runConstructors` before `kernelMain`:
 
 ```cpp
-using Constructor = void (*)();
+extern "C" void (*__init_array_start[])();
+extern "C" void (*__init_array_end[])();
 
-extern Constructor __init_array_start[];
-extern Constructor __init_array_end[];
-
-void runGlobalConstructors()
+extern "C" void runConstructors()
 {
-    for (Constructor* constructor = __init_array_start; constructor != __init_array_end; ++constructor)
-        (*constructor)();
+    for (auto* p = __init_array_start; p != __init_array_end; ++p) (*p)();
 }
 ```
 
-The linker script would also need to retain the constructor array:
+The linker script keeps the constructor array and provides its bounds, which matters for any non-trivial static object
+construction.[^ctors]
 
 ```ld
-.init_array : ALIGN(8) {
-    __init_array_start = .;
-    KEEP(*(.init_array .init_array.*))
-    __init_array_end = .;
-}
+. = ALIGN(8);
+__init_array_start = .;
+KEEP(*(SORT_BY_INIT_PRIORITY(.init_array.*)))
+KEEP(*(.init_array))
+__init_array_end = .;
 ```
 
 ## Initialization order
@@ -561,8 +557,6 @@ extern "C" [[noreturn]] void kernelMain()
     initPaging();
     initGDT();
     initIDT();
-    SMP::init();
-    LAPIC::init(SMP::getLapicBase());
 
     if (!CPUManager::initCPU(0, mp_request.response->bsp_lapic_id))
         Panic::panic("Failed to initialize primary CPU.");
@@ -571,7 +565,7 @@ extern "C" [[noreturn]] void kernelMain()
 
     initIOAPIC();
     Keyboard::init();
-    initLapicTimer();
+    SMP::init();
 
     Interrupt::enableInterrupts();
     while (true)
@@ -604,7 +598,7 @@ The current sequence can be divided into six phases:
 3. Memory ownership
 4. Interrupt and CPU structures
 5. Device interrupt routing
-6. Interrupt runtime
+6. Timers, other processors and interrupt delivery
 
 ### Phase 1: Boot diagnostics
 
@@ -695,7 +689,7 @@ Reference: [Intel 64 and IA-32 Architectures Software Developer’s Manual, Volu
 Finally, `fninit` initializes the x87 FPU to a known state.
 
 The compiler flags include `-mgeneral-regs-only`. This tells the compiler not to use floating-point or vector registers
-for normal generated code. That reduces the amount of SIMD state that must be configured during boot.
+for normal generated code.[^gccopt] That reduces the amount of SIMD state that must be configured during boot.
 
 Even with that compiler option, explicitly preparing the processor state is still useful because the kernel may later
 use SSE in handwritten code, memory-management routines, task context management, etc. and it should not completely
@@ -780,7 +774,7 @@ The [buddy allocator](https://en.wikipedia.org/wiki/Buddy_memory_allocation) man
 The [slab allocator](https://en.wikipedia.org/wiki/Slab_allocation) then subdivides memory into smaller fixed-size
 objects.
 
-This leads to the allocation hierarchy:
+This leads to the allocation hierarchy:[^buddy]
 
 ```text
 Physical frames
@@ -819,7 +813,7 @@ exception and interrupt vectors to their handlers.
 The bootstrap processor's GDT initialization also prepares its TSS:
 
 ```cpp
-GDTManager::setTSS(0, reinterpret_cast<uint64_t>(&kernelStacks[0][SMP::SMP_STACK_SIZE]));
+GDTManager::setTSS(0, SMP::getKernelStackTop(0));
 GDTManager::loadTR(0);
 ```
 
@@ -833,27 +827,6 @@ IDTManager::setEntry(0x80, isrYield, 0x8E, 0);
 
 Installing an IDT does not itself begin interrupt delivery. If interrupts were enabled before valid handlers and
 controller routes existed, a timer or keyboard event could enter an undefined vector.
-
-#### SMP discovery precedes LAPIC initialization
-
-After the descriptor tables are available, Mesh initializes its multiprocessor topology:
-
-```cpp
-SMP::init();
-```
-
-This stage determines the local APIC base and prepares application-processor startup information.
-
-Only after that does the bootstrap processor initialize its local APIC:
-
-```cpp
-LAPIC::init(SMP::getLapicBase());
-```
-
-The local APIC is required for timer interrupts, interprocessor interrupts, and End-of-Interrupt signalling.
-
-The additional processors may already have been directed toward their entry paths during `SMP::init()`. The bootstrap
-processor still requires its own CPU structure and runtime state before timer-driven scheduling begins.
 
 #### Initializing the bootstrap processor's per-CPU state
 
@@ -871,20 +844,20 @@ The next call initializes runtime state:
 CPUManager::initRuntime(0);
 ```
 
-The runtime function assigns the per-CPU scheduler, creates an idle task and marks the processor online.
+The runtime function assigns the per-CPU scheduler, creates an idle task, records the running boot code as its own
+boot task and marks the processor online.
 
 This must occur after:
 
 * the slab allocator, because task metadata is dynamically allocated
 * the VMM, because task stacks require virtual memory
 * the GDT, because the CPU needs a valid TSS
-* SMP discovery, because LAPIC and logical CPU identity are now known
 
 It must occur before:
 
 * the LAPIC timer begins producing scheduler ticks
 * interrupts are enabled
-* the scheduler interrupt handler attempts to retrieve the current CPU
+* the other processors are started
 
 ### Phase 5: Route external interrupts
 
@@ -901,7 +874,7 @@ In order to detect the existence of an I/O APIC (or multiple ones), the Intel Mu
 specifically, the MADT) must be parsed. In the MP tables, configuration tables with the entry identification of `0x01`
 are for I/O APICs. Parsing will tell how many I/O APICs exist, what are their APIC IDs, base MMIO address and first IRQ.
 The MADT also contains entries for interrupt-source overrides, which are used to remap legacy ISA interrupts to global
-system interrupts.
+system interrupts.[^ioapic]
 
 The keyboard interrupt is routed through the I/O APIC rather than the legacy PIC. For this, the kernel must map the MMIO
 region, resolve the ISA interrupt, create a redirection entry in the I/O APIC, and mask the legacy PIC.
@@ -966,36 +939,50 @@ Now, the IDT contains the keyboard vector and the I/O APIC contains the route, b
 globally disabled through the processor's interrupt flag. This allows device initialization to complete without racing
 the first IRQ.
 
-#### Initializing the [LAPIC timer](https://wiki.osdev.org/APIC_Timer)
+### Phase 6: Timers, other processors and interrupt delivery
 
-The final interrupt source configured before `sti` is the local APIC timer:
+#### The local APIC and its timer
+
+`SMP::init()` runs last. It enables the bootstrap processor's local APIC, mapping its registers only when the APIC is
+not in x2APIC mode. The local APIC is required for timer interrupts, interprocessor interrupts, and End-of-Interrupt
+signalling.[^apic][^sdm]
+
+It then starts the [LAPIC timer](https://wiki.osdev.org/APIC_Timer):
 
 ```cpp
-initLapicTimer();
+LAPIC::init(lapicVirtBase);
+__atomic_store_n(&apicReady, true, __ATOMIC_RELEASE);
+LAPIC::timerInit(0x22);
+LAPIC::timerSetDivide(16);
+LAPIC::timerCalibrate(10);
+LAPIC::timerPeriodic();
+
+CPUManager::getCurrentCPU()->timerReady = true;
 ```
 
-The timer setup is:
+The timer is assigned IDT vector `0x22`, calibrated and placed in periodic mode.[^apictimer]
+
+#### Starting the other processors
+
+For every other processor, the bootstrap processor prepares a stack and TSS, records the kernel's page-table root and
+points the Limine entry field at the trampoline:
 
 ```cpp
-void initLapicTimer()
-{
-    Renderer::printf("\x1b[36mInitializing LAPIC Timer... ");
+const uint64_t top = getKernelStackTop(logicalId);
+GDTManager::setTSS(logicalId, top);
+apBoot[logicalId] = {top, logicalId, 0, Paging::rootPhysical()};
+info->extra_argument = reinterpret_cast<uint64_t>(&apBoot[logicalId]);
 
-    LAPIC::timerInit(0x22);
-    LAPIC::timerSetDivide(16);
-    LAPIC::timerCalibrate(10);
-    LAPIC::timerPeriodic();
-
-    CPUManager::getCurrentCPU()->timerReady = true;
-    Renderer::printf("\x1b[32mDone!\x1b[0m\n");
-}
+__atomic_store_n(&info->goto_address, reinterpret_cast<uint8_t*>(trampoline), __ATOMIC_RELEASE);
 ```
 
-The timer is assigned IDT vector `0x22`, calibrated and placed in periodic mode.
+The trampoline loads those page tables and the stack, then enters `apMain`, which loads the GDT, IDT and task register,
+initializes its own per-CPU state, local APIC and timer, and enables interrupts. The bootstrap processor waits for all of
+them and panics if any fails to report in.
 
-### Phase 6: Enable interrupt delivery
+#### Enabling interrupt delivery
 
-Only after all handlers, controller routes and runtime state are available, the kernel enables interrupt delivery:
+With all handlers, controller routes and runtime state in place, the bootstrap processor enables interrupt delivery:
 
 ```cpp
 Interrupt::enableInterrupts();
@@ -1045,7 +1032,7 @@ additional processors are brought online with their own stacks and runtime struc
 
 The implementation is still kernel infrastructure rather than a complete OS as it doesn't have any user processes,
 independent address spaces, syscalls, executable loading, filesystems, device drivers, or anything similar. Each CPU has a
-priority run queue for kernel threads and switches between them on timer and yield interrupts, although only the idle
+priority run queue for kernel threads, and switches between them on timer and yield interrupts, although only the idle
 tasks are created at boot.
 
 The design I am working towards gives every process its own physical memory, with memory shared only for a limited time.
@@ -1055,4 +1042,17 @@ It is described in the [README](https://github.com/Sid110307/Mesh#architecture) 
 
 - [Mesh source code](https://github.com/Sid110307/Mesh)
 - [Other systems programming and developer tools](../../projects/#systems-programming-developer-tools)
-- [From 40 million readings to instant charts](../fast-pv-dashboard-rollups/)
+
+[^limine]: *The Limine Boot Protocol*. <https://github.com/limine-bootloader/limine-protocol/blob/trunk/PROTOCOL.md>
+[^smp]: "Symmetric Multiprocessing", *OSDev Wiki*. <https://wiki.osdev.org/Symmetric_Multiprocessing>
+[^acpi5]: UEFI Forum, *ACPI Specification 6.5*, chapter 5: ACPI Software Programming Model. <https://uefi.org/specs/ACPI/6.5/05_ACPI_Software_Programming_Model.html>
+[^amd]: AMD, *AMD64 Architecture Programmer's Manual, Volume 2: System Programming*. <https://docs.amd.com/v/u/en-US/24593_3.43>
+[^paging]: "X86 Paging", *OSDev Wiki*. <https://wiki.osdev.org/X86_Paging>
+[^sysv]: *System V Application Binary Interface, AMD64 Architecture Processor Supplement*. <https://gitlab.com/x86-psABIs/x86-64-ABI>
+[^ctors]: "Calling Global Constructors", *OSDev Wiki*. <https://wiki.osdev.org/Calling_Global_Constructors>
+[^gccopt]: "x86 Options", *Using the GNU Compiler Collection*. <https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html>
+[^buddy]: "Buddy memory allocation", *Wikipedia*. <https://en.wikipedia.org/wiki/Buddy_memory_allocation>
+[^apic]: "APIC", *OSDev Wiki*. <https://wiki.osdev.org/APIC>
+[^sdm]: Intel, *Intel 64 and IA-32 Architectures Software Developer's Manuals*. <https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html>
+[^ioapic]: "IOAPIC", *OSDev Wiki*. <https://wiki.osdev.org/IOAPIC>
+[^apictimer]: "APIC Timer", *OSDev Wiki*. <https://wiki.osdev.org/APIC_Timer>
